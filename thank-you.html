@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Confirmed | SYNORA 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #120c07;
+      --surface: #1c140e;
+      --surface2: rgba(34, 24, 16, 0.90);
+      --line: rgba(214, 163, 84, 0.32);
+      --accent: #d6a354;
+      --accent-bright: #e0ba7e;
+      --gold: #fbbf24;
+      --text-main: #f5ede2;
+      --text-muted: #c4b5a2;
+      --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+      --font: "Source Sans 3", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+      background-image: 
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(214, 163, 84, 0.22), transparent 70%),
+        radial-gradient(circle at 15% 85%, rgba(251, 191, 36, 0.08), transparent 45%);
+    }
+
+    .confirm-card {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 36px 30px;
+      max-width: 620px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(214, 163, 84, 0.2);
+      backdrop-filter: blur(16px);
+      text-align: center;
+      position: relative;
+    }
+
+    .badge-icon-box {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 1.1rem;
+      border-radius: 50%;
+      background: rgba(214, 163, 84, 0.15);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      color: var(--gold);
+      box-shadow: 0 0 24px rgba(214, 163, 84, 0.35);
+      animation: pulseGlow 2.5s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 24px rgba(214, 163, 84, 0.35); }
+      50% { transform: scale(1.05); box-shadow: 0 0 36px rgba(251, 191, 36, 0.55); }
+    }
+
+    .brand-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(214, 163, 84, 0.12);
+      border: 1px solid rgba(214, 163, 84, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.2rem);
+      margin: 0 0 0.5rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #fff 0%, #ecd5b2 30%, #d6a354 70%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lead-text {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin: 0 0 1.4rem;
+      line-height: 1.5;
+    }
+
+    .ticket-summary {
+      background: rgba(14, 9, 5, 0.88);
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 1.6rem;
+      text-align: left;
+    }
+
+    .ticket-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(214, 163, 84, 0.12);
+      font-size: 0.92rem;
+    }
+    .ticket-row:last-child {
+      border-bottom: none;
+    }
+
+    .ticket-label {
+      color: var(--text-muted);
+    }
+
+    .ticket-val {
+      font-weight: 700;
+      color: #fff;
+      font-family: var(--font-mono);
+      text-align: right;
+    }
+
+    .ticket-val.highlight {
+      color: var(--gold);
+      font-size: 1.05rem;
+    }
+
+    .actions-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-main {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #d6a354 0%, #fbbf24 100%);
+      color: #120c07 !important;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 18px rgba(214, 163, 84, 0.35);
+      transition: all 0.2s;
+    }
+
+    .btn-main:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(251, 191, 36, 0.5);
+    }
+
+    .btn-secondary {
+      display: block;
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text-main) !important;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent) !important;
+    }
+
+    .footer-note {
+      margin-top: 1.4rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #120c07 !important;
+        padding: 0 !important;
+      }
+      .confirm-card {
+        border: 2px solid #000000 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .actions-grid, .footer-note, .brand-tag, .badge-icon-box {
+        display: none !important;
+      }
+      .ticket-summary {
+        background: #f9f9f9 !important;
+        border: 1px solid #333 !important;
+      }
+      .ticket-row {
+        border-bottom-color: #ddd !important;
+      }
+      .ticket-label, .ticket-val {
+        color: #000000 !important;
+      }
+      .ticket-val.highlight {
+        color: #000000 !important;
+        font-weight: 800 !important;
+      }
+      .gradient-text {
+        -webkit-text-fill-color: #000000 !important;
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="confirm-card">
+    <div class="badge-icon-box">✓</div>
+    <span class="brand-tag">SYNORA 2026 // DELEGATE ADMITTED</span>
+    <h1>Registration <span class="gradient-text">Confirmed!</span></h1>
+    <p class="lead-text">
+      Thank you for registering. Your official registration record and payment details have been saved for the National Level Inter-College Tech Symposium.
+    </p>
+
+    <div class="ticket-summary">
+      <div class="ticket-row">
+        <span class="ticket-label">Official Pass ID</span>
+        <span class="ticket-val highlight" id="dispRegId">SYN-2026-8842</span>
+      </div>
+      <div class="ticket-row">
+        <span class="ticket-label">Full Name</span>
+        <span class="ticket-val" id="dispName">Delegate</span>
+      </div>
+      <div class="ticket-row">
+        <span class="ticket-label">Gender</span>
+        <span class="ticket-val" id="dispGender">Male</span>
+      </div>
+      <div class="ticket-row">
+        <span class="ticket-label">Email</span>
+        <span class="ticket-val" id="dispEmail" style="font-size:0.85rem;">user@college.edu</span>
+      </div>
+      <div class="ticket-row">
+        <span class="ticket-label">Phone</span>
+        <span class="ticket-val" id="dispPhone">+91 98765 43210</span>
+      </div>
+      <div class="ticket-row">
+        <span class="ticket-label">College</span>
+        <span class="ticket-val" id="dispCollege">College / University</span>
+      </div>
+      <div class="ticket-row">
+        <span class="ticket-label">Department</span>
+        <span class="ticket-val" id="dispDept">CSE</span>
+      </div>
+      <div class="ticket-row">
+        <span class="ticket-label">Year</span>
+        <span class="ticket-val" id="dispYear">3rd Year</span>
+      </div>
+      <div class="ticket-row">
+        <span class="ticket-label">Payment Date</span>
+        <span class="ticket-val" id="dispPayDate">18 DEC 2026</span>
+      </div>
+      <div class="ticket-row">
+        <span class="ticket-label">Transaction ID</span>
+        <span class="ticket-val highlight" id="dispTxnId">TXN-PAID</span>
+      </div>
+      <div class="ticket-row">
+        <span class="ticket-label">Registered Arenas</span>
+        <span class="ticket-val" id="dispEvents" style="max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">All-Access Pass</span>
+      </div>
+    </div>
+
+    <div class="actions-grid">
+      <button onclick="window.print()" class="btn-main">Print Official Registration Pass 🖨️</button>
+      <a href="index.html" class="btn-secondary">Return to SYNORA 2026 Home</a>
+    </div>
+
+    <p class="footer-note">
+      Department of Computer Science & Applications (Supported by UGC-SAP & DST-FIST)<br>
+      Please save or print this registration pass and bring it on event day for check-in.
+    </p>
+  </div>
+
+  <script>
+    // Read from localStorage if present
+    try {
+      const stored = localStorage.getItem('synora_registration');
+      if (stored) {
+        const data = JSON.parse(stored);
+        if (data.regId) document.getElementById('dispRegId').textContent = data.regId;
+        if (data.name) document.getElementById('dispName').textContent = data.name;
+        if (data.gender) document.getElementById('dispGender').textContent = data.gender;
+        if (data.email) document.getElementById('dispEmail').textContent = data.email;
+        if (data.phone) document.getElementById('dispPhone').textContent = data.phone;
+        if (data.college) document.getElementById('dispCollege').textContent = data.college;
+        if (data.dept) document.getElementById('dispDept').textContent = data.dept;
+        if (data.year) document.getElementById('dispYear').textContent = data.year;
+        if (data.paymentDate) document.getElementById('dispPayDate').textContent = data.paymentDate;
+        if (data.transactionId) document.getElementById('dispTxnId').textContent = data.transactionId;
+        if (data.events || data.event) document.getElementById('dispEvents').textContent = data.events || data.event;
+      } else {
+        const randomId = 'SYN-2026-' + Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('dispRegId').textContent = randomId;
+      }
+    } catch(e) {}
+  </script>
+</body>
+</html>

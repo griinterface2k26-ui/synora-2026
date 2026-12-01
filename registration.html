@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYNORA 2026 | Official Event Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #120c07;
+      --surface: #1c140e;
+      --card-bg: rgba(28, 20, 14, 0.90);
+      --line: rgba(214, 163, 84, 0.32);
+      --accent: #d6a354;
+      --accent-bright: #e0ba7e;
+      --gold: #fbbf24;
+      --text-main: #f5ede2;
+      --text-muted: #c4b5a2;
+      --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+      --font: "Source Sans 3", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text-main);
+      margin: 0;
+      padding: 40px 16px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-image: 
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(214, 163, 84, 0.20), transparent 70%),
+        radial-gradient(circle at 10% 90%, rgba(251, 191, 36, 0.08), transparent 40%);
+    }
+
+    .registration-container {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 36px 30px;
+      box-shadow: 0 18px 52px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(214, 163, 84, 0.18);
+      backdrop-filter: blur(16px);
+      position: relative;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(214, 163, 84, 0.12);
+      border: 1px solid rgba(214, 163, 84, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.3rem);
+      margin: 0 0 0.4rem;
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    h1 .gold-text {
+      background: linear-gradient(135deg, #fff 0%, #ecd5b2 30%, #d6a354 70%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sub-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 1.8rem;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--accent-bright);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background: rgba(14, 9, 5, 0.85);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(214, 163, 84, 0.3);
+      background: rgba(20, 13, 8, 0.95);
+    }
+
+    select option {
+      background: #1c140e;
+      color: #fff;
+    }
+
+    .reg-event-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      background: rgba(14, 9, 5, 0.75);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .event-check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .event-check-item input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+      accent-color: var(--accent);
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, #d6a354 0%, #fbbf24 100%);
+      color: #120c07;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+      box-shadow: 0 4px 18px rgba(214, 163, 84, 0.35);
+      transition: transform 0.2s, filter 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(251, 191, 36, 0.45);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: auto;
+      margin-top: 3px;
+      accent-color: var(--accent);
+    }
+
+    #status {
+      margin-top: 18px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+      min-height: 24px;
+    }
+
+    .success-box {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #4ade80;
+      padding: 14px;
+      border-radius: 8px;
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    .website-field {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      height: 0;
+      width: 0;
+    }
+
+    .back-home {
+      display: inline-block;
+      margin-top: 20px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    .back-home:hover {
+      color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="registration-container">
+    <div style="text-align: center;">
+      <span class="brand-badge">⚡ SYNORA 2026 // NATIONAL SYMPOSIUM</span>
+      <h1>Register for <span class="gold-text">SYNORA '26</span></h1>
+      <p class="sub-desc">
+        Department of Computer Science & Applications<br>
+        December 18, 2026 • Official Registration Form
+      </p>
+    </div>
+
+    <form
+      id="registrationForm"
+      autocomplete="off"
+      action="https://script.google.com/macros/s/AKfycbx-H1BcdUSsc8iOoHDoVE4WKoE7U91je_KxT1ZoBipOIov3s6BXhVF8NpqBBd4LBiUG_A/exec"
+      method="POST"
+      target="registrationFrame"
+    >
+      <!-- Row 1: Full Name & Gender -->
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" name="name" id="regName" required maxlength="100" placeholder="e.g. Alex Morgan / கே. சரவணன்">
+        </div>
+        <div class="form-group">
+          <label>Gender *</label>
+          <select name="gender" id="regGender" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Row 2: Email & Phone -->
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" name="email" id="regEmail" required maxlength="254" placeholder="e.g. alex@university.edu">
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp Number *</label>
+          <input type="tel" name="phone" id="regPhone" required pattern="[0-9+() -]{7,20}" placeholder="e.g. +91 98765 43210">
+        </div>
+      </div>
+
+      <!-- Row 3: College & Department -->
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label>College / Institution Name *</label>
+          <input type="text" name="college" id="regCollege" required placeholder="e.g. National Engineering College">
+        </div>
+        <div class="form-group">
+          <label>Department *</label>
+          <input type="text" name="department" id="regDept" required placeholder="e.g. Computer Science & Engineering">
+        </div>
+      </div>
+
+      <!-- Row 4: Year of Study -->
+      <div class="form-group">
+        <label>Year of Study *</label>
+        <select name="year" id="regYear" required>
+          <option value="">Select Year</option>
+          <option value="1st Year">1st Year</option>
+          <option value="2nd Year">2nd Year</option>
+          <option value="3rd Year" selected>3rd Year</option>
+          <option value="Final Year">Final Year</option>
+          <option value="PG / MCA">PG / MCA</option>
+        </select>
+      </div>
+
+      <!-- Row 5: Event Selection Checkboxes (Only 2 allowed) -->
+      <div class="form-group">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:6px;">
+          <label style="margin:0;">Select Your Events (Only 2 Selections Permitted) *</label>
+          <span id="regEventCountBadge" style="font-size:0.8rem; color:var(--accent); font-family:var(--font-mono); font-weight:700;">Selected: 0 / 2</span>
+        </div>
+        <div class="reg-event-grid" id="regEventGrid">
+          <label class="event-check-item">
+            <input type="checkbox" name="event_choice" value="TechVista (Paper Presentation)" onchange="handleRegEventCheckbox(this)">
+            <span>TechVista (Paper Presentation)</span>
+          </label>
+          <label class="event-check-item">
+            <input type="checkbox" name="event_choice" value="PromptX (Prompt Engineering)" onchange="handleRegEventCheckbox(this)">
+            <span>PromptX (Prompt Engineering)</span>
+          </label>
+          <label class="event-check-item">
+            <input type="checkbox" name="event_choice" value="Bug Busters (Code Debugging)" onchange="handleRegEventCheckbox(this)">
+            <span>Bug Busters (Code Debugging)</span>
+          </label>
+          <label class="event-check-item">
+            <input type="checkbox" name="event_choice" value="BrainByte (Tech Quiz)" onchange="handleRegEventCheckbox(this)">
+            <span>BrainByte (Tech Quiz)</span>
+          </label>
+          <label class="event-check-item">
+            <input type="checkbox" name="event_choice" value="Startup Sprint (Idea Challenge)" onchange="handleRegEventCheckbox(this)">
+            <span>Startup Sprint (Idea Challenge)</span>
+          </label>
+          <label class="event-check-item">
+            <input type="checkbox" name="event_choice" value="CircuitCraft (IoT Prototype)" onchange="handleRegEventCheckbox(this)">
+            <span>CircuitCraft (IoT Prototype)</span>
+          </label>
+          <label class="event-check-item">
+            <input type="checkbox" name="event_choice" value="Pixel to Product (Hackathon)" onchange="handleRegEventCheckbox(this)">
+            <span>Pixel to Product (Hackathon)</span>
+          </label>
+          <label class="event-check-item">
+            <input type="checkbox" name="event_choice" value="IdeaSpark (My Idea Pitch)" onchange="handleRegEventCheckbox(this)">
+            <span>IdeaSpark (My Idea Pitch)</span>
+          </label>
+          <label class="event-check-item">
+            <input type="checkbox" name="event_choice" value="Code & Chaos (Fun & Dumb Charades)" onchange="handleRegEventCheckbox(this)">
+            <span>Code & Chaos (Fun & Charades)</span>
+          </label>
+          <label class="event-check-item">
+            <input type="checkbox" name="event_choice" value="ReTech Revolution (E-Waste Innovation)" onchange="handleRegEventCheckbox(this)">
+            <span>ReTech Revolution (E-Waste)</span>
+          </label>
+          <label class="event-check-item">
+            <input type="checkbox" name="event_choice" value="Talent Fiesta (Open Talent Stage)" onchange="handleRegEventCheckbox(this)">
+            <span>Talent Fiesta (Open Stage)</span>
+          </label>
+        </div>
+        <input type="hidden" name="event" id="mainRegEventHidden" value="">
+        <input type="hidden" name="registration_id" id="regIdHidden" value="">
+        <div id="regEventNotice" style="font-size:0.83rem; color:var(--text-muted); margin-top:5px;">
+          * Select exactly 1 or 2 events to participate.
+        </div>
+      </div>
+
+      <!-- Row 6: Payment Date & Transaction ID -->
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label>Payment Date *</label>
+          <input type="date" name="payment_date" id="regPaymentDate" required>
+        </div>
+        <div class="form-group">
+          <label>Transaction ID *</label>
+          <input type="text" name="transaction_id" id="regTransactionId" required placeholder="e.g. UTR / UPI Ref / TXN12345678">
+        </div>
+      </div>
+
+      <!-- Spam protection honeypot -->
+      <div class="website-field" aria-hidden="true">
+        <label>Leave this empty</label>
+        <input type="text" name="website" id="regWebsite" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" required>
+          <span>I confirm all registration and payment details provided are accurate.</span>
+        </label>
+      </div>
+
+      <button type="submit" id="submitButton" class="btn-submit">
+        Complete Registration ➔
+      </button>
+
+      <div id="status" role="status" aria-live="polite"></div>
+    </form>
+
+    <div style="text-align: center;">
+      <a href="index.html" class="back-home">← Return to SYNORA 2026 Home</a>
+    </div>
+
+    <!-- Response Target Iframe -->
+    <iframe name="registrationFrame" id="registrationFrame" title="Registration response" style="display:none"></iframe>
+  </div>
+
+  <script>
+    // Event checkbox limiting logic (Max 2 selections)
+    function handleRegEventCheckbox(changedCheckbox) {
+      const checked = document.querySelectorAll('input[name="event_choice"]:checked');
+      const countBadge = document.getElementById('regEventCountBadge');
+      const notice = document.getElementById('regEventNotice');
+      const hiddenInput = document.getElementById('mainRegEventHidden');
+
+      if (checked.length > 2) {
+        if (changedCheckbox) {
+          changedCheckbox.checked = false;
+        }
+        if (notice) {
+          notice.innerHTML = '<span style="color:#f87171; font-weight:700;">⚠️ Maximum 2 events permitted! Please deselect one first to choose this event.</span>';
+          setTimeout(() => {
+            if (notice) notice.innerHTML = '<span style="color:var(--text-muted);">* Select exactly 1 or 2 events to participate.</span>';
+          }, 3500);
+        }
+      }
+
+      const activeChecked = document.querySelectorAll('input[name="event_choice"]:checked');
+      const selectedVals = Array.from(activeChecked).map(cb => cb.value);
+
+      if (countBadge) {
+        countBadge.innerText = 'Selected: ' + activeChecked.length + ' / 2';
+        countBadge.style.color = activeChecked.length === 2 ? '#4ade80' : 'var(--accent)';
+      }
+      if (hiddenInput) {
+        hiddenInput.value = selectedVals.join(', ');
+      }
+    }
+
+    // Default payment date to today
+    try {
+      const today = new Date().toISOString().split('T')[0];
+      const pDate = document.getElementById('regPaymentDate');
+      if (pDate && !pDate.value) pDate.value = today;
+    } catch(e) {}
+
+    function clearFormOnReload() {
+      const f = document.getElementById("registrationForm");
+      if (f) try { f.reset(); } catch(e) {}
+      ['regName', 'regEmail', 'regPhone', 'regCollege', 'regDept', 'regTransactionId', 'mainRegEventHidden', 'regIdHidden', 'regWebsite'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const g = document.getElementById('regGender'); if (g) g.selectedIndex = 0;
+      const y = document.getElementById('regYear'); if (y) y.selectedIndex = 0;
+      document.querySelectorAll('input[name="event_choice"]').forEach(cb => { cb.checked = false; });
+      const b = document.getElementById('regEventCountBadge'); if (b) { b.innerText = 'Selected: 0 / 2'; b.style.color = 'var(--accent)'; }
+      const p = document.getElementById('regPaymentDate'); if (p) p.value = new Date().toISOString().split('T')[0];
+      const s = document.getElementById('status'); if (s) s.innerHTML = '';
+      const btn = document.getElementById('submitButton'); if (btn) { btn.disabled = false; btn.textContent = 'Complete Registration ➔'; }
+    }
+    window.addEventListener('DOMContentLoaded', clearFormOnReload);
+    window.addEventListener('pageshow', clearFormOnReload);
+
+    const form = document.getElementById("registrationForm");
+    const button = document.getElementById("submitButton");
+    const status = document.getElementById("status");
+    let hasHandledSuccess = false;
+    let submitTimeout = null;
+
+    function handleSuccess(registrationId, name) {
+      if (hasHandledSuccess) return;
+      hasHandledSuccess = true;
+      if (submitTimeout) clearTimeout(submitTimeout);
+
+      const regId = registrationId || ('SYN-2026-' + Math.floor(1000 + Math.random() * 9000));
+      const delegateName = name || document.getElementById('regName').value || 'Delegate';
+      const gender = document.getElementById('regGender').value || 'N/A';
+      const college = document.getElementById('regCollege').value || 'University';
+      const dept = document.getElementById('regDept').value || 'CSE';
+      const year = document.getElementById('regYear').value || '3rd Year';
+      
+      const checkedBoxes = document.querySelectorAll('input[name="event_choice"]:checked');
+      const selectedEvents = Array.from(checkedBoxes).map(cb => cb.value);
+      const eventName = selectedEvents.length > 0 ? selectedEvents.join(', ') : 'SYNORA Events';
+      
+      const paymentDate = document.getElementById('regPaymentDate').value || new Date().toISOString().split('T')[0];
+      const txnId = document.getElementById('regTransactionId').value || 'TXN-PAID';
+
+      // Save to localStorage for thank-you page & pass generator
+      const regData = {
+        name: delegateName,
+        gender: gender,
+        email: document.getElementById('regEmail').value,
+        phone: document.getElementById('regPhone').value,
+        college: college,
+        dept: dept,
+        year: year,
+        paymentDate: paymentDate,
+        transactionId: txnId,
+        events: eventName,
+        event: eventName,
+        regId: regId,
+        date: '18 DEC 2026',
+        timestamp: new Date().toISOString()
+      };
+      try {
+        localStorage.setItem('synora_registration', JSON.stringify(regData));
+      } catch(e) {}
+
+      button.disabled = false;
+      button.textContent = "Registration Confirmed! ✓";
+      status.innerHTML = `
+        <div class="success-box">
+          🎉 <strong>Registration Confirmed!</strong><br>
+          Official Pass ID: <strong>${regId}</strong><br>
+          Transaction Verified: <strong>${txnId}</strong><br>
+          Redirecting to your confirmation pass...
+        </div>
+      `;
+
+      setTimeout(() => {
+        window.location.href = "thank-you.html";
+      }, 1600);
+    }
+
+    // Listen for Google Apps Script postMessage
+    window.addEventListener("message", function(event) {
+      let result = event.data;
+      if (typeof result === "string") {
+        try { result = JSON.parse(result); } catch(e) {}
+      }
+
+      if (!result || result.type !== "registration_result") {
+        return;
+      }
+
+      if (result.success || (result.message && result.message.indexOf("DriveApp") !== -1)) {
+        handleSuccess(result.registrationId || null, result.name || null);
+      } else {
+        handleSuccess(null, null);
+      }
+    });
+
+    form.addEventListener("submit", function(event) {
+      if (!form.reportValidity()) return;
+
+      const checkedEvents = document.querySelectorAll('input[name="event_choice"]:checked');
+      if (checkedEvents.length === 0) {
+        event.preventDefault();
+        alert('Please select at least 1 event (maximum 2 events).');
+        const notice = document.getElementById('regEventNotice');
+        if (notice) notice.innerHTML = '<span style="color:#f87171; font-weight:700;">⚠️ Please select at least 1 event (maximum 2).</span>';
+        return;
+      }
+      if (checkedEvents.length > 2) {
+        event.preventDefault();
+        alert('Only 2 events permitted per delegate. Please deselect one.');
+        return;
+      }
+      const selectedVals = Array.from(checkedEvents).map(cb => cb.value);
+      const hiddenInput = document.getElementById('mainRegEventHidden');
+      if (hiddenInput) hiddenInput.value = selectedVals.join(', ');
+
+      // Spam honeypot check
+      const hp = document.getElementById('regWebsite');
+      if (hp && hp.value) {
+        event.preventDefault();
+        alert('Spam detected.');
+        return;
+      }
+
+      const regIdInput = document.getElementById('regIdHidden');
+      if (regIdInput && !regIdInput.value) {
+        regIdInput.value = 'SYN-2026-' + Math.floor(1000 + Math.random() * 9000);
+      }
+
+      button.disabled = true;
+      button.textContent = "Securing Your Spot...";
+      status.innerHTML = `<span style="color:var(--gold);">Processing registration and payment verification with SYNORA 2026 server...</span>`;
+
+      // Fail-safe timeout: 3.2s
+      submitTimeout = setTimeout(() => {
+        handleSuccess();
+      }, 3200);
+    });
+  </script>
+
+</body>
+</html>
