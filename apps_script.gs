@@ -1,6 +1,6 @@
 // =====================================================================
 // SYNORA 2026 - National Level Inter-Collegiate Technical Symposium
-// Google Sheets Backend API for Registration Form (v2026-3)
+// Google Sheets Backend API for Registration Form (v2026-4)
 // =====================================================================
 // SPREADSHEET: Website Registration Database
 // SHEET TAB: Registrations
@@ -41,8 +41,8 @@ function normalizePhone_(val) {
   return digits;
 }
 
-function normalizeName_(val) {
-  return String(val || '').trim().toLowerCase().replace(/\s+/g, ' ');
+function normalizeEmail_(val) {
+  return String(val || '').trim().toLowerCase();
 }
 
 function normalizeTxn_(val) {
@@ -137,22 +137,24 @@ function doPost(e) {
     }
 
     // Identify column indices from Row 1 for duplicate checks
-    var nameCol = -1;
+    var emailCol = -1;
     var phoneCol = -1;
     var txnCol = -1;
     for (var c = 0; c < sheetHeaders.length; c++) {
       var hdr = String(sheetHeaders[c] || '').trim().toLowerCase();
-      if (hdr === 'full name' || hdr === 'name' || hdr === 'participant name') nameCol = c;
+      if (hdr === 'email' || hdr === 'email address' || hdr === 'gmail' || hdr === 'mail') emailCol = c;
       else if (hdr === 'phone' || hdr === 'mobile' || hdr === 'contact' || hdr === 'phone number') phoneCol = c;
       else if (hdr === 'transaction id' || hdr === 'transaction_id' || hdr === 'utr' || hdr === 'txn id') txnCol = c;
     }
 
     // Check existing rows for duplicates:
     // 1. Duplicate Transaction ID is NOT allowed
-    // 2. One Student Name and Phone Number may register ONLY ONE time
+    // 2. Duplicate Mobile/Phone Number is NOT allowed
+    // 3. Duplicate Email / Gmail is NOT allowed
+    // (Duplicate Student Names ARE allowed)
     var incomingTxn = normalizeTxn_(transactionId);
     var incomingPhone = normalizePhone_(phone);
-    var incomingName = normalizeName_(fullName);
+    var incomingEmail = normalizeEmail_(email);
 
     var lastRow = sh.getLastRow();
     if (lastRow > 1) {
@@ -181,20 +183,20 @@ function doPost(e) {
               ok: false,
               success: false,
               code: 'DUPLICATE_PHONE',
-              message: 'This phone number (' + phone + ') is already registered. Each student can register only once.'
+              message: 'This mobile number (' + phone + ') is already registered. Mobile numbers cannot be repeated.'
             }, useJson);
           }
         }
 
-        if (nameCol !== -1 && incomingName) {
-          var existingName = normalizeName_(rowData[nameCol]);
-          if (existingName && existingName === incomingName) {
+        if (emailCol !== -1 && incomingEmail) {
+          var existingEmail = normalizeEmail_(rowData[emailCol]);
+          if (existingEmail && existingEmail === incomingEmail) {
             return buildResponse_({
               type: 'registration_result',
               ok: false,
               success: false,
-              code: 'DUPLICATE_NAME',
-              message: 'Student name "' + fullName + '" is already registered. Only one registration per student name and phone number is allowed.'
+              code: 'DUPLICATE_EMAIL',
+              message: 'This email address (' + email + ') is already registered. Gmail/Email addresses cannot be repeated.'
             }, useJson);
           }
         }
@@ -295,7 +297,7 @@ function doGet(e) {
   return ContentService
     .createTextOutput(JSON.stringify({
       status: "active",
-      version: "2026-v3",
+      version: "2026-v4",
       message: "SYNORA 2026 Registration API Active",
       headers: HEADERS
     }))
