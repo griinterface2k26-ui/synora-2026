@@ -5287,26 +5287,26 @@ _இந்த மெசேஜை உங்கள் கல்லூரி வா
             clearRegistrationForm();
             window.addEventListener('pageshow', clearRegistrationForm);
 
-            // Setup main registration form submit handler
+            // Setup main registration form submit handler (with strict server duplicate & column verification)
             const mainRegForm = document.getElementById('mainRegistrationForm');
             if (mainRegForm) {
-                mainRegForm.addEventListener('submit', function(event) {
+                mainRegForm.addEventListener('submit', async function(event) {
+                    event.preventDefault();
                     if (!mainRegForm.reportValidity()) return;
 
                     // Verify event checkboxes (1 or 2 required)
                     const checkedEvents = document.querySelectorAll('input[name="event_choice"]:checked');
                     if (checkedEvents.length === 0) {
-                        event.preventDefault();
                         alert('Please select at least 1 event (maximum 2 events).');
                         const notice = document.getElementById('regEventNotice');
                         if (notice) notice.innerHTML = '<span style="color:#f87171; font-weight:700;">⚠️ Please select at least 1 event (maximum 2).</span>';
                         return;
                     }
                     if (checkedEvents.length > 2) {
-                        event.preventDefault();
                         alert('Only 2 events permitted per delegate. Please deselect one.');
                         return;
                     }
+
                     const selectedVals = Array.from(checkedEvents).map(cb => cb.value);
                     const hiddenInput = document.getElementById('mainRegEventHidden');
                     if (hiddenInput) hiddenInput.value = selectedVals.join(', ');
@@ -5318,23 +5318,89 @@ _இந்த மெசேஜை உங்கள் கல்லூரி வா
 
                     const hp = document.getElementById('mainRegWebsite');
                     if (hp && hp.value) {
-                        event.preventDefault();
                         alert('Spam detected.');
                         return;
                     }
+
+                    const nameEl = document.getElementById('mainRegName');
+                    const genderEl = document.getElementById('mainRegGender');
+                    const emailEl = document.getElementById('mainRegEmail');
+                    const phoneEl = document.getElementById('mainRegPhone');
+                    const collegeEl = document.getElementById('mainRegCollege');
+                    const deptEl = document.getElementById('mainRegDept');
+                    const yearEl = document.getElementById('mainRegYear');
+                    const payDateEl = document.getElementById('mainRegPaymentDate');
+                    const txnEl = document.getElementById('mainRegTransactionId');
+
+                    const cleanName = nameEl ? nameEl.value.trim() : '';
+                    const cleanGender = genderEl ? genderEl.value.trim() : '';
+                    const cleanEmail = emailEl ? emailEl.value.trim() : '';
+                    const cleanPhone = phoneEl ? phoneEl.value.trim() : '';
+                    const cleanCollege = collegeEl ? collegeEl.value.trim() : '';
+                    const cleanDept = deptEl ? deptEl.value.trim() : '';
+                    const cleanYear = yearEl ? yearEl.value.trim() : '';
+                    const cleanPayDate = payDateEl ? payDateEl.value.trim() : '';
+                    const cleanTxn = txnEl ? txnEl.value.trim() : '';
+
+                    if (!cleanGender) {
+                        handleMainRegError('Please select your Gender before submitting.');
+                        return;
+                    }
+                    if (!cleanPayDate || !cleanTxn || cleanTxn.length < 4) {
+                        handleMainRegError('Please enter a valid Payment Date and Transaction ID (at least 4 characters).');
+                        return;
+                    }
+
                     const btn = document.getElementById('mainRegSubmitBtn');
                     if (btn) {
                         btn.disabled = true;
-                        btn.textContent = 'Securing Your Spot...';
+                        btn.textContent = 'Verifying & Registering...';
+                        btn.style.background = '';
+                        btn.style.borderColor = '';
                     }
                     const statusDiv = document.getElementById('mainRegStatus');
                     if (statusDiv) {
-                        statusDiv.innerHTML = '<span style="color:var(--gold); font-size:0.95rem;">Processing registration with SYNORA 2026 secure server...</span>';
+                        statusDiv.innerHTML = '<span style="color:var(--gold); font-size:0.95rem;">Checking duplicate rules & saving registration to SYNORA 2026 database...</span>';
                     }
+
                     mainRegHandled = false;
-                    mainRegTimeout = setTimeout(function() {
-                        handleMainRegSuccess();
-                    }, 3200);
+                    const payload = new URLSearchParams();
+                    payload.append('_mode', 'fetch');
+                    payload.append('name', cleanName);
+                    payload.append('gender', cleanGender);
+                    payload.append('email', cleanEmail);
+                    payload.append('phone', cleanPhone);
+                    payload.append('college', cleanCollege);
+                    payload.append('department', cleanDept);
+                    payload.append('year', cleanYear);
+                    payload.append('event', selectedVals.join(', '));
+                    payload.append('registration_id', regIdInput ? regIdInput.value : '');
+                    payload.append('payment_date', cleanPayDate);
+                    payload.append('transaction_id', cleanTxn);
+                    payload.append('website', hp ? hp.value : '');
+
+                    try {
+                        const response = await fetch(mainRegForm.action, {
+                            method: 'POST',
+                            body: payload
+                        });
+                        const rawText = await response.text();
+                        let result = null;
+                        try {
+                            result = JSON.parse(rawText);
+                        } catch (parseErr) {
+                            handleMainRegError('Google Apps Script is running an outdated version. Please deploy the latest apps_script.gs as a New Version in Google Sheets (Extensions -> Apps Script -> Deploy -> Manage deployments -> Edit -> New version).');
+                            return;
+                        }
+
+                        if (result && result.success) {
+                            handleMainRegSuccess(result.registrationId || null, result.name || cleanName);
+                        } else {
+                            handleMainRegError((result && result.message) || 'Registration rejected. Please verify your details.');
+                        }
+                    } catch (netErr) {
+                        handleMainRegError('Network connection error while contacting registration server. Please check your internet connection and try again.');
+                    }
                 });
             }
 
@@ -5488,7 +5554,29 @@ _இந்த மெசேஜை உங்கள் கல்லூரி வா
             }
         }
 
-        // Window message listener for Google Apps Script postMessage
+        function handleMainRegError(errorMsg) {
+            if (mainRegTimeout) clearTimeout(mainRegTimeout);
+            mainRegHandled = true;
+            const btn = document.getElementById('mainRegSubmitBtn');
+            if (btn) {
+                btn.disabled = false;
+                btn.textContent = 'Complete Registration ➔';
+                btn.style.background = '';
+                btn.style.borderColor = '';
+            }
+            const statusDiv = document.getElementById('mainRegStatus');
+            if (statusDiv) {
+                const safeMsg = String(errorMsg || 'Registration could not be completed.').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                statusDiv.innerHTML = `
+                    <div style="background:rgba(248,113,113,0.12); border:1px solid rgba(248,113,113,0.45); border-radius:8px; padding:1.1rem; margin-top:1rem; text-align:center;">
+                        <div style="color:#f87171; font-weight:700; font-size:1.05rem; margin-bottom:0.3rem;">⚠️ Registration Not Allowed</div>
+                        <p style="color:#f5ede2; font-size:0.93rem; margin:0;">${safeMsg}</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Window message listener for Google Apps Script postMessage fallback
         window.addEventListener("message", function(event) {
             let result = event.data;
             if (typeof result === "string") {
@@ -5496,10 +5584,10 @@ _இந்த மெசேஜை உங்கள் கல்லூரி வா
             }
             if (!result || result.type !== "registration_result") return;
 
-            if (result.success || (result.message && result.message.indexOf("DriveApp") !== -1)) {
+            if (result.success) {
                 handleMainRegSuccess(result.registrationId || null, result.name || null);
             } else {
-                handleMainRegSuccess(null, null);
+                handleMainRegError(result.message || 'Registration rejected due to duplicate or missing data.');
             }
         });
 

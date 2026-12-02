@@ -1,11 +1,10 @@
 // =====================================================================
 // SYNORA 2026 - National Level Inter-Collegiate Technical Symposium
-// Google Sheets Backend API for Registration Form
+// Google Sheets Backend API for Registration Form (v2026-3)
 // =====================================================================
 // SPREADSHEET: Website Registration Database
 // SHEET TAB: Registrations
 //
-// COLUMNS IN YOUR SPREADSHEET (Exact Match):
 // 11 EXACT COLUMNS IN YOUR SPREADSHEET:
 // A: Timestamp
 // B: Full Name
@@ -34,13 +33,45 @@ var HEADERS = [
   'Event'
 ];
 
+function normalizePhone_(val) {
+  var digits = String(val || '').replace(/^'/, '').replace(/\D/g, '');
+  if (digits.length > 10) {
+    return digits.slice(-10);
+  }
+  return digits;
+}
+
+function normalizeName_(val) {
+  return String(val || '').trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+function normalizeTxn_(val) {
+  return String(val || '').replace(/^'/, '').trim().toUpperCase().replace(/\s+/g, '');
+}
+
+function buildResponse_(payload, useJson) {
+  if (useJson) {
+    return ContentService
+      .createTextOutput(JSON.stringify(payload))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  var jsonStr = JSON.stringify(payload);
+  var html = '<!DOCTYPE html><html><body><script>' +
+    'try { window.top.postMessage(' + jsonStr + ', "*"); } catch(e) {}' +
+    'try { window.parent.postMessage(' + jsonStr + ', "*"); } catch(e) {}' +
+    'try { if (window.parent && window.parent.parent) window.parent.parent.postMessage(' + jsonStr + ', "*"); } catch(e) {}' +
+    '</script></body></html>';
+  return HtmlService.createHtmlOutput(html)
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
 function doPost(e) {
+  var useJson = false;
   var lock = LockService.getScriptLock();
-  lock.waitLock(20000);
   lock.waitLock(25000);
   try {
     var d = {};
-    if (e && e.postData && e.postData.contents) {
+    if (e && e.postData && e.postData.contents && (!e.parameter || Object.keys(e.parameter).length === 0)) {
       try {
         d = JSON.parse(e.postData.contents);
       } catch (err) {
@@ -50,13 +81,11 @@ function doPost(e) {
       d = e.parameter;
     }
 
+    useJson = (String(d._mode || '') === 'fetch');
+
     var ss = SpreadsheetApp.getActiveSpreadsheet();
-    // Use the "Registrations" tab if present, otherwise the first tab
-    var sh = ss.getSheetByName("Registrations") || ss.getSheets()[0];
-    // Use the "Registrations" tab if present, otherwise the active/first tab
     var sh = ss.getSheetByName("Registrations") || ss.getActiveSheet() || ss.getSheets()[0];
 
-    // If sheet is empty, create the 11 headers in Row 1
     // If sheet is completely empty, initialize the 11 headers in Row 1
     if (sh.getLastRow() === 0) {
       var headerRange = sh.getRange(1, 1, 1, HEADERS.length);
@@ -67,35 +96,112 @@ function doPost(e) {
       sh.setFrozenRows(1);
     }
 
-    // Read existing row 1 headers to dynamically map into exact columns
     // Read existing row 1 headers to map each field to its exact column
     var lastCol = Math.max(sh.getLastColumn(), HEADERS.length);
     var sheetHeaders = sh.getRange(1, 1, 1, lastCol).getValues()[0];
 
-    // Extract all field variations submitted by the website form
-    var fullName = d.name || d.full_name || d.fullName || d['Full Name'] || '';
-    var gender = d.gender || d.Gender || '';
-    var email = d.email || d.email_address || d.Email || '';
-    var phone = d.phone || d.mobile || d.contact || d.Phone || '';
-    var college = d.college || d.institution || d.College || '';
-    var department = d.department || d.dept || d.Department || '';
-    var year = d.year || d.year_of_study || d.Year || '';
-    var paymentDate = d.payment_date || d.paymentDate || d.pay_date || d['Payment Date'] || '';
-    var transactionId = d.transaction_id || d.transactionId || d.txn_id || d.txnid || d.utr || d['Transaction ID'] || '';
-    
+    // Extract and sanitize all fields submitted by the website form
+    var fullName = String(d.name || d.full_name || d.fullName || d['Full Name'] || '').trim();
+    var gender = String(d.gender || d.Gender || '').trim();
+    var email = String(d.email || d.email_address || d.Email || '').trim();
+    var phone = String(d.phone || d.mobile || d.contact || d.Phone || '').trim();
+    var college = String(d.college || d.institution || d.College || '').trim();
+    var department = String(d.department || d.dept || d.Department || '').trim();
+    var year = String(d.year || d.year_of_study || d.Year || '').trim();
+    var paymentDate = String(d.payment_date || d.paymentDate || d.pay_date || d['Payment Date'] || '').trim();
+    var transactionId = String(d.transaction_id || d.transactionId || d.txn_id || d.txnid || d.utr || d['Transaction ID'] || '').trim();
+
     // Event extraction with multi-select checkbox support
-    var eventName = d.event || d.events || d['Event'] || '';
+    var eventName = String(d.event || d.events || d['Event'] || '').trim();
     if (!eventName && e && e.parameters && e.parameters.event_choice) {
       eventName = e.parameters.event_choice.join(', ');
     } else if (!eventName && d.event_choice) {
-      eventName = d.event_choice;
+      eventName = String(d.event_choice).trim();
     }
 
-    var regId = d.registration_id || d.registrationId || d.id || d.reg_id || ('SYN-2026-' + Math.floor(1000 + Math.random() * 9000));
-    var timestamp = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+    var regId = String(d.registration_id || d.registrationId || d.id || d.reg_id || '').trim();
+    if (!regId) {
+      regId = 'SYN-2026-' + Math.floor(1000 + Math.random() * 9000);
+    }
     var timestamp = Utilities.formatDate(new Date(), "Asia/Kolkata", "MM/dd/yyyy HH:mm:ss");
 
-    // Build the row data matching the sheet's actual columns in Row 1
+    // Basic required-field validation
+    if (!fullName || !gender || !email || !phone || !paymentDate || !transactionId || !eventName) {
+      return buildResponse_({
+        type: 'registration_result',
+        ok: false,
+        success: false,
+        code: 'MISSING_FIELDS',
+        message: 'Please complete all required fields (Name, Gender, Email, Phone, Events, Payment Date, and Transaction ID).'
+      }, useJson);
+    }
+
+    // Identify column indices from Row 1 for duplicate checks
+    var nameCol = -1;
+    var phoneCol = -1;
+    var txnCol = -1;
+    for (var c = 0; c < sheetHeaders.length; c++) {
+      var hdr = String(sheetHeaders[c] || '').trim().toLowerCase();
+      if (hdr === 'full name' || hdr === 'name' || hdr === 'participant name') nameCol = c;
+      else if (hdr === 'phone' || hdr === 'mobile' || hdr === 'contact' || hdr === 'phone number') phoneCol = c;
+      else if (hdr === 'transaction id' || hdr === 'transaction_id' || hdr === 'utr' || hdr === 'txn id') txnCol = c;
+    }
+
+    // Check existing rows for duplicates:
+    // 1. Duplicate Transaction ID is NOT allowed
+    // 2. One Student Name and Phone Number may register ONLY ONE time
+    var incomingTxn = normalizeTxn_(transactionId);
+    var incomingPhone = normalizePhone_(phone);
+    var incomingName = normalizeName_(fullName);
+
+    var lastRow = sh.getLastRow();
+    if (lastRow > 1) {
+      var existingValues = sh.getRange(2, 1, lastRow - 1, lastCol).getValues();
+      for (var r = 0; r < existingValues.length; r++) {
+        var rowData = existingValues[r];
+
+        if (txnCol !== -1 && incomingTxn) {
+          var existingTxn = normalizeTxn_(rowData[txnCol]);
+          if (existingTxn && existingTxn === incomingTxn) {
+            return buildResponse_({
+              type: 'registration_result',
+              ok: false,
+              success: false,
+              code: 'DUPLICATE_TXN',
+              message: 'Duplicate Transaction ID ("' + transactionId + '") is not supported. Each Transaction ID can only be used once.'
+            }, useJson);
+          }
+        }
+
+        if (phoneCol !== -1 && incomingPhone) {
+          var existingPhone = normalizePhone_(rowData[phoneCol]);
+          if (existingPhone && existingPhone === incomingPhone) {
+            return buildResponse_({
+              type: 'registration_result',
+              ok: false,
+              success: false,
+              code: 'DUPLICATE_PHONE',
+              message: 'This phone number (' + phone + ') is already registered. Each student can register only once.'
+            }, useJson);
+          }
+        }
+
+        if (nameCol !== -1 && incomingName) {
+          var existingName = normalizeName_(rowData[nameCol]);
+          if (existingName && existingName === incomingName) {
+            return buildResponse_({
+              type: 'registration_result',
+              ok: false,
+              success: false,
+              code: 'DUPLICATE_NAME',
+              message: 'Student name "' + fullName + '" is already registered. Only one registration per student name and phone number is allowed.'
+            }, useJson);
+          }
+        }
+      }
+    }
+
+    // Build the row data matching the sheet's exact columns in Row 1
     var row = [];
     var matchedAny = false;
     for (var i = 0; i < sheetHeaders.length; i++) {
@@ -114,8 +220,7 @@ function doPost(e) {
         row.push(email);
         matchedAny = true;
       } else if (h === 'phone' || h === 'mobile' || h === 'contact' || h === 'phone number') {
-        row.push(phone);
-        row.push("'" + String(phone)); // Prefix single quote so Google Sheets treats as text and keeps leading zeros
+        row.push(phone ? "'" + phone : '');
         matchedAny = true;
       } else if (h === 'college' || h === 'college / university' || h === 'institution') {
         row.push(college);
@@ -127,11 +232,10 @@ function doPost(e) {
         row.push(year);
         matchedAny = true;
       } else if (h === 'payment date' || h === 'pay date' || h === 'date of payment') {
-        row.push(paymentDate);
+        row.push(paymentDate ? "'" + paymentDate : '');
         matchedAny = true;
       } else if (h === 'transaction id' || h === 'transaction_id' || h === 'utr' || h === 'txn id') {
-        row.push(transactionId);
-        row.push("'" + String(transactionId)); // Prefix single quote to keep alphanumeric/numeric codes intact
+        row.push(transactionId ? "'" + transactionId : '');
         matchedAny = true;
       } else if (h === 'event' || h === 'events' || h === 'registered events' || h === 'arenas') {
         row.push(eventName);
@@ -144,19 +248,19 @@ function doPost(e) {
       }
     }
 
-    // Fallback: If header mapping didn't find headers, append standard 11 columns
+    // Fallback if header mapping didn't find expected headers
     if (!matchedAny || row.length === 0) {
       row = [
         timestamp,
         fullName,
         gender,
         email,
-        "'" + String(phone),
+        phone ? "'" + phone : '',
         college,
         department,
         year,
-        paymentDate,
-        "'" + String(transactionId),
+        paymentDate ? "'" + paymentDate : '',
+        transactionId ? "'" + transactionId : '',
         eventName
       ];
     }
@@ -164,76 +268,69 @@ function doPost(e) {
     // Append the accurately mapped row
     sh.appendRow(row);
 
-    // Return HTML output with postMessage to notify website
-    // Return HTML output with postMessage to notify website iframe
-    var html = '<!DOCTYPE html><html><body><script>' +
-      'window.parent.postMessage(' + JSON.stringify({
-        type: 'registration_result',
-        success: true,
-        registrationId: regId,
-        name: fullName,
-        transactionId: transactionId
-      }) + ', "*");' +
-      '</script></body></html>';
-
-    return HtmlService.createHtmlOutput(html).setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+    return buildResponse_({
+      type: 'registration_result',
+      ok: true,
+      success: true,
+      registrationId: regId,
+      name: fullName,
+      transactionId: transactionId,
+      message: 'Registration saved successfully!'
+    }, useJson);
 
   } catch (err) {
-    var errHtml = '<!DOCTYPE html><html><body><script>' +
-      'window.parent.postMessage(' + JSON.stringify({
-        type: 'registration_result',
-        success: false,
-        message: err.toString()
-      }) + ', "*");' +
-      '</script></body></html>';
-
-    return HtmlService.createHtmlOutput(errHtml).setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+    return buildResponse_({
+      type: 'registration_result',
+      ok: false,
+      success: false,
+      code: 'SERVER_ERROR',
+      message: err.toString()
+    }, useJson);
   } finally {
     lock.releaseLock();
   }
 }
 
 function doGet(e) {
-  return ContentService.createTextOutput("SYNORA 2026 Registration API Active");
+  return ContentService
+    .createTextOutput(JSON.stringify({
+      status: "active",
+      version: "2026-v3",
+      message: "SYNORA 2026 Registration API Active",
+      headers: HEADERS
+    }))
+    .setMimeType(ContentService.MimeType.JSON);
 }
 
 /**
- * Run this function inside Apps Script to test if your sheet inserts columns properly!
- * Click 'testSubmission' in the top toolbar and click 'Run'.
+ * Run this function inside Apps Script to test if your sheet inserts all 11 columns properly!
  */
 function testSubmission() {
-  doPost({
+  var uniqueSuffix = String(new Date().getTime()).slice(-6);
+  var res = doPost({
     parameter: {
-      name: "Test Delegate",
-      name: "Guru Test",
+      _mode: "fetch",
+      name: "Test Delegate " + uniqueSuffix,
       gender: "Male",
-      email: "test@example.com",
-      email: "guru@example.com",
-      phone: "9876543210",
-      college: "National Engineering College",
-      department: "CSE",
+      email: "test" + uniqueSuffix + "@example.com",
+      phone: "9876" + uniqueSuffix,
       college: "GTN Arts & Science College",
       department: "Computer Science",
       year: "3rd Year",
-      payment_date: "2026-11-28",
-      transaction_id: "UPI-TEST-123456",
-      transaction_id: "UPI-TXN-9876543210",
+      payment_date: "2026-12-02",
+      transaction_id: "UPI-TEST-" + uniqueSuffix,
       event: "TechVista (Paper Presentation), PromptX (Prompt Engineering)",
-      registration_id: "SYN-2026-8888"
-      registration_id: "SYN-2026-1001"
+      registration_id: "SYN-2026-" + uniqueSuffix.slice(-4)
     }
   });
-  Logger.log("Test submission inserted into sheet successfully!");
-  Logger.log("✅ Test submission successfully inserted into sheet with all 11 columns!");
+  Logger.log("Test output: " + res.getContent());
 }
 
 /**
- * Run this function to clean and format your 11 header columns in Row 1!
  * Run this function to clean, format, and align all 11 header columns in Row 1!
  */
 function setupSheetHeaders() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sh = ss.getSheetByName("Registrations") || ss.getSheets()[0];
   var sh = ss.getSheetByName("Registrations") || ss.getActiveSheet() || ss.getSheets()[0];
   var range = sh.getRange(1, 1, 1, HEADERS.length);
   range.setValues([HEADERS]);
@@ -247,6 +344,5 @@ function setupSheetHeaders() {
   for (var i = 1; i <= HEADERS.length; i++) {
     sh.autoResizeColumn(i);
   }
-  Logger.log("Headers formatted successfully!");
-  Logger.log("✅ Headers formatted and aligned successfully in Row 1!");
+  Logger.log("Headers formatted and aligned successfully in Row 1!");
 }

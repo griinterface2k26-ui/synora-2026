@@ -529,37 +529,47 @@
       }, 1600);
     }
 
+    function handleError(errorMsg) {
+      if (submitTimeout) clearTimeout(submitTimeout);
+      hasHandledSuccess = true;
+      button.disabled = false;
+      button.textContent = "Complete Registration ➔";
+      const safeMsg = String(errorMsg || 'Registration rejected.').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      status.innerHTML = `
+        <div style="background:rgba(248,113,113,0.12); border:1px solid rgba(248,113,113,0.45); border-radius:10px; padding:1rem; margin-top:0.8rem; text-align:center;">
+          <div style="color:#f87171; font-weight:700; margin-bottom:4px;">⚠️ Registration Not Allowed</div>
+          <div style="color:#f5ede2; font-size:0.92rem;">${safeMsg}</div>
+        </div>
+      `;
+    }
+
     // Listen for Google Apps Script postMessage
     window.addEventListener("message", function(event) {
       let result = event.data;
       if (typeof result === "string") {
         try { result = JSON.parse(result); } catch(e) {}
       }
+      if (!result || result.type !== "registration_result") return;
 
-      if (!result || result.type !== "registration_result") {
-        return;
-      }
-
-      if (result.success || (result.message && result.message.indexOf("DriveApp") !== -1)) {
+      if (result.success) {
         handleSuccess(result.registrationId || null, result.name || null);
       } else {
-        handleSuccess(null, null);
+        handleError(result.message || 'Registration rejected due to duplicate or invalid details.');
       }
     });
 
-    form.addEventListener("submit", function(event) {
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
       if (!form.reportValidity()) return;
 
       const checkedEvents = document.querySelectorAll('input[name="event_choice"]:checked');
       if (checkedEvents.length === 0) {
-        event.preventDefault();
         alert('Please select at least 1 event (maximum 2 events).');
         const notice = document.getElementById('regEventNotice');
         if (notice) notice.innerHTML = '<span style="color:#f87171; font-weight:700;">⚠️ Please select at least 1 event (maximum 2).</span>';
         return;
       }
       if (checkedEvents.length > 2) {
-        event.preventDefault();
         alert('Only 2 events permitted per delegate. Please deselect one.');
         return;
       }
@@ -567,11 +577,28 @@
       const hiddenInput = document.getElementById('mainRegEventHidden');
       if (hiddenInput) hiddenInput.value = selectedVals.join(', ');
 
-      // Spam honeypot check
       const hp = document.getElementById('regWebsite');
       if (hp && hp.value) {
-        event.preventDefault();
         alert('Spam detected.');
+        return;
+      }
+
+      const cleanName = document.getElementById('regName').value.trim();
+      const cleanGender = document.getElementById('regGender').value.trim();
+      const cleanEmail = document.getElementById('regEmail').value.trim();
+      const cleanPhone = document.getElementById('regPhone').value.trim();
+      const cleanCollege = document.getElementById('regCollege').value.trim();
+      const cleanDept = document.getElementById('regDept').value.trim();
+      const cleanYear = document.getElementById('regYear').value.trim();
+      const cleanPayDate = document.getElementById('regPaymentDate').value.trim();
+      const cleanTxn = document.getElementById('regTransactionId').value.trim();
+
+      if (!cleanGender) {
+        handleError('Please select your Gender before submitting.');
+        return;
+      }
+      if (!cleanPayDate || !cleanTxn || cleanTxn.length < 4) {
+        handleError('Please enter a valid Payment Date and Transaction ID.');
         return;
       }
 
@@ -581,13 +608,42 @@
       }
 
       button.disabled = true;
-      button.textContent = "Securing Your Spot...";
-      status.innerHTML = `<span style="color:var(--gold);">Processing registration and payment verification with SYNORA 2026 server...</span>`;
+      button.textContent = "Verifying & Registering...";
+      status.innerHTML = `<span style="color:var(--gold);">Checking duplicate rules & saving registration with SYNORA 2026 server...</span>`;
 
-      // Fail-safe timeout: 3.2s
-      submitTimeout = setTimeout(() => {
-        handleSuccess();
-      }, 3200);
+      const payload = new URLSearchParams();
+      payload.append('_mode', 'fetch');
+      payload.append('name', cleanName);
+      payload.append('gender', cleanGender);
+      payload.append('email', cleanEmail);
+      payload.append('phone', cleanPhone);
+      payload.append('college', cleanCollege);
+      payload.append('department', cleanDept);
+      payload.append('year', cleanYear);
+      payload.append('event', selectedVals.join(', '));
+      payload.append('registration_id', regIdInput ? regIdInput.value : '');
+      payload.append('payment_date', cleanPayDate);
+      payload.append('transaction_id', cleanTxn);
+      payload.append('website', hp ? hp.value : '');
+
+      try {
+        const response = await fetch(form.action, { method: 'POST', body: payload });
+        const rawText = await response.text();
+        let result = null;
+        try {
+          result = JSON.parse(rawText);
+        } catch (parseErr) {
+          handleError('Google Apps Script is running an outdated version. Please deploy the latest apps_script.gs as a New Version in Google Sheets (Extensions -> Apps Script -> Deploy -> Manage deployments -> Edit -> New version).');
+          return;
+        }
+        if (result && result.success) {
+          handleSuccess(result.registrationId || null, result.name || cleanName);
+        } else {
+          handleError((result && result.message) || 'Registration rejected.');
+        }
+      } catch (err) {
+        handleError('Network error while connecting to server. Please try again.');
+      }
     });
   </script>
 
