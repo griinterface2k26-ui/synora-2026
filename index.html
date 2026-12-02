@@ -33,6 +33,7 @@ button{cursor:pointer}
 .hidden{display:none!important}
 main{max-width:1160px;margin:0 auto;padding:0 1.25rem}
 .section{padding:3.5rem 0}
+section[id],.section[id]{scroll-margin-top:84px}
 .section-header{margin-bottom:1.75rem}
 .section-tag{display:block;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:.3rem}
 .section-title{font-size:clamp(1.7rem,3.2vw,2.3rem)}
@@ -1218,9 +1219,15 @@ body.intro-lock #fxRing{opacity:0!important}
     (function() {
         try {
             var isReload = false;
+            var hash = (window.location.hash || '').toLowerCase();
+            var search = (window.location.search || '').toLowerCase();
             if (sessionStorage.getItem('synora_intro_played') === 'true') isReload = true;
             if (window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) {
                 if (performance.getEntriesByType('navigation')[0].type === 'reload') isReload = true;
+            }
+            if (hash === '#registration' || /[?&](skipintro|direct|register)=/.test(search)) {
+                isReload = true;
+                window.__directToRegistration = true;
             }
             if (isReload) {
                 document.documentElement.classList.add('skip-intro-direct');
@@ -3719,8 +3726,20 @@ _இந்த மெசேஜை உங்கள் கல்லூரி வா
         let isCinemaVideoMuted = false;
         let hasEntranceTriggered = false;
 
+        function isDirectRegistrationNav() {
+            try {
+                if (window.__directToRegistration) return true;
+                var hash = (window.location.hash || '').toLowerCase();
+                var search = (window.location.search || '').toLowerCase();
+                return (hash === '#registration' || /[?&](skipintro|direct|register)=/.test(search));
+            } catch(e) {
+                return false;
+            }
+        }
+
         function isPageRefresh() {
             try {
+                if (isDirectRegistrationNav()) return true;
                 if (sessionStorage.getItem('synora_intro_played') === 'true') return true;
                 if (window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) {
                     if (performance.getEntriesByType('navigation')[0].type === 'reload') return true;
@@ -3729,18 +3748,37 @@ _இந்த மெசேஜை உங்கள் கல்லூரி வா
             return false;
         }
 
+        function scrollDirectlyToRegistration() {
+            const regEl = document.getElementById('registration');
+            if (!regEl) return;
+            regEl.classList.add('revealed', 'in');
+            regEl.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+            const doScroll = () => regEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+            doScroll();
+            requestAnimationFrame(doScroll);
+            setTimeout(doScroll, 150);
+            setTimeout(doScroll, 500);
+        }
+
         function initFullscreenIntroVideo() {
-            // If page is refreshed, skip video and let starting animations run immediately
+            // If page is refreshed or opened directly via Registration QR, skip intro video immediately
             if (isPageRefresh()) {
                 hasEntranceTriggered = true;
                 const overlay = document.getElementById('fullscreenVideoOverlay');
                 if (overlay) overlay.style.display = 'none';
+                const vidEl = document.getElementById('mainIntroVideo');
+                if (vidEl) {
+                    try { vidEl.pause(); } catch(e) {}
+                }
                 document.body.classList.remove('intro-lock');
                 document.body.classList.add('site-ready');
                 const mainContent = document.querySelector('main');
                 const navbar = document.querySelector('.navbar');
                 if (mainContent) mainContent.classList.add('website-grand-reveal');
                 if (navbar) navbar.classList.add('website-grand-reveal');
+                if (isDirectRegistrationNav()) {
+                    scrollDirectlyToRegistration();
+                }
                 return;
             }
 
@@ -5479,7 +5517,9 @@ _இந்த மெசேஜை உங்கள் கல்லூரி வா
  var introOpen = true;
 
  try {
-   if (sessionStorage.getItem('synora_intro_played') === 'true' || (window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0] && performance.getEntriesByType('navigation')[0].type === 'reload')) {
+   var directHash = (window.location.hash || '').toLowerCase() === '#registration';
+   var directSearch = /[?&](skipintro|direct|register)=/i.test(window.location.search || '');
+   if (window.__directToRegistration || directHash || directSearch || sessionStorage.getItem('synora_intro_played') === 'true' || (window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0] && performance.getEntriesByType('navigation')[0].type === 'reload')) {
      introOpen = false;
      body.classList.remove('intro-lock');
      body.classList.add('site-ready');
