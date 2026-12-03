@@ -2182,7 +2182,7 @@ body.intro-lock #fxRing{opacity:0!important}
             </div>
 
             <div class="reg-container" style="max-width:880px; margin:0 auto; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:2.2rem 2.4rem; box-shadow:0 16px 44px rgba(0,0,0,0.65);">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; border-bottom:1px solid var(--line); padding-bottom:1rem; margin-bottom:1.5rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; border-bottom:1px solid var(--line); padding-bottom:1rem; margin-bottom:1.25rem;">
                     <div>
                         <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--accent); letter-spacing:0.12em; text-transform:uppercase; font-weight:700;">● REGISTRATIONS ACTIVE • LIMITED CAPACITY</span>
                         <div style="font-size:1.18rem; font-weight:700; color:var(--text-main); margin-top:3px;">Delegate Registration Form</div>
@@ -2192,151 +2192,235 @@ body.intro-lock #fxRing{opacity:0!important}
                     </div>
                 </div>
 
-                <form id="mainRegistrationForm" autocomplete="off" action="https://script.google.com/macros/s/AKfycbx-H1BcdUSsc8iOoHDoVE4WKoE7U91je_KxT1ZoBipOIov3s6BXhVF8NpqBBd4LBiUG_A/exec" method="POST" target="mainRegIframe">
-                    <!-- Row 1: Full Name & Gender -->
-                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.25rem;">
-                        <div class="pass-form-group">
-                            <label for="mainRegName"><span data-i18n="reg_lbl_name">Full Name *</span></label>
-                            <input type="text" id="mainRegName" name="name" class="pass-form-input" required maxlength="100" placeholder="e.g. Alex Morgan / கே. சரவணன்" oninput="syncRegistrationToPass()">
+                <!-- 2-Step Progress Indicator -->
+                <div id="regStepBar" style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:1.5rem;">
+                    <div id="regStepInd1" style="padding:0.65rem 0.9rem; border-radius:8px; border:1px solid var(--accent); background:rgba(224,168,78,0.14); color:var(--text-main); font-size:0.86rem; font-weight:700; display:flex; align-items:center; gap:0.5rem;">
+                        <span style="width:22px; height:22px; border-radius:50%; background:var(--accent); color:#120c07; display:inline-flex; align-items:center; justify-content:center; font-size:0.78rem; font-weight:800;">1</span>
+                        <span>Delegate &amp; Events</span>
+                    </div>
+                    <div id="regStepInd2" style="padding:0.65rem 0.9rem; border-radius:8px; border:1px solid var(--line); background:rgba(14,9,5,0.45); color:var(--text-muted); font-size:0.86rem; font-weight:600; display:flex; align-items:center; gap:0.5rem;">
+                        <span style="width:22px; height:22px; border-radius:50%; background:rgba(255,255,255,0.1); color:var(--text-muted); display:inline-flex; align-items:center; justify-content:center; font-size:0.78rem; font-weight:800;">2</span>
+                        <span>Payment QR &amp; Proof</span>
+                    </div>
+                </div>
+
+                <form id="mainRegistrationForm" autocomplete="off" novalidate action="https://script.google.com/macros/s/AKfycbx-H1BcdUSsc8iOoHDoVE4WKoE7U91je_KxT1ZoBipOIov3s6BXhVF8NpqBBd4LBiUG_A/exec" method="POST" target="mainRegIframe">
+
+                    <!-- ==================== PAGE 1: DELEGATE & EVENT DETAILS ==================== -->
+                    <div id="regStep1">
+                        <!-- Row 1: Full Name & Gender -->
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.25rem;">
+                            <div class="pass-form-group">
+                                <label for="mainRegName"><span data-i18n="reg_lbl_name">Full Name *</span></label>
+                                <input type="text" id="mainRegName" name="name" class="pass-form-input" required maxlength="100" placeholder="e.g. Alex Morgan / கே. சரவணன்" oninput="syncRegistrationToPass()">
+                            </div>
+                            <div class="pass-form-group">
+                                <label for="mainRegGender"><span data-i18n="reg_lbl_gender">Gender *</span></label>
+                                <select id="mainRegGender" name="gender" class="pass-form-input" style="background:#120c07;" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
                         </div>
-                        <div class="pass-form-group">
-                            <label for="mainRegGender"><span data-i18n="reg_lbl_gender">Gender *</span></label>
-                            <select id="mainRegGender" name="gender" class="pass-form-input" style="background:#120c07;" required>
-                                <option value="">Select Gender</option>
-                                <option value="Male">Male</option>
-                                <option value="Female">Female</option>
-                                <option value="Other">Other</option>
-                            </select>
+
+                        <!-- Row 2: Email & Phone -->
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.25rem; margin-top:0.75rem;">
+                            <div class="pass-form-group">
+                                <label for="mainRegEmail"><span data-i18n="reg_lbl_email">Email Address *</span></label>
+                                <input type="email" id="mainRegEmail" name="email" class="pass-form-input" required maxlength="254" placeholder="e.g. alex@university.edu">
+                            </div>
+                            <div class="pass-form-group">
+                                <label for="mainRegPhone"><span data-i18n="reg_lbl_phone">Phone / WhatsApp Number *</span></label>
+                                <input type="tel" id="mainRegPhone" name="phone" class="pass-form-input" required pattern="[0-9+() -]{7,20}" placeholder="e.g. +91 98765 43210">
+                            </div>
+                        </div>
+
+                        <!-- Row 3: College & Department -->
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.25rem; margin-top:0.75rem;">
+                            <div class="pass-form-group">
+                                <label for="mainRegCollege"><span data-i18n="reg_lbl_college">College / Institution Name *</span></label>
+                                <input type="text" id="mainRegCollege" name="college" class="pass-form-input" required placeholder="e.g. National Engineering College" oninput="syncRegistrationToPass()">
+                            </div>
+                            <div class="pass-form-group">
+                                <label for="mainRegDept"><span data-i18n="reg_lbl_dept">Department *</span></label>
+                                <input type="text" id="mainRegDept" name="department" class="pass-form-input" required placeholder="e.g. Computer Science & Engineering" oninput="syncRegistrationToPass()">
+                            </div>
+                        </div>
+
+                        <!-- Row 4: Year of Study -->
+                        <div style="margin-top:0.75rem;">
+                            <div class="pass-form-group">
+                                <label for="mainRegYear"><span data-i18n="reg_lbl_year">Year of Study *</span></label>
+                                <select id="mainRegYear" name="year" class="pass-form-input" style="background:#120c07;" required>
+                                    <option value="" selected>Select Year</option>
+                                    <option value="1st Year">1st Year</option>
+                                    <option value="2nd Year">2nd Year</option>
+                                    <option value="3rd Year">3rd Year</option>
+                                    <option value="Final Year">Final Year</option>
+                                    <option value="PG / MCA">PG / MCA</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Row 5: Event Selection (Checkboxes, Maximum 2 selections) -->
+                        <div class="pass-form-group" style="margin-top:1rem;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:0.4rem;">
+                                <label style="margin:0;"><span data-i18n="reg_lbl_events">Select Your Events (Only 2 Selections Permitted) *</span></label>
+                                <span id="regEventCountBadge" style="font-size:0.8rem; color:var(--accent); font-family:var(--font-mono); font-weight:700;">Selected: 0 / 2</span>
+                            </div>
+                            <div class="reg-event-grid" id="regEventGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:0.65rem; background:rgba(14,9,5,0.7); border:1px solid var(--line); border-radius:8px; padding:0.95rem;">
+                                <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
+                                    <input type="checkbox" name="event_choice" value="TechVista (Paper Presentation)" onchange="handleRegEventCheckbox(this)">
+                                    <span>TechVista (Paper Presentation)</span>
+                                </label>
+                                <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
+                                    <input type="checkbox" name="event_choice" value="PromptX (Prompt Engineering)" onchange="handleRegEventCheckbox(this)">
+                                    <span>PromptX (Prompt Engineering)</span>
+                                </label>
+                                <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
+                                    <input type="checkbox" name="event_choice" value="Bug Busters (Code Debugging)" onchange="handleRegEventCheckbox(this)">
+                                    <span>Bug Busters (Code Debugging)</span>
+                                </label>
+                                <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
+                                    <input type="checkbox" name="event_choice" value="BrainByte (Tech Quiz)" onchange="handleRegEventCheckbox(this)">
+                                    <span>BrainByte (Tech Quiz)</span>
+                                </label>
+                                <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
+                                    <input type="checkbox" name="event_choice" value="Startup Sprint (Idea Challenge)" onchange="handleRegEventCheckbox(this)">
+                                    <span>Startup Sprint (Idea Challenge)</span>
+                                </label>
+                                <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
+                                    <input type="checkbox" name="event_choice" value="CircuitCraft (IoT Prototype)" onchange="handleRegEventCheckbox(this)">
+                                    <span>CircuitCraft (IoT Prototype)</span>
+                                </label>
+                                <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
+                                    <input type="checkbox" name="event_choice" value="Pixel to Product (Hackathon)" onchange="handleRegEventCheckbox(this)">
+                                    <span>Pixel to Product (Hackathon)</span>
+                                </label>
+                                <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
+                                    <input type="checkbox" name="event_choice" value="IdeaSpark (My Idea Pitch)" onchange="handleRegEventCheckbox(this)">
+                                    <span>IdeaSpark (My Idea Pitch)</span>
+                                </label>
+                                <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
+                                    <input type="checkbox" name="event_choice" value="Code & Chaos (Fun & Dumb Charades)" onchange="handleRegEventCheckbox(this)">
+                                    <span>Code &amp; Chaos (Fun &amp; Charades)</span>
+                                </label>
+                                <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
+                                    <input type="checkbox" name="event_choice" value="ReTech Revolution (E-Waste Innovation)" onchange="handleRegEventCheckbox(this)">
+                                    <span>ReTech Revolution (E-Waste)</span>
+                                </label>
+                                <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
+                                    <input type="checkbox" name="event_choice" value="Talent Fiesta (Open Talent Stage)" onchange="handleRegEventCheckbox(this)">
+                                    <span>Talent Fiesta (Open Stage)</span>
+                                </label>
+                            </div>
+                            <input type="hidden" name="event" id="mainRegEventHidden" value="">
+                            <input type="hidden" name="registration_id" id="mainRegIdHidden" value="">
+                            <div id="regEventNotice" style="font-size:0.83rem; color:var(--text-muted); margin-top:0.4rem;">
+                                * Select exactly 1 or 2 events to participate.
+                            </div>
+                        </div>
+
+                        <div id="regStep1Error" style="margin-top:0.75rem; text-align:center;"></div>
+
+                        <div style="margin-top:1.35rem;">
+                            <button type="button" id="mainRegNextBtn" class="btn-glow" onclick="goToRegStep2()" style="width:100%; padding:0.95rem; font-size:1.05rem;">
+                                Next: Proceed to Payment QR ➔
+                            </button>
                         </div>
                     </div>
 
-                    <!-- Row 2: Email & Phone -->
-                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.25rem; margin-top:0.75rem;">
-                        <div class="pass-form-group">
-                            <label for="mainRegEmail"><span data-i18n="reg_lbl_email">Email Address *</span></label>
-                            <input type="email" id="mainRegEmail" name="email" class="pass-form-input" required maxlength="254" placeholder="e.g. alex@university.edu">
+                    <!-- ==================== PAGE 2: UPI PAYMENT QR & PROOF UPLOAD ==================== -->
+                    <div id="regStep2" style="display:none;">
+                        <!-- Delegate Summary Bar -->
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; background:rgba(14,9,5,0.65); border:1px solid var(--line); border-radius:8px; padding:0.75rem 1rem; margin-bottom:1.25rem;">
+                            <div style="font-size:0.88rem; color:var(--text-muted);">
+                                <strong style="color:var(--accent);" id="step2SummaryName">Delegate</strong>
+                                <span style="margin:0 6px;">•</span>
+                                <span id="step2SummaryEvents" style="color:var(--text-main);">Events</span>
+                            </div>
+                            <button type="button" onclick="goToRegStep1()" style="background:transparent; border:1px solid rgba(224,168,78,0.45); color:var(--accent); border-radius:6px; padding:0.32rem 0.75rem; font-size:0.82rem; font-weight:600; cursor:pointer;">
+                                ← Edit Details
+                            </button>
                         </div>
-                        <div class="pass-form-group">
-                            <label for="mainRegPhone"><span data-i18n="reg_lbl_phone">Phone / WhatsApp Number *</span></label>
-                            <input type="tel" id="mainRegPhone" name="phone" class="pass-form-input" required pattern="[0-9+() -]{7,20}" placeholder="e.g. +91 98765 43210">
-                        </div>
-                    </div>
 
-                    <!-- Row 3: College & Department -->
-                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.25rem; margin-top:0.75rem;">
-                        <div class="pass-form-group">
-                            <label for="mainRegCollege"><span data-i18n="reg_lbl_college">College / Institution Name *</span></label>
-                            <input type="text" id="mainRegCollege" name="college" class="pass-form-input" required placeholder="e.g. National Engineering College" oninput="syncRegistrationToPass()">
-                        </div>
-                        <div class="pass-form-group">
-                            <label for="mainRegDept"><span data-i18n="reg_lbl_dept">Department *</span></label>
-                            <input type="text" id="mainRegDept" name="department" class="pass-form-input" required placeholder="e.g. Computer Science & Engineering" oninput="syncRegistrationToPass()">
-                        </div>
-                    </div>
+                        <!-- Payment QR Code Box -->
+                        <div style="background:rgba(14,9,5,0.72); border:1px solid rgba(224,168,78,0.35); border-radius:12px; padding:1.5rem; text-align:center; margin-bottom:1.25rem;">
+                            <div style="font-family:var(--font-mono); font-size:0.76rem; color:var(--accent); letter-spacing:0.12em; text-transform:uppercase; font-weight:700; margin-bottom:0.35rem;">
+                                STEP 2 • SCAN &amp; PAY REGISTRATION FEE
+                            </div>
+                            <h3 style="margin:0 0 0.9rem; font-size:1.22rem; color:var(--text-main);">Official Symposium UPI QR</h3>
 
-                    <!-- Row 4: Year of Study -->
-                    <div style="margin-top:0.75rem;">
-                        <div class="pass-form-group">
-                            <label for="mainRegYear"><span data-i18n="reg_lbl_year">Year of Study *</span></label>
-                            <select id="mainRegYear" name="year" class="pass-form-input" style="background:#120c07;" required>
-                                <option value="">Select Year of Study</option>
-                                <option value="1st Year">1st Year</option>
-                                <option value="2nd Year">2nd Year</option>
-                                <option value="3rd Year" selected>3rd Year</option>
-                                <option value="Final Year">Final Year</option>
-                                <option value="PG / MCA">PG / MCA</option>
-                            </select>
-                        </div>
-                    </div>
+                            <div style="display:inline-block; background:#ffffff; padding:12px; border-radius:12px; border:3px solid var(--accent); box-shadow:0 10px 30px rgba(0,0,0,0.5);">
+                                <img src="payment_qr.jpg" alt="UPI Payment QR - PONMUTHU P" style="display:block; width:240px; max-width:68vw; height:auto; border-radius:8px;">
+                            </div>
 
-                    <!-- Row 5: Event Selection (Checkboxes, Maximum 2 selections) -->
-                    <div class="pass-form-group" style="margin-top:1rem;">
-                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:0.4rem;">
-                            <label style="margin:0;"><span data-i18n="reg_lbl_events">Select Your Events (Only 2 Selections Permitted) *</span></label>
-                            <span id="regEventCountBadge" style="font-size:0.8rem; color:var(--accent); font-family:var(--font-mono); font-weight:700;">Selected: 0 / 2</span>
+                            <div style="margin-top:0.9rem; display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                                <span style="font-family:var(--font-mono); font-size:0.88rem; color:#f5ede2; background:rgba(255,255,255,0.06); border:1px solid var(--line); padding:0.4rem 0.75rem; border-radius:6px;">
+                                    UPI ID: <strong id="mainUpiIdText" style="color:var(--accent);">ponmuthu346-1@okhdfcbank</strong>
+                                </span>
+                                <button type="button" onclick="copyMainUpiId(this)" style="background:rgba(224,168,78,0.16); border:1px solid rgba(224,168,78,0.5); color:var(--accent); border-radius:6px; padding:0.4rem 0.8rem; font-size:0.82rem; font-weight:700; cursor:pointer;">
+                                    Copy UPI ID
+                                </button>
+                                <a href="upi://pay?pa=ponmuthu346-1@okhdfcbank&pn=PONMUTHU%20P&cu=INR" style="background:var(--accent); color:#120c07; border-radius:6px; padding:0.42rem 0.85rem; font-size:0.82rem; font-weight:700; text-decoration:none;">
+                                    Open UPI App
+                                </a>
+                            </div>
+                            <p style="font-size:0.84rem; color:var(--text-muted); margin:0.65rem 0 0;">
+                                After completing payment via GPay / PhonePe / Paytm, enter your Transaction ID and upload the payment screenshot below.
+                            </p>
                         </div>
-                        <div class="reg-event-grid" id="regEventGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:0.65rem; background:rgba(14,9,5,0.7); border:1px solid var(--line); border-radius:8px; padding:0.95rem;">
-                            <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
-                                <input type="checkbox" name="event_choice" value="TechVista (Paper Presentation)" onchange="handleRegEventCheckbox(this)">
-                                <span>TechVista (Paper Presentation)</span>
-                            </label>
-                            <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
-                                <input type="checkbox" name="event_choice" value="PromptX (Prompt Engineering)" onchange="handleRegEventCheckbox(this)">
-                                <span>PromptX (Prompt Engineering)</span>
-                            </label>
-                            <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
-                                <input type="checkbox" name="event_choice" value="Bug Busters (Code Debugging)" onchange="handleRegEventCheckbox(this)">
-                                <span>Bug Busters (Code Debugging)</span>
-                            </label>
-                            <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
-                                <input type="checkbox" name="event_choice" value="BrainByte (Tech Quiz)" onchange="handleRegEventCheckbox(this)">
-                                <span>BrainByte (Tech Quiz)</span>
-                            </label>
-                            <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
-                                <input type="checkbox" name="event_choice" value="Startup Sprint (Idea Challenge)" onchange="handleRegEventCheckbox(this)">
-                                <span>Startup Sprint (Idea Challenge)</span>
-                            </label>
-                            <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
-                                <input type="checkbox" name="event_choice" value="CircuitCraft (IoT Prototype)" onchange="handleRegEventCheckbox(this)">
-                                <span>CircuitCraft (IoT Prototype)</span>
-                            </label>
-                            <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
-                                <input type="checkbox" name="event_choice" value="Pixel to Product (Hackathon)" onchange="handleRegEventCheckbox(this)">
-                                <span>Pixel to Product (Hackathon)</span>
-                            </label>
-                            <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
-                                <input type="checkbox" name="event_choice" value="IdeaSpark (My Idea Pitch)" onchange="handleRegEventCheckbox(this)">
-                                <span>IdeaSpark (My Idea Pitch)</span>
-                            </label>
-                            <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
-                                <input type="checkbox" name="event_choice" value="Code & Chaos (Fun & Dumb Charades)" onchange="handleRegEventCheckbox(this)">
-                                <span>Code & Chaos (Fun & Charades)</span>
-                            </label>
-                            <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
-                                <input type="checkbox" name="event_choice" value="ReTech Revolution (E-Waste Innovation)" onchange="handleRegEventCheckbox(this)">
-                                <span>ReTech Revolution (E-Waste)</span>
-                            </label>
-                            <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
-                                <input type="checkbox" name="event_choice" value="Talent Fiesta (Open Talent Stage)" onchange="handleRegEventCheckbox(this)">
-                                <span>Talent Fiesta (Open Stage)</span>
-                            </label>
-                        </div>
-                        <input type="hidden" name="event" id="mainRegEventHidden" value="">
-                        <input type="hidden" name="registration_id" id="mainRegIdHidden" value="">
-                        <div id="regEventNotice" style="font-size:0.83rem; color:var(--text-muted); margin-top:0.4rem;">
-                            * Select exactly 1 or 2 events to participate.
-                        </div>
-                    </div>
 
-                    <!-- Row 5: Payment Date & Transaction ID -->
-                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.25rem; margin-top:0.75rem;">
-                        <div class="pass-form-group">
-                            <label for="mainRegPaymentDate"><span data-i18n="reg_lbl_pay_date">Payment Date *</span></label>
-                            <input type="date" id="mainRegPaymentDate" name="payment_date" class="pass-form-input" style="background:#120c07;" required>
+                        <!-- Payment Date & Transaction ID -->
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.25rem;">
+                            <div class="pass-form-group">
+                                <label for="mainRegPaymentDate"><span data-i18n="reg_lbl_pay_date">Payment Date *</span></label>
+                                <input type="date" id="mainRegPaymentDate" name="payment_date" class="pass-form-input" style="background:#120c07;">
+                            </div>
+                            <div class="pass-form-group">
+                                <label for="mainRegTransactionId"><span data-i18n="reg_lbl_txn_id">Transaction ID / UTR *</span></label>
+                                <input type="text" id="mainRegTransactionId" name="transaction_id" class="pass-form-input" placeholder="e.g. UTR / UPI Ref / TXN12345678">
+                            </div>
                         </div>
-                        <div class="pass-form-group">
-                            <label for="mainRegTransactionId"><span data-i18n="reg_lbl_txn_id">Transaction ID *</span></label>
-                            <input type="text" id="mainRegTransactionId" name="transaction_id" class="pass-form-input" required placeholder="e.g. UTR / UPI Ref / TXN12345678">
+
+                        <!-- Payment Proof Screenshot Upload -->
+                        <div class="pass-form-group" style="margin-top:0.9rem;">
+                            <label for="mainRegProofInput"><span>Upload Payment Proof Screenshot *</span></label>
+                            <div style="background:rgba(14,9,5,0.7); border:1px dashed rgba(224,168,78,0.55); border-radius:8px; padding:1rem; text-align:center;">
+                                <input type="file" id="mainRegProofInput" accept="image/*" onchange="handleMainProofUpload(this)" style="color:var(--text-main); font-size:0.9rem; max-width:100%;">
+                                <div style="font-size:0.8rem; color:var(--text-muted); margin-top:0.4rem;">
+                                    Accepted: JPG, PNG, WEBP screenshot of your successful UPI payment (stored safely in Google Sheet).
+                                </div>
+                                <div id="mainRegProofPreviewWrap" style="display:none; margin-top:0.85rem; padding-top:0.75rem; border-top:1px solid var(--line);">
+                                    <img id="mainRegProofPreviewImg" src="" alt="Payment Proof Preview" style="max-height:170px; max-width:100%; border-radius:6px; border:1px solid var(--accent);">
+                                    <div id="mainRegProofMeta" style="font-size:0.8rem; color:#4ade80; font-family:var(--font-mono); margin-top:0.4rem;"></div>
+                                </div>
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- Spam honeypot -->
-                    <div style="position:absolute; left:-9999px; opacity:0; height:0; width:0;" aria-hidden="true">
-                        <input type="text" name="website" id="mainRegWebsite" tabindex="-1" autocomplete="off">
-                    </div>
+                        <!-- Spam honeypot -->
+                        <div style="position:absolute; left:-9999px; opacity:0; height:0; width:0;" aria-hidden="true">
+                            <input type="text" name="website" id="mainRegWebsite" tabindex="-1" autocomplete="off">
+                        </div>
 
-                    <div style="margin-top:1.1rem;">
-                        <label class="event-check-item" style="cursor:pointer; display:flex; align-items:flex-start; gap:0.55rem; font-size:0.88rem; color:var(--text-muted);">
-                            <input type="checkbox" required style="margin-top:0.22rem;">
-                            <span data-i18n="reg_lbl_consent">I confirm all registration and payment details provided are accurate.</span>
-                        </label>
-                    </div>
+                        <div style="margin-top:1.1rem;">
+                            <label class="event-check-item" style="cursor:pointer; display:flex; align-items:flex-start; gap:0.55rem; font-size:0.88rem; color:var(--text-muted);">
+                                <input type="checkbox" id="mainRegConsent" style="margin-top:0.22rem;">
+                                <span data-i18n="reg_lbl_consent">I confirm all registration and payment details provided are accurate.</span>
+                            </label>
+                        </div>
 
-                    <div style="margin-top:1.5rem; display:flex; flex-direction:column; gap:0.75rem;">
-                        <button type="submit" id="mainRegSubmitBtn" class="btn-glow" style="width:100%; padding:0.95rem; font-size:1.05rem;" data-i18n="reg_btn_submit">
-                            Complete Registration ➔
-                        </button>
-                        <div id="mainRegStatus" role="status" aria-live="polite" style="text-align:center;"></div>
+                        <div style="margin-top:1.5rem; display:grid; grid-template-columns:1fr 2fr; gap:0.85rem;">
+                            <button type="button" onclick="goToRegStep1()" class="btn-outline" style="padding:0.95rem; font-size:0.98rem;">
+                                ← Back
+                            </button>
+                            <button type="submit" id="mainRegSubmitBtn" class="btn-glow" style="width:100%; padding:0.95rem; font-size:1.05rem;" data-i18n="reg_btn_submit">
+                                Complete Registration ➔
+                            </button>
+                        </div>
+                        <div id="mainRegStatus" role="status" aria-live="polite" style="text-align:center; margin-top:0.75rem;"></div>
                     </div>
                 </form>
 
@@ -5334,6 +5418,180 @@ _இந்த மெசேஜை உங்கள் கல்லூரி வா
         }
 
         // Erase and empty all registration values on load / refresh
+        let mainProofCompressed = null; // { base64, type, name }
+
+        function showRegStep(stepNum) {
+            const s1 = document.getElementById('regStep1');
+            const s2 = document.getElementById('regStep2');
+            const ind1 = document.getElementById('regStepInd1');
+            const ind2 = document.getElementById('regStepInd2');
+            if (!s1 || !s2) return;
+
+            if (stepNum === 2) {
+                s1.style.display = 'none';
+                s2.style.display = 'block';
+                if (ind1) {
+                    ind1.style.borderColor = 'rgba(74,222,128,0.5)';
+                    ind1.style.background = 'rgba(34,197,94,0.1)';
+                    ind1.style.color = '#4ade80';
+                }
+                if (ind2) {
+                    ind2.style.borderColor = 'var(--accent)';
+                    ind2.style.background = 'rgba(224,168,78,0.14)';
+                    ind2.style.color = 'var(--text-main)';
+                }
+                const summaryName = document.getElementById('step2SummaryName');
+                const summaryEvents = document.getElementById('step2SummaryEvents');
+                const nVal = document.getElementById('mainRegName') ? document.getElementById('mainRegName').value.trim() : 'Delegate';
+                const checked = Array.from(document.querySelectorAll('input[name="event_choice"]:checked')).map(c => c.value);
+                if (summaryName) summaryName.textContent = nVal;
+                if (summaryEvents) summaryEvents.textContent = checked.join(' + ');
+            } else {
+                s2.style.display = 'none';
+                s1.style.display = 'block';
+                if (ind1) {
+                    ind1.style.borderColor = 'var(--accent)';
+                    ind1.style.background = 'rgba(224,168,78,0.14)';
+                    ind1.style.color = 'var(--text-main)';
+                }
+                if (ind2) {
+                    ind2.style.borderColor = 'var(--line)';
+                    ind2.style.background = 'rgba(14,9,5,0.45)';
+                    ind2.style.color = 'var(--text-muted)';
+                }
+            }
+        }
+
+        function goToRegStep1(silent) {
+            if (!silent && typeof playCyberClick === 'function') playCyberClick();
+            showRegStep(1);
+            const err1 = document.getElementById('regStep1Error');
+            if (err1) err1.innerHTML = '';
+        }
+
+        function goToRegStep2() {
+            if (typeof playCyberClick === 'function') playCyberClick();
+            const err1 = document.getElementById('regStep1Error');
+            if (err1) err1.innerHTML = '';
+
+            const step1Ids = ['mainRegName', 'mainRegGender', 'mainRegEmail', 'mainRegPhone', 'mainRegCollege', 'mainRegDept', 'mainRegYear'];
+            for (const id of step1Ids) {
+                const el = document.getElementById(id);
+                if (el && !el.checkValidity()) {
+                    el.reportValidity();
+                    return;
+                }
+                if (el && !el.value.trim()) {
+                    el.focus();
+                    if (err1) err1.innerHTML = '<span style="color:#f87171; font-size:0.9rem; font-weight:600;">⚠️ Please fill in all required delegate details before proceeding.</span>';
+                    return;
+                }
+            }
+
+            const checkedEvents = document.querySelectorAll('input[name="event_choice"]:checked');
+            if (checkedEvents.length === 0) {
+                const notice = document.getElementById('regEventNotice');
+                if (notice) notice.innerHTML = '<span style="color:#f87171; font-weight:700;">⚠️ Please select at least 1 event (maximum 2).</span>';
+                if (err1) err1.innerHTML = '<span style="color:#f87171; font-size:0.9rem; font-weight:600;">⚠️ Please select 1 or 2 events to continue.</span>';
+                return;
+            }
+            if (checkedEvents.length > 2) {
+                alert('Only 2 events permitted per delegate. Please deselect one.');
+                return;
+            }
+
+            showRegStep(2);
+            const regSec = document.getElementById('registration');
+            if (regSec) regSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function copyMainUpiId(btn) {
+            const upi = 'ponmuthu346-1@okhdfcbank';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(upi).then(() => {
+                    if (btn) {
+                        const prev = btn.textContent;
+                        btn.textContent = 'Copied ✓';
+                        setTimeout(() => { btn.textContent = prev; }, 1800);
+                    }
+                }).catch(() => {});
+            }
+        }
+
+        function compressImageFile(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const maxDim = 1000;
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w >= h) {
+                                h = Math.round((h * maxDim) / w);
+                                w = maxDim;
+                            } else {
+                                w = Math.round((w * maxDim) / h);
+                                h = maxDim;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                        const base64 = dataUrl.split(',')[1] || '';
+                        resolve({
+                            base64: base64,
+                            dataUrl: dataUrl,
+                            type: 'image/jpeg',
+                            name: file.name || 'payment_proof.jpg'
+                        });
+                    };
+                    img.onerror = () => reject(new Error('Invalid image file selected.'));
+                    img.src = evt.target.result;
+                };
+                reader.onerror = () => reject(new Error('Could not read file.'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleMainProofUpload(input) {
+            const wrap = document.getElementById('mainRegProofPreviewWrap');
+            const img = document.getElementById('mainRegProofPreviewImg');
+            const meta = document.getElementById('mainRegProofMeta');
+            mainProofCompressed = null;
+
+            if (!input || !input.files || !input.files[0]) {
+                if (wrap) wrap.style.display = 'none';
+                return;
+            }
+            const file = input.files[0];
+            if (!file.type.startsWith('image/')) {
+                alert('Please select a valid image screenshot (JPG, PNG, WEBP).');
+                input.value = '';
+                if (wrap) wrap.style.display = 'none';
+                return;
+            }
+            try {
+                const compressed = await compressImageFile(file);
+                mainProofCompressed = compressed;
+                if (img) img.src = compressed.dataUrl;
+                if (meta) {
+                    const kb = Math.round((compressed.base64.length * 3) / 4 / 1024);
+                    meta.textContent = `✓ Screenshot Ready (${compressed.name} • ~${kb} KB)`;
+                }
+                if (wrap) wrap.style.display = 'block';
+            } catch (e) {
+                alert('Could not process image screenshot. Please try a different image.');
+                input.value = '';
+                if (wrap) wrap.style.display = 'none';
+            }
+        }
+
+        // Completely clear registration form values whenever page loads or refreshes
         function clearRegistrationForm() {
             const form = document.getElementById('mainRegistrationForm');
             if (form) {
@@ -5347,6 +5605,14 @@ _இந்த மெசேஜை உங்கள் கல்லூரி வா
             if (gender) gender.selectedIndex = 0;
             const year = document.getElementById('mainRegYear');
             if (year) year.selectedIndex = 0;
+
+            const proofInput = document.getElementById('mainRegProofInput');
+            if (proofInput) proofInput.value = '';
+            const proofWrap = document.getElementById('mainRegProofPreviewWrap');
+            if (proofWrap) proofWrap.style.display = 'none';
+            const consentEl = document.getElementById('mainRegConsent');
+            if (consentEl) consentEl.checked = false;
+            mainProofCompressed = null;
 
             document.querySelectorAll('input[name="event_choice"]').forEach(cb => { cb.checked = false; });
             const badge = document.getElementById('regEventCountBadge');
@@ -5370,6 +5636,9 @@ _இந்த மெசேஜை உங்கள் கல்லூரி வா
             }
             const statusDiv = document.getElementById('mainRegStatus');
             if (statusDiv) statusDiv.innerHTML = '';
+            const err1 = document.getElementById('regStep1Error');
+            if (err1) err1.innerHTML = '';
+            showRegStep(1);
         }
 
         // Initialize on page load: Default is English as requested
@@ -5384,23 +5653,16 @@ _இந்த மெசேஜை உங்கள் கல்லூரி வா
             clearRegistrationForm();
             window.addEventListener('pageshow', clearRegistrationForm);
 
-            // Setup main registration form submit handler (with strict server duplicate & column verification)
+            // Setup main registration form submit handler (2-step + payment proof upload + strict duplicate check)
             const mainRegForm = document.getElementById('mainRegistrationForm');
             if (mainRegForm) {
                 mainRegForm.addEventListener('submit', async function(event) {
                     event.preventDefault();
-                    if (!mainRegForm.reportValidity()) return;
 
-                    // Verify event checkboxes (1 or 2 required)
                     const checkedEvents = document.querySelectorAll('input[name="event_choice"]:checked');
-                    if (checkedEvents.length === 0) {
-                        alert('Please select at least 1 event (maximum 2 events).');
-                        const notice = document.getElementById('regEventNotice');
-                        if (notice) notice.innerHTML = '<span style="color:#f87171; font-weight:700;">⚠️ Please select at least 1 event (maximum 2).</span>';
-                        return;
-                    }
-                    if (checkedEvents.length > 2) {
-                        alert('Only 2 events permitted per delegate. Please deselect one.');
+                    if (checkedEvents.length === 0 || checkedEvents.length > 2) {
+                        goToRegStep1(true);
+                        alert('Please select 1 or 2 events first.');
                         return;
                     }
 
@@ -5419,50 +5681,63 @@ _இந்த மெசேஜை உங்கள் கல்லூரி வா
                         return;
                     }
 
-                    const nameEl = document.getElementById('mainRegName');
-                    const genderEl = document.getElementById('mainRegGender');
-                    const emailEl = document.getElementById('mainRegEmail');
-                    const phoneEl = document.getElementById('mainRegPhone');
-                    const collegeEl = document.getElementById('mainRegCollege');
-                    const deptEl = document.getElementById('mainRegDept');
-                    const yearEl = document.getElementById('mainRegYear');
-                    const payDateEl = document.getElementById('mainRegPaymentDate');
-                    const txnEl = document.getElementById('mainRegTransactionId');
+                    const cleanName = document.getElementById('mainRegName') ? document.getElementById('mainRegName').value.trim() : '';
+                    const cleanGender = document.getElementById('mainRegGender') ? document.getElementById('mainRegGender').value.trim() : '';
+                    const cleanEmail = document.getElementById('mainRegEmail') ? document.getElementById('mainRegEmail').value.trim() : '';
+                    const cleanPhone = document.getElementById('mainRegPhone') ? document.getElementById('mainRegPhone').value.trim() : '';
+                    const cleanCollege = document.getElementById('mainRegCollege') ? document.getElementById('mainRegCollege').value.trim() : '';
+                    const cleanDept = document.getElementById('mainRegDept') ? document.getElementById('mainRegDept').value.trim() : '';
+                    const cleanYear = document.getElementById('mainRegYear') ? document.getElementById('mainRegYear').value.trim() : '';
+                    const cleanPayDate = document.getElementById('mainRegPaymentDate') ? document.getElementById('mainRegPaymentDate').value.trim() : '';
+                    const cleanTxn = document.getElementById('mainRegTransactionId') ? document.getElementById('mainRegTransactionId').value.trim() : '';
 
-                    const cleanName = nameEl ? nameEl.value.trim() : '';
-                    const cleanGender = genderEl ? genderEl.value.trim() : '';
-                    const cleanEmail = emailEl ? emailEl.value.trim() : '';
-                    const cleanPhone = phoneEl ? phoneEl.value.trim() : '';
-                    const cleanCollege = collegeEl ? collegeEl.value.trim() : '';
-                    const cleanDept = deptEl ? deptEl.value.trim() : '';
-                    const cleanYear = yearEl ? yearEl.value.trim() : '';
-                    const cleanPayDate = payDateEl ? payDateEl.value.trim() : '';
-                    const cleanTxn = txnEl ? txnEl.value.trim() : '';
-
-                    if (!cleanGender) {
-                        handleMainRegError('Please select your Gender before submitting.');
+                    if (!cleanName || !cleanGender || !cleanEmail || !cleanPhone || !cleanCollege || !cleanDept || !cleanYear) {
+                        goToRegStep1(true);
+                        handleMainRegError('Please fill out all required fields in Step 1.');
                         return;
                     }
-                    if (!cleanPayDate || !cleanTxn || cleanTxn.length < 4) {
-                        handleMainRegError('Please enter a valid Payment Date and Transaction ID (at least 4 characters).');
+                    if (!cleanPayDate) {
+                        handleMainRegError('Please select your Payment Date.');
+                        return;
+                    }
+                    if (!cleanTxn || cleanTxn.length < 4) {
+                        handleMainRegError('Please enter a valid Transaction ID / UTR (at least 4 characters).');
+                        return;
+                    }
+
+                    const proofInput = document.getElementById('mainRegProofInput');
+                    if (!mainProofCompressed) {
+                        if (proofInput && proofInput.files && proofInput.files[0]) {
+                            await handleMainProofUpload(proofInput);
+                        }
+                    }
+                    if (!mainProofCompressed || !mainProofCompressed.base64) {
+                        handleMainRegError('Please upload your Payment Proof Screenshot before completing registration.');
+                        return;
+                    }
+
+                    const consentEl = document.getElementById('mainRegConsent');
+                    if (consentEl && !consentEl.checked) {
+                        handleMainRegError('Please check the confirmation checkbox to proceed.');
                         return;
                     }
 
                     const btn = document.getElementById('mainRegSubmitBtn');
                     if (btn) {
                         btn.disabled = true;
-                        btn.textContent = 'Verifying & Registering...';
+                        btn.textContent = 'Uploading Proof & Registering...';
                         btn.style.background = '';
                         btn.style.borderColor = '';
                     }
                     const statusDiv = document.getElementById('mainRegStatus');
                     if (statusDiv) {
-                        statusDiv.innerHTML = '<span style="color:var(--gold); font-size:0.95rem;">Checking duplicate rules & saving registration to SYNORA 2026 database...</span>';
+                        statusDiv.innerHTML = '<span style="color:var(--gold); font-size:0.95rem;">Verifying details, uploading payment screenshot & saving to Google Sheet...</span>';
                     }
 
                     mainRegHandled = false;
                     const payload = new URLSearchParams();
                     payload.append('_mode', 'fetch');
+                    payload.append('_require_proof', '1');
                     payload.append('name', cleanName);
                     payload.append('gender', cleanGender);
                     payload.append('email', cleanEmail);
@@ -5474,6 +5749,9 @@ _இந்த மெசேஜை உங்கள் கல்லூரி வா
                     payload.append('registration_id', regIdInput ? regIdInput.value : '');
                     payload.append('payment_date', cleanPayDate);
                     payload.append('transaction_id', cleanTxn);
+                    payload.append('payment_proof_base64', mainProofCompressed.base64);
+                    payload.append('payment_proof_type', mainProofCompressed.type);
+                    payload.append('payment_proof_name', mainProofCompressed.name);
                     payload.append('website', hp ? hp.value : '');
 
                     try {
@@ -5486,7 +5764,7 @@ _இந்த மெசேஜை உங்கள் கல்லூரி வா
                         try {
                             result = JSON.parse(rawText);
                         } catch (parseErr) {
-                            handleMainRegError('Google Apps Script is running an outdated version. Please deploy the latest apps_script.gs as a New Version in Google Sheets (Extensions -> Apps Script -> Deploy -> Manage deployments -> Edit -> New version).');
+                            handleMainRegError('Google Apps Script needs update: Paste the latest apps_script.gs into Extensions -> Apps Script, run setupSheetHeaders once to authorize Google Drive, and Deploy as New Version.');
                             return;
                         }
 
@@ -5496,7 +5774,7 @@ _இந்த மெசேஜை உங்கள் கல்லூரி வா
                             handleMainRegError((result && result.message) || 'Registration rejected. Please verify your details.');
                         }
                     } catch (netErr) {
-                        handleMainRegError('Network connection error while contacting registration server. Please check your internet connection and try again.');
+                        handleMainRegError('Network connection error while uploading registration & payment proof. Please check your internet connection and try again.');
                     }
                 });
             }

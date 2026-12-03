@@ -42,7 +42,7 @@
 
     .registration-container {
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
       background: var(--card-bg);
       border: 1px solid var(--line);
       border-radius: 16px;
@@ -80,19 +80,24 @@
       background: linear-gradient(135deg, #fff 0%, #ecd5b2 30%, #d6a354 70%, #fbbf24 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     .sub-desc {
       color: var(--text-muted);
       font-size: 0.95rem;
-      line-height: 1.5;
-      margin-bottom: 1.8rem;
+      margin: 0 0 22px;
     }
 
     .form-grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: 1fr 1fr;
       gap: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid-2 { grid-template-columns: 1fr; }
+      .registration-container { padding: 26px 18px; }
     }
 
     .form-group {
@@ -102,41 +107,43 @@
     label {
       display: block;
       margin-bottom: 6px;
-      font-weight: 600;
       font-size: 0.88rem;
-      color: var(--accent-bright);
+      font-weight: 600;
+      color: var(--text-muted);
     }
 
-    input, select, textarea {
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    select {
       width: 100%;
-      padding: 12px 14px;
-      background: rgba(14, 9, 5, 0.85);
-      border: 1px solid var(--line);
+      padding: 11px 14px;
+      border: 1px solid rgba(214, 163, 84, 0.25);
       border-radius: 8px;
-      color: #fff;
       font-size: 0.95rem;
-      font-family: inherit;
-      transition: border-color 0.25s, box-shadow 0.25s;
-    }
-
-    input:focus, select:focus, textarea:focus {
+      background: rgba(14, 9, 5, 0.85);
+      color: var(--text-main);
+      font-family: var(--font);
+      transition: border-color 0.2s, box-shadow 0.2s;
       outline: none;
-      border-color: var(--gold);
-      box-shadow: 0 0 14px rgba(214, 163, 84, 0.3);
-      background: rgba(20, 13, 8, 0.95);
     }
 
-    select option {
-      background: #1c140e;
-      color: #fff;
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus,
+    input[type="date"]:focus,
+    select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.14);
     }
 
     .reg-event-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 10px;
-      background: rgba(14, 9, 5, 0.75);
-      border: 1px solid var(--line);
+      background: rgba(14, 9, 5, 0.72);
+      border: 1px solid rgba(214, 163, 84, 0.25);
       border-radius: 8px;
       padding: 14px;
     }
@@ -182,6 +189,23 @@
       opacity: 0.65;
       cursor: not-allowed;
       transform: none;
+    }
+
+    .btn-back-step {
+      width: 100%;
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid rgba(214, 163, 84, 0.45);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.2s;
+    }
+    .btn-back-step:hover {
+      background: rgba(214, 163, 84, 0.12);
     }
 
     .checkbox-label {
@@ -245,161 +269,240 @@
       <span class="brand-badge">⚡ SYNORA 2026 // NATIONAL SYMPOSIUM</span>
       <h1>Register for <span class="gold-text">SYNORA '26</span></h1>
       <p class="sub-desc">
-        Department of Computer Science & Applications<br>
+        Department of Computer Science &amp; Applications<br>
         22.12.2026 • Official Registration Form
       </p>
+    </div>
+
+    <!-- 2-Step Progress Bar -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px;">
+      <div id="regStepInd1" style="padding:10px 12px; border-radius:8px; border:1px solid var(--accent); background:rgba(214,163,84,0.14); color:var(--text-main); font-size:0.86rem; font-weight:700; display:flex; align-items:center; gap:8px;">
+        <span style="width:22px; height:22px; border-radius:50%; background:var(--accent); color:#120c07; display:inline-flex; align-items:center; justify-content:center; font-size:0.78rem; font-weight:800;">1</span>
+        <span>Delegate &amp; Events</span>
+      </div>
+      <div id="regStepInd2" style="padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:rgba(14,9,5,0.45); color:var(--text-muted); font-size:0.86rem; font-weight:600; display:flex; align-items:center; gap:8px;">
+        <span style="width:22px; height:22px; border-radius:50%; background:rgba(255,255,255,0.1); color:var(--text-muted); display:inline-flex; align-items:center; justify-content:center; font-size:0.78rem; font-weight:800;">2</span>
+        <span>Payment QR &amp; Proof</span>
+      </div>
     </div>
 
     <form
       id="registrationForm"
       autocomplete="off"
+      novalidate
       action="https://script.google.com/macros/s/AKfycbx-H1BcdUSsc8iOoHDoVE4WKoE7U91je_KxT1ZoBipOIov3s6BXhVF8NpqBBd4LBiUG_A/exec"
       method="POST"
       target="registrationFrame"
     >
-      <!-- Row 1: Full Name & Gender -->
-      <div class="form-grid-2">
-        <div class="form-group">
-          <label>Full Name *</label>
-          <input type="text" name="name" id="regName" required maxlength="100" placeholder="e.g. Alex Morgan / கே. சரவணன்">
+      <!-- ==================== PAGE 1: DELEGATE & EVENT DETAILS ==================== -->
+      <div id="regStep1">
+        <!-- Row 1: Full Name & Gender -->
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" name="name" id="regName" required maxlength="100" placeholder="e.g. Alex Morgan / கே. சரவணன்">
+          </div>
+          <div class="form-group">
+            <label>Gender *</label>
+            <select name="gender" id="regGender" required>
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
         </div>
+
+        <!-- Row 2: Email & Phone -->
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" name="email" id="regEmail" required maxlength="254" placeholder="e.g. alex@university.edu">
+          </div>
+          <div class="form-group">
+            <label>Phone / WhatsApp Number *</label>
+            <input type="tel" name="phone" id="regPhone" required pattern="[0-9+() -]{7,20}" placeholder="e.g. +91 98765 43210">
+          </div>
+        </div>
+
+        <!-- Row 3: College & Department -->
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>College / Institution Name *</label>
+            <input type="text" name="college" id="regCollege" required placeholder="e.g. National Engineering College">
+          </div>
+          <div class="form-group">
+            <label>Department *</label>
+            <input type="text" name="department" id="regDept" required placeholder="e.g. Computer Science &amp; Engineering">
+          </div>
+        </div>
+
+        <!-- Row 4: Year of Study -->
         <div class="form-group">
-          <label>Gender *</label>
-          <select name="gender" id="regGender" required>
-            <option value="">Select Gender</option>
-            <option value="Male">Male</option>
-            <option value="Female">Female</option>
-            <option value="Other">Other</option>
+          <label>Year of Study *</label>
+          <select name="year" id="regYear" required>
+            <option value="" selected>Select Year</option>
+            <option value="1st Year">1st Year</option>
+            <option value="2nd Year">2nd Year</option>
+            <option value="3rd Year">3rd Year</option>
+            <option value="Final Year">Final Year</option>
+            <option value="PG / MCA">PG / MCA</option>
           </select>
         </div>
-      </div>
 
-      <!-- Row 2: Email & Phone -->
-      <div class="form-grid-2">
+        <!-- Row 5: Event Selection Checkboxes (Only 2 allowed) -->
         <div class="form-group">
-          <label>Email Address *</label>
-          <input type="email" name="email" id="regEmail" required maxlength="254" placeholder="e.g. alex@university.edu">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:6px;">
+            <label style="margin:0;">Select Your Events (Only 2 Selections Permitted) *</label>
+            <span id="regEventCountBadge" style="font-size:0.8rem; color:var(--accent); font-family:var(--font-mono); font-weight:700;">Selected: 0 / 2</span>
+          </div>
+          <div class="reg-event-grid" id="regEventGrid">
+            <label class="event-check-item">
+              <input type="checkbox" name="event_choice" value="TechVista (Paper Presentation)" onchange="handleRegEventCheckbox(this)">
+              <span>TechVista (Paper Presentation)</span>
+            </label>
+            <label class="event-check-item">
+              <input type="checkbox" name="event_choice" value="PromptX (Prompt Engineering)" onchange="handleRegEventCheckbox(this)">
+              <span>PromptX (Prompt Engineering)</span>
+            </label>
+            <label class="event-check-item">
+              <input type="checkbox" name="event_choice" value="Bug Busters (Code Debugging)" onchange="handleRegEventCheckbox(this)">
+              <span>Bug Busters (Code Debugging)</span>
+            </label>
+            <label class="event-check-item">
+              <input type="checkbox" name="event_choice" value="BrainByte (Tech Quiz)" onchange="handleRegEventCheckbox(this)">
+              <span>BrainByte (Tech Quiz)</span>
+            </label>
+            <label class="event-check-item">
+              <input type="checkbox" name="event_choice" value="Startup Sprint (Idea Challenge)" onchange="handleRegEventCheckbox(this)">
+              <span>Startup Sprint (Idea Challenge)</span>
+            </label>
+            <label class="event-check-item">
+              <input type="checkbox" name="event_choice" value="CircuitCraft (IoT Prototype)" onchange="handleRegEventCheckbox(this)">
+              <span>CircuitCraft (IoT Prototype)</span>
+            </label>
+            <label class="event-check-item">
+              <input type="checkbox" name="event_choice" value="Pixel to Product (Hackathon)" onchange="handleRegEventCheckbox(this)">
+              <span>Pixel to Product (Hackathon)</span>
+            </label>
+            <label class="event-check-item">
+              <input type="checkbox" name="event_choice" value="IdeaSpark (My Idea Pitch)" onchange="handleRegEventCheckbox(this)">
+              <span>IdeaSpark (My Idea Pitch)</span>
+            </label>
+            <label class="event-check-item">
+              <input type="checkbox" name="event_choice" value="Code &amp; Chaos (Fun &amp; Dumb Charades)" onchange="handleRegEventCheckbox(this)">
+              <span>Code &amp; Chaos (Fun &amp; Charades)</span>
+            </label>
+            <label class="event-check-item">
+              <input type="checkbox" name="event_choice" value="ReTech Revolution (E-Waste Innovation)" onchange="handleRegEventCheckbox(this)">
+              <span>ReTech Revolution (E-Waste)</span>
+            </label>
+            <label class="event-check-item">
+              <input type="checkbox" name="event_choice" value="Talent Fiesta (Open Talent Stage)" onchange="handleRegEventCheckbox(this)">
+              <span>Talent Fiesta (Open Stage)</span>
+            </label>
+          </div>
+          <input type="hidden" name="event" id="mainRegEventHidden" value="">
+          <input type="hidden" name="registration_id" id="regIdHidden" value="">
+          <div id="regEventNotice" style="font-size:0.83rem; color:var(--text-muted); margin-top:5px;">
+            * Select exactly 1 or 2 events to participate.
+          </div>
         </div>
+
+        <div id="step1Error" style="text-align:center; margin-top:8px;"></div>
+
+        <button type="button" class="btn-submit" onclick="goToStep2()">
+          Next: Proceed to Payment QR ➔
+        </button>
+      </div>
+
+      <!-- ==================== PAGE 2: PAYMENT QR & PROOF UPLOAD ==================== -->
+      <div id="regStep2" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; background:rgba(14,9,5,0.65); border:1px solid var(--line); border-radius:8px; padding:10px 14px; margin-bottom:16px;">
+          <div style="font-size:0.88rem; color:var(--text-muted);">
+            <strong style="color:var(--accent);" id="step2SummaryName">Delegate</strong> •
+            <span id="step2SummaryEvents" style="color:var(--text-main);">Events</span>
+          </div>
+          <button type="button" onclick="goToStep1()" style="background:transparent; border:1px solid rgba(214,163,84,0.45); color:var(--accent); border-radius:6px; padding:5px 10px; font-size:0.8rem; font-weight:700; cursor:pointer;">
+            ← Edit Details
+          </button>
+        </div>
+
+        <div style="background:rgba(14,9,5,0.72); border:1px solid rgba(214,163,84,0.35); border-radius:12px; padding:18px; text-align:center; margin-bottom:18px;">
+          <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--accent); letter-spacing:0.12em; text-transform:uppercase; font-weight:700; margin-bottom:4px;">
+            STEP 2 • SCAN &amp; PAY REGISTRATION FEE
+          </div>
+          <div style="font-size:1.12rem; font-weight:700; color:var(--text-main); margin-bottom:12px;">Official Symposium UPI QR</div>
+
+          <div style="display:inline-block; background:#ffffff; padding:10px; border-radius:12px; border:3px solid var(--accent);">
+            <img src="payment_qr.jpg" alt="UPI Payment QR - PONMUTHU P" style="display:block; width:230px; max-width:65vw; height:auto; border-radius:8px;">
+          </div>
+
+          <div style="margin-top:12px; display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span style="font-family:var(--font-mono); font-size:0.84rem; color:#f5ede2; background:rgba(255,255,255,0.06); border:1px solid var(--line); padding:6px 10px; border-radius:6px;">
+              UPI ID: <strong style="color:var(--accent);">ponmuthu346-1@okhdfcbank</strong>
+            </span>
+            <button type="button" onclick="copyUpiId(this)" style="background:rgba(214,163,84,0.16); border:1px solid rgba(214,163,84,0.5); color:var(--accent); border-radius:6px; padding:6px 11px; font-size:0.8rem; font-weight:700; cursor:pointer;">
+              Copy UPI ID
+            </button>
+            <a href="upi://pay?pa=ponmuthu346-1@okhdfcbank&pn=PONMUTHU%20P&cu=INR" style="background:var(--accent); color:#120c07; border-radius:6px; padding:6px 12px; font-size:0.8rem; font-weight:700; text-decoration:none;">
+              Open UPI App
+            </a>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin:10px 0 0;">
+            Pay via GPay / PhonePe / Paytm, then enter your Transaction ID and upload the payment screenshot below.
+          </p>
+        </div>
+
+        <!-- Payment Date & Transaction ID -->
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Payment Date *</label>
+            <input type="date" name="payment_date" id="regPaymentDate">
+          </div>
+          <div class="form-group">
+            <label>Transaction ID / UTR *</label>
+            <input type="text" name="transaction_id" id="regTransactionId" placeholder="e.g. UTR / UPI Ref / TXN12345678">
+          </div>
+        </div>
+
+        <!-- Payment Proof Screenshot Upload -->
         <div class="form-group">
-          <label>Phone / WhatsApp Number *</label>
-          <input type="tel" name="phone" id="regPhone" required pattern="[0-9+() -]{7,20}" placeholder="e.g. +91 98765 43210">
+          <label>Upload Payment Proof Screenshot *</label>
+          <div style="background:rgba(14,9,5,0.72); border:1px dashed rgba(214,163,84,0.55); border-radius:8px; padding:14px; text-align:center;">
+            <input type="file" id="regProofInput" accept="image/*" onchange="handleProofUpload(this)" style="color:var(--text-main); font-size:0.88rem; max-width:100%;">
+            <div style="font-size:0.78rem; color:var(--text-muted); margin-top:6px;">
+              Accepted: JPG, PNG, WEBP screenshot of your successful UPI payment (saved in Google Sheet).
+            </div>
+            <div id="regProofPreviewWrap" style="display:none; margin-top:12px; padding-top:10px; border-top:1px solid var(--line);">
+              <img id="regProofPreviewImg" src="" alt="Payment Proof Preview" style="max-height:170px; max-width:100%; border-radius:6px; border:1px solid var(--accent);">
+              <div id="regProofMeta" style="font-size:0.78rem; color:#4ade80; font-family:var(--font-mono); margin-top:6px;"></div>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <!-- Row 3: College & Department -->
-      <div class="form-grid-2">
+        <!-- Spam protection honeypot -->
+        <div class="website-field" aria-hidden="true">
+          <label>Leave this empty</label>
+          <input type="text" name="website" id="regWebsite" tabindex="-1" autocomplete="off">
+        </div>
+
         <div class="form-group">
-          <label>College / Institution Name *</label>
-          <input type="text" name="college" id="regCollege" required placeholder="e.g. National Engineering College">
+          <label class="checkbox-label">
+            <input type="checkbox" id="regConsent">
+            <span>I confirm all registration and payment details provided are accurate.</span>
+          </label>
         </div>
-        <div class="form-group">
-          <label>Department *</label>
-          <input type="text" name="department" id="regDept" required placeholder="e.g. Computer Science & Engineering">
+
+        <div style="display:grid; grid-template-columns:1fr 2fr; gap:12px;">
+          <button type="button" class="btn-back-step" onclick="goToStep1()">← Back</button>
+          <button type="submit" id="submitButton" class="btn-submit">
+            Complete Registration ➔
+          </button>
         </div>
+
+        <div id="status" role="status" aria-live="polite"></div>
       </div>
-
-      <!-- Row 4: Year of Study -->
-      <div class="form-group">
-        <label>Year of Study *</label>
-        <select name="year" id="regYear" required>
-          <option value="">Select Year</option>
-          <option value="1st Year">1st Year</option>
-          <option value="2nd Year">2nd Year</option>
-          <option value="3rd Year" selected>3rd Year</option>
-          <option value="Final Year">Final Year</option>
-          <option value="PG / MCA">PG / MCA</option>
-        </select>
-      </div>
-
-      <!-- Row 5: Event Selection Checkboxes (Only 2 allowed) -->
-      <div class="form-group">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:6px;">
-          <label style="margin:0;">Select Your Events (Only 2 Selections Permitted) *</label>
-          <span id="regEventCountBadge" style="font-size:0.8rem; color:var(--accent); font-family:var(--font-mono); font-weight:700;">Selected: 0 / 2</span>
-        </div>
-        <div class="reg-event-grid" id="regEventGrid">
-          <label class="event-check-item">
-            <input type="checkbox" name="event_choice" value="TechVista (Paper Presentation)" onchange="handleRegEventCheckbox(this)">
-            <span>TechVista (Paper Presentation)</span>
-          </label>
-          <label class="event-check-item">
-            <input type="checkbox" name="event_choice" value="PromptX (Prompt Engineering)" onchange="handleRegEventCheckbox(this)">
-            <span>PromptX (Prompt Engineering)</span>
-          </label>
-          <label class="event-check-item">
-            <input type="checkbox" name="event_choice" value="Bug Busters (Code Debugging)" onchange="handleRegEventCheckbox(this)">
-            <span>Bug Busters (Code Debugging)</span>
-          </label>
-          <label class="event-check-item">
-            <input type="checkbox" name="event_choice" value="BrainByte (Tech Quiz)" onchange="handleRegEventCheckbox(this)">
-            <span>BrainByte (Tech Quiz)</span>
-          </label>
-          <label class="event-check-item">
-            <input type="checkbox" name="event_choice" value="Startup Sprint (Idea Challenge)" onchange="handleRegEventCheckbox(this)">
-            <span>Startup Sprint (Idea Challenge)</span>
-          </label>
-          <label class="event-check-item">
-            <input type="checkbox" name="event_choice" value="CircuitCraft (IoT Prototype)" onchange="handleRegEventCheckbox(this)">
-            <span>CircuitCraft (IoT Prototype)</span>
-          </label>
-          <label class="event-check-item">
-            <input type="checkbox" name="event_choice" value="Pixel to Product (Hackathon)" onchange="handleRegEventCheckbox(this)">
-            <span>Pixel to Product (Hackathon)</span>
-          </label>
-          <label class="event-check-item">
-            <input type="checkbox" name="event_choice" value="IdeaSpark (My Idea Pitch)" onchange="handleRegEventCheckbox(this)">
-            <span>IdeaSpark (My Idea Pitch)</span>
-          </label>
-          <label class="event-check-item">
-            <input type="checkbox" name="event_choice" value="Code & Chaos (Fun & Dumb Charades)" onchange="handleRegEventCheckbox(this)">
-            <span>Code & Chaos (Fun & Charades)</span>
-          </label>
-          <label class="event-check-item">
-            <input type="checkbox" name="event_choice" value="ReTech Revolution (E-Waste Innovation)" onchange="handleRegEventCheckbox(this)">
-            <span>ReTech Revolution (E-Waste)</span>
-          </label>
-          <label class="event-check-item">
-            <input type="checkbox" name="event_choice" value="Talent Fiesta (Open Talent Stage)" onchange="handleRegEventCheckbox(this)">
-            <span>Talent Fiesta (Open Stage)</span>
-          </label>
-        </div>
-        <input type="hidden" name="event" id="mainRegEventHidden" value="">
-        <input type="hidden" name="registration_id" id="regIdHidden" value="">
-        <div id="regEventNotice" style="font-size:0.83rem; color:var(--text-muted); margin-top:5px;">
-          * Select exactly 1 or 2 events to participate.
-        </div>
-      </div>
-
-      <!-- Row 6: Payment Date & Transaction ID -->
-      <div class="form-grid-2">
-        <div class="form-group">
-          <label>Payment Date *</label>
-          <input type="date" name="payment_date" id="regPaymentDate" required>
-        </div>
-        <div class="form-group">
-          <label>Transaction ID *</label>
-          <input type="text" name="transaction_id" id="regTransactionId" required placeholder="e.g. UTR / UPI Ref / TXN12345678">
-        </div>
-      </div>
-
-      <!-- Spam protection honeypot -->
-      <div class="website-field" aria-hidden="true">
-        <label>Leave this empty</label>
-        <input type="text" name="website" id="regWebsite" tabindex="-1" autocomplete="off">
-      </div>
-
-      <div class="form-group">
-        <label class="checkbox-label">
-          <input type="checkbox" required>
-          <span>I confirm all registration and payment details provided are accurate.</span>
-        </label>
-      </div>
-
-      <button type="submit" id="submitButton" class="btn-submit">
-        Complete Registration ➔
-      </button>
-
-      <div id="status" role="status" aria-live="polite"></div>
     </form>
 
     <div style="text-align: center;">
@@ -411,6 +514,167 @@
   </div>
 
   <script>
+    let proofCompressed = null;
+
+    function showStep(stepNum) {
+      const s1 = document.getElementById('regStep1');
+      const s2 = document.getElementById('regStep2');
+      const ind1 = document.getElementById('regStepInd1');
+      const ind2 = document.getElementById('regStepInd2');
+      if (!s1 || !s2) return;
+
+      if (stepNum === 2) {
+        s1.style.display = 'none';
+        s2.style.display = 'block';
+        if (ind1) {
+          ind1.style.borderColor = 'rgba(74,222,128,0.5)';
+          ind1.style.background = 'rgba(34,197,94,0.1)';
+          ind1.style.color = '#4ade80';
+        }
+        if (ind2) {
+          ind2.style.borderColor = 'var(--accent)';
+          ind2.style.background = 'rgba(214,163,84,0.14)';
+          ind2.style.color = 'var(--text-main)';
+        }
+        const nVal = document.getElementById('regName').value.trim() || 'Delegate';
+        const checked = Array.from(document.querySelectorAll('input[name="event_choice"]:checked')).map(c => c.value);
+        document.getElementById('step2SummaryName').textContent = nVal;
+        document.getElementById('step2SummaryEvents').textContent = checked.join(' + ');
+      } else {
+        s2.style.display = 'none';
+        s1.style.display = 'block';
+        if (ind1) {
+          ind1.style.borderColor = 'var(--accent)';
+          ind1.style.background = 'rgba(214,163,84,0.14)';
+          ind1.style.color = 'var(--text-main)';
+        }
+        if (ind2) {
+          ind2.style.borderColor = 'var(--line)';
+          ind2.style.background = 'rgba(14,9,5,0.45)';
+          ind2.style.color = 'var(--text-muted)';
+        }
+      }
+    }
+
+    function goToStep1() {
+      showStep(1);
+      const err1 = document.getElementById('step1Error');
+      if (err1) err1.innerHTML = '';
+    }
+
+    function goToStep2() {
+      const err1 = document.getElementById('step1Error');
+      if (err1) err1.innerHTML = '';
+
+      const step1Ids = ['regName', 'regGender', 'regEmail', 'regPhone', 'regCollege', 'regDept', 'regYear'];
+      for (const id of step1Ids) {
+        const el = document.getElementById(id);
+        if (el && !el.checkValidity()) {
+          el.reportValidity();
+          return;
+        }
+        if (el && !el.value.trim()) {
+          el.focus();
+          if (err1) err1.innerHTML = '<span style="color:#f87171; font-size:0.9rem;">⚠️ Please fill in all required delegate details.</span>';
+          return;
+        }
+      }
+
+      const checkedEvents = document.querySelectorAll('input[name="event_choice"]:checked');
+      if (checkedEvents.length === 0) {
+        const notice = document.getElementById('regEventNotice');
+        if (notice) notice.innerHTML = '<span style="color:#f87171; font-weight:700;">⚠️ Please select at least 1 event (maximum 2).</span>';
+        if (err1) err1.innerHTML = '<span style="color:#f87171; font-size:0.9rem;">⚠️ Please select 1 or 2 events to proceed.</span>';
+        return;
+      }
+      if (checkedEvents.length > 2) {
+        alert('Only 2 events permitted per delegate.');
+        return;
+      }
+      showStep(2);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function copyUpiId(btn) {
+      const upi = 'ponmuthu346-1@okhdfcbank';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(upi).then(() => {
+          if (btn) {
+            const prev = btn.textContent;
+            btn.textContent = 'Copied ✓';
+            setTimeout(() => { btn.textContent = prev; }, 1800);
+          }
+        }).catch(() => {});
+      }
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          const img = new Image();
+          img.onload = function() {
+            const maxDim = 1000;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+            resolve({
+              base64: dataUrl.split(',')[1] || '',
+              dataUrl: dataUrl,
+              type: 'image/jpeg',
+              name: file.name || 'payment_proof.jpg'
+            });
+          };
+          img.onerror = () => reject(new Error('Invalid image'));
+          img.src = evt.target.result;
+        };
+        reader.onerror = () => reject(new Error('Read failed'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleProofUpload(input) {
+      const wrap = document.getElementById('regProofPreviewWrap');
+      const img = document.getElementById('regProofPreviewImg');
+      const meta = document.getElementById('regProofMeta');
+      proofCompressed = null;
+
+      if (!input || !input.files || !input.files[0]) {
+        if (wrap) wrap.style.display = 'none';
+        return;
+      }
+      const file = input.files[0];
+      if (!file.type.startsWith('image/')) {
+        alert('Please upload a valid image screenshot (JPG, PNG, WEBP).');
+        input.value = '';
+        if (wrap) wrap.style.display = 'none';
+        return;
+      }
+      try {
+        const compressed = await compressImageFile(file);
+        proofCompressed = compressed;
+        if (img) img.src = compressed.dataUrl;
+        if (meta) {
+          const kb = Math.round((compressed.base64.length * 3) / 4 / 1024);
+          meta.textContent = `✓ Screenshot Ready (${compressed.name} • ~${kb} KB)`;
+        }
+        if (wrap) wrap.style.display = 'block';
+      } catch (e) {
+        alert('Could not read payment screenshot image. Please try another file.');
+        input.value = '';
+        if (wrap) wrap.style.display = 'none';
+      }
+    }
+
     // Event checkbox limiting logic (Max 2 selections)
     function handleRegEventCheckbox(changedCheckbox) {
       const checked = document.querySelectorAll('input[name="event_choice"]:checked');
@@ -419,9 +683,7 @@
       const hiddenInput = document.getElementById('mainRegEventHidden');
 
       if (checked.length > 2) {
-        if (changedCheckbox) {
-          changedCheckbox.checked = false;
-        }
+        if (changedCheckbox) changedCheckbox.checked = false;
         if (notice) {
           notice.innerHTML = '<span style="color:#f87171; font-weight:700;">⚠️ Maximum 2 events permitted! Please deselect one first to choose this event.</span>';
           setTimeout(() => {
@@ -442,13 +704,6 @@
       }
     }
 
-    // Default payment date to today
-    try {
-      const today = new Date().toISOString().split('T')[0];
-      const pDate = document.getElementById('regPaymentDate');
-      if (pDate && !pDate.value) pDate.value = today;
-    } catch(e) {}
-
     function clearFormOnReload() {
       const f = document.getElementById("registrationForm");
       if (f) try { f.reset(); } catch(e) {}
@@ -458,11 +713,17 @@
       });
       const g = document.getElementById('regGender'); if (g) g.selectedIndex = 0;
       const y = document.getElementById('regYear'); if (y) y.selectedIndex = 0;
+      const pi = document.getElementById('regProofInput'); if (pi) pi.value = '';
+      const pw = document.getElementById('regProofPreviewWrap'); if (pw) pw.style.display = 'none';
+      const ce = document.getElementById('regConsent'); if (ce) ce.checked = false;
+      proofCompressed = null;
       document.querySelectorAll('input[name="event_choice"]').forEach(cb => { cb.checked = false; });
       const b = document.getElementById('regEventCountBadge'); if (b) { b.innerText = 'Selected: 0 / 2'; b.style.color = 'var(--accent)'; }
       const p = document.getElementById('regPaymentDate'); if (p) p.value = new Date().toISOString().split('T')[0];
       const s = document.getElementById('status'); if (s) s.innerHTML = '';
+      const e1 = document.getElementById('step1Error'); if (e1) e1.innerHTML = '';
       const btn = document.getElementById('submitButton'); if (btn) { btn.disabled = false; btn.textContent = 'Complete Registration ➔'; }
+      showStep(1);
     }
     window.addEventListener('DOMContentLoaded', clearFormOnReload);
     window.addEventListener('pageshow', clearFormOnReload);
@@ -484,15 +745,14 @@
       const college = document.getElementById('regCollege').value || 'University';
       const dept = document.getElementById('regDept').value || 'CSE';
       const year = document.getElementById('regYear').value || '3rd Year';
-      
+
       const checkedBoxes = document.querySelectorAll('input[name="event_choice"]:checked');
       const selectedEvents = Array.from(checkedBoxes).map(cb => cb.value);
       const eventName = selectedEvents.length > 0 ? selectedEvents.join(', ') : 'SYNORA Events';
-      
+
       const paymentDate = document.getElementById('regPaymentDate').value || new Date().toISOString().split('T')[0];
       const txnId = document.getElementById('regTransactionId').value || 'TXN-PAID';
 
-      // Save to localStorage for thank-you page & pass generator
       const regData = {
         name: delegateName,
         gender: gender,
@@ -543,7 +803,6 @@
       `;
     }
 
-    // Listen for Google Apps Script postMessage
     window.addEventListener("message", function(event) {
       let result = event.data;
       if (typeof result === "string") {
@@ -560,19 +819,14 @@
 
     form.addEventListener("submit", async function(event) {
       event.preventDefault();
-      if (!form.reportValidity()) return;
 
       const checkedEvents = document.querySelectorAll('input[name="event_choice"]:checked');
-      if (checkedEvents.length === 0) {
-        alert('Please select at least 1 event (maximum 2 events).');
-        const notice = document.getElementById('regEventNotice');
-        if (notice) notice.innerHTML = '<span style="color:#f87171; font-weight:700;">⚠️ Please select at least 1 event (maximum 2).</span>';
+      if (checkedEvents.length === 0 || checkedEvents.length > 2) {
+        goToStep1();
+        alert('Please select 1 or 2 events first.');
         return;
       }
-      if (checkedEvents.length > 2) {
-        alert('Only 2 events permitted per delegate. Please deselect one.');
-        return;
-      }
+
       const selectedVals = Array.from(checkedEvents).map(cb => cb.value);
       const hiddenInput = document.getElementById('mainRegEventHidden');
       if (hiddenInput) hiddenInput.value = selectedVals.join(', ');
@@ -593,12 +847,28 @@
       const cleanPayDate = document.getElementById('regPaymentDate').value.trim();
       const cleanTxn = document.getElementById('regTransactionId').value.trim();
 
-      if (!cleanGender) {
-        handleError('Please select your Gender before submitting.');
+      if (!cleanName || !cleanGender || !cleanEmail || !cleanPhone || !cleanCollege || !cleanDept || !cleanYear) {
+        goToStep1();
+        handleError('Please fill out all required delegate fields.');
         return;
       }
       if (!cleanPayDate || !cleanTxn || cleanTxn.length < 4) {
         handleError('Please enter a valid Payment Date and Transaction ID.');
+        return;
+      }
+
+      const proofInput = document.getElementById('regProofInput');
+      if (!proofCompressed && proofInput && proofInput.files && proofInput.files[0]) {
+        await handleProofUpload(proofInput);
+      }
+      if (!proofCompressed || !proofCompressed.base64) {
+        handleError('Please upload your Payment Proof Screenshot before submitting.');
+        return;
+      }
+
+      const consent = document.getElementById('regConsent');
+      if (consent && !consent.checked) {
+        handleError('Please check the confirmation checkbox before submitting.');
         return;
       }
 
@@ -608,11 +878,12 @@
       }
 
       button.disabled = true;
-      button.textContent = "Verifying & Registering...";
-      status.innerHTML = `<span style="color:var(--gold);">Checking duplicate rules & saving registration with SYNORA 2026 server...</span>`;
+      button.textContent = "Uploading Proof & Registering...";
+      status.innerHTML = `<span style="color:var(--gold);">Checking duplicate rules, uploading screenshot & saving to Google Sheet...</span>`;
 
       const payload = new URLSearchParams();
       payload.append('_mode', 'fetch');
+      payload.append('_require_proof', '1');
       payload.append('name', cleanName);
       payload.append('gender', cleanGender);
       payload.append('email', cleanEmail);
@@ -624,6 +895,9 @@
       payload.append('registration_id', regIdInput ? regIdInput.value : '');
       payload.append('payment_date', cleanPayDate);
       payload.append('transaction_id', cleanTxn);
+      payload.append('payment_proof_base64', proofCompressed.base64);
+      payload.append('payment_proof_type', proofCompressed.type);
+      payload.append('payment_proof_name', proofCompressed.name);
       payload.append('website', hp ? hp.value : '');
 
       try {
@@ -633,7 +907,7 @@
         try {
           result = JSON.parse(rawText);
         } catch (parseErr) {
-          handleError('Google Apps Script is running an outdated version. Please deploy the latest apps_script.gs as a New Version in Google Sheets (Extensions -> Apps Script -> Deploy -> Manage deployments -> Edit -> New version).');
+          handleError('Google Apps Script needs update: Paste the latest apps_script.gs into Extensions -> Apps Script, run setupSheetHeaders once to authorize Google Drive, and Deploy as New Version.');
           return;
         }
         if (result && result.success) {

@@ -1,11 +1,11 @@
 // =====================================================================
 // SYNORA 2026 - National Level Inter-Collegiate Technical Symposium
-// Google Sheets Backend API for Registration Form (v2026-4)
+// Google Sheets Backend API for Registration Form (v2026-5)
 // =====================================================================
 // SPREADSHEET: Website Registration Database
 // SHEET TAB: Registrations
 //
-// 11 EXACT COLUMNS IN YOUR SPREADSHEET:
+// 12 EXACT COLUMNS IN YOUR SPREADSHEET:
 // A: Timestamp
 // B: Full Name
 // C: Gender
@@ -17,6 +17,7 @@
 // I: Payment Date
 // J: Transaction ID
 // K: Event
+// L: Payment Proof (Google Drive clickable link to uploaded screenshot)
 // =====================================================================
 
 var HEADERS = [
@@ -30,7 +31,8 @@ var HEADERS = [
   'Year',
   'Payment Date',
   'Transaction ID',
-  'Event'
+  'Event',
+  'Payment Proof'
 ];
 
 function normalizePhone_(val) {
@@ -65,6 +67,44 @@ function buildResponse_(payload, useJson) {
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
+function savePaymentProofToDrive_(base64Data, mimeType, origName, regId, fullName, txnId) {
+  if (!base64Data) return '';
+  var folderName = 'SYNORA_2026_Payment_Proofs';
+  var folders = DriveApp.getFoldersByName(folderName);
+  var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);
+
+  var cleanBase64 = String(base64Data).replace(/^data:[^;]+;base64,/, '');
+  var decoded = Utilities.base64Decode(cleanBase64);
+  var safePrefix = (regId + '_' + fullName + '_' + txnId).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 80);
+  var ext = (mimeType && mimeType.indexOf('png') !== -1) ? '.png' : '.jpg';
+  var blob = Utilities.newBlob(decoded, mimeType || 'image/jpeg', safePrefix + ext);
+
+  var file = folder.createFile(blob);
+  try {
+    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  } catch (shareErr) {
+    // Workspace domain policy fallback: sheet owner still retains access via link
+  }
+  return file.getUrl();
+}
+
+function ensureProofHeaderColumn_(sh, sheetHeaders) {
+  for (var i = 0; i < sheetHeaders.length; i++) {
+    var h = String(sheetHeaders[i] || '').trim().toLowerCase();
+    if (h === 'payment proof' || h === 'proof' || h === 'screenshot' || h === 'payment screenshot') {
+      return sheetHeaders;
+    }
+  }
+  var newColIdx = sheetHeaders.length + 1;
+  var cell = sh.getRange(1, newColIdx);
+  cell.setValue('Payment Proof');
+  cell.setBackground('#1c140e');
+  cell.setFontColor('#fbbf24');
+  cell.setFontWeight('bold');
+  sheetHeaders.push('Payment Proof');
+  return sheetHeaders;
+}
+
 function doPost(e) {
   var useJson = false;
   var lock = LockService.getScriptLock();
@@ -86,7 +126,7 @@ function doPost(e) {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sh = ss.getSheetByName("Registrations") || ss.getActiveSheet() || ss.getSheets()[0];
 
-    // If sheet is completely empty, initialize the 11 headers in Row 1
+    // If sheet is completely empty, initialize the 12 headers in Row 1
     if (sh.getLastRow() === 0) {
       var headerRange = sh.getRange(1, 1, 1, HEADERS.length);
       headerRange.setValues([HEADERS]);
@@ -96,9 +136,11 @@ function doPost(e) {
       sh.setFrozenRows(1);
     }
 
-    // Read existing row 1 headers to map each field to its exact column
+    // Read existing row 1 headers and ensure Payment Proof column exists
     var lastCol = Math.max(sh.getLastColumn(), HEADERS.length);
     var sheetHeaders = sh.getRange(1, 1, 1, lastCol).getValues()[0];
+    sheetHeaders = ensureProofHeaderColumn_(sh, sheetHeaders);
+    lastCol = sheetHeaders.length;
 
     // Extract and sanitize all fields submitted by the website form
     var fullName = String(d.name || d.full_name || d.fullName || d['Full Name'] || '').trim();
@@ -110,6 +152,9 @@ function doPost(e) {
     var year = String(d.year || d.year_of_study || d.Year || '').trim();
     var paymentDate = String(d.payment_date || d.paymentDate || d.pay_date || d['Payment Date'] || '').trim();
     var transactionId = String(d.transaction_id || d.transactionId || d.txn_id || d.txnid || d.utr || d['Transaction ID'] || '').trim();
+    var proofBase64 = String(d.payment_proof_base64 || '').trim();
+    var proofType = String(d.payment_proof_type || 'image/jpeg').trim();
+    var proofName = String(d.payment_proof_name || 'payment_proof.jpg').trim();
 
     // Event extraction with multi-select checkbox support
     var eventName = String(d.event || d.events || d['Event'] || '').trim();
@@ -133,6 +178,16 @@ function doPost(e) {
         success: false,
         code: 'MISSING_FIELDS',
         message: 'Please complete all required fields (Name, Gender, Email, Phone, Events, Payment Date, and Transaction ID).'
+      }, useJson);
+    }
+
+    if (String(d._require_proof || '') === '1' && !proofBase64) {
+      return buildResponse_({
+        type: 'registration_result',
+        ok: false,
+        success: false,
+        code: 'MISSING_PROOF',
+        message: 'Please upload your Payment Proof Screenshot before completing registration.'
       }, useJson);
     }
 
@@ -203,6 +258,22 @@ function doPost(e) {
       }
     }
 
+    // Save uploaded payment screenshot to Google Drive ONLY after duplicate checks pass
+    var proofUrl = '';
+    if (proofBase64) {
+      try {
+        proofUrl = savePaymentProofToDrive_(proofBase64, proofType, proofName, regId, fullName, transactionId);
+      } catch (driveErr) {
+        return buildResponse_({
+          type: 'registration_result',
+          ok: false,
+          success: false,
+          code: 'DRIVE_AUTH_REQUIRED',
+          message: 'Payment proof storage requires Google Drive permission in Apps Script: ' + driveErr.toString()
+        }, useJson);
+      }
+    }
+
     // Build the row data matching the sheet's exact columns in Row 1
     var row = [];
     var matchedAny = false;
@@ -218,7 +289,7 @@ function doPost(e) {
       } else if (h === 'gender') {
         row.push(gender);
         matchedAny = true;
-      } else if (h === 'email' || h === 'email address') {
+      } else if (h === 'email' || h === 'email address' || h === 'gmail' || h === 'mail') {
         row.push(email);
         matchedAny = true;
       } else if (h === 'phone' || h === 'mobile' || h === 'contact' || h === 'phone number') {
@@ -242,6 +313,9 @@ function doPost(e) {
       } else if (h === 'event' || h === 'events' || h === 'registered events' || h === 'arenas') {
         row.push(eventName);
         matchedAny = true;
+      } else if (h === 'payment proof' || h === 'proof' || h === 'screenshot' || h === 'payment screenshot') {
+        row.push(proofUrl || '');
+        matchedAny = true;
       } else if (h === 'registration id' || h === 'reg id' || h === 'pass id' || h === 'id') {
         row.push(regId);
         matchedAny = true;
@@ -250,7 +324,6 @@ function doPost(e) {
       }
     }
 
-    // Fallback if header mapping didn't find expected headers
     if (!matchedAny || row.length === 0) {
       row = [
         timestamp,
@@ -263,7 +336,8 @@ function doPost(e) {
         year,
         paymentDate ? "'" + paymentDate : '',
         transactionId ? "'" + transactionId : '',
-        eventName
+        eventName,
+        proofUrl || ''
       ];
     }
 
@@ -277,7 +351,8 @@ function doPost(e) {
       registrationId: regId,
       name: fullName,
       transactionId: transactionId,
-      message: 'Registration saved successfully!'
+      proofUrl: proofUrl,
+      message: 'Registration & payment proof saved successfully!'
     }, useJson);
 
   } catch (err) {
@@ -297,15 +372,15 @@ function doGet(e) {
   return ContentService
     .createTextOutput(JSON.stringify({
       status: "active",
-      version: "2026-v4",
-      message: "SYNORA 2026 Registration API Active",
+      version: "2026-v5",
+      message: "SYNORA 2026 Registration API Active (2-Step + Payment Proof Drive Link)",
       headers: HEADERS
     }))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
 /**
- * Run this function inside Apps Script to test if your sheet inserts all 11 columns properly!
+ * Run this function inside Apps Script once to test & authorize Sheet + Google Drive permissions!
  */
 function testSubmission() {
   var uniqueSuffix = String(new Date().getTime()).slice(-6);
@@ -319,17 +394,19 @@ function testSubmission() {
       college: "GTN Arts & Science College",
       department: "Computer Science",
       year: "3rd Year",
-      payment_date: "2026-12-02",
+      payment_date: "2026-12-03",
       transaction_id: "UPI-TEST-" + uniqueSuffix,
       event: "TechVista (Paper Presentation), PromptX (Prompt Engineering)",
-      registration_id: "SYN-2026-" + uniqueSuffix.slice(-4)
+      registration_id: "SYN-2026-" + uniqueSuffix.slice(-4),
+      payment_proof_base64: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+      payment_proof_type: "image/png"
     }
   });
   Logger.log("Test output: " + res.getContent());
 }
 
 /**
- * Run this function to clean, format, and align all 11 header columns in Row 1!
+ * Run this function to clean, format, and align all 12 header columns in Row 1 (and authorize Drive permissions)!
  */
 function setupSheetHeaders() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -346,5 +423,10 @@ function setupSheetHeaders() {
   for (var i = 1; i <= HEADERS.length; i++) {
     sh.autoResizeColumn(i);
   }
-  Logger.log("Headers formatted and aligned successfully in Row 1!");
+  // Ensure Drive folder is initialized & permissions granted
+  var folders = DriveApp.getFoldersByName('SYNORA_2026_Payment_Proofs');
+  if (!folders.hasNext()) {
+    DriveApp.createFolder('SYNORA_2026_Payment_Proofs');
+  }
+  Logger.log("Headers (12 cols) & Google Drive folder ready!");
 }
