@@ -2395,15 +2395,15 @@ body.intro-lock #fxRing{opacity:0!important}
 
             <div class="venue-map-container">
                 <div class="venue-tabs-bar" id="venueTabsBar">
-                    <button class="venue-tab-btn active" onclick="switchVenue('vc_hall', this)">VC Hall</button>
-                    <button class="venue-tab-btn" onclick="switchVenue('lab_2', this)">LAB II</button>
-                    <button class="venue-tab-btn" onclick="switchVenue('ii_mca', this)">II-MCA Class Room</button>
-                    <button class="venue-tab-btn" onclick="switchVenue('i_mca', this)">I-MCA Class Room</button>
-                    <button class="venue-tab-btn" onclick="switchVenue('i_bsc_cs', this)">I BSC CS Class Room</button>
-                    <button class="venue-tab-btn" onclick="switchVenue('ii_bsc_cs', this)">II Bsc CS Class Room</button>
-                    <button class="venue-tab-btn" onclick="switchVenue('iii_bsc_cs', this)">III BSC CS Class Room</button>
-                    <button class="venue-tab-btn" onclick="switchVenue('multi_aud', this)">Multi Purpose Auditorium</button>
-                    <button class="venue-tab-btn" onclick="switchVenue('open_aud', this)">Open Auditorium</button>
+                    <button class="venue-tab-btn active" onclick="switchVenue('paper', this)">Paper Presentation</button>
+                    <button class="venue-tab-btn" onclick="switchVenue('prompt', this)">Prompt Engineering</button>
+                    <button class="venue-tab-btn" onclick="switchVenue('debug', this)">Debugging</button>
+                    <button class="venue-tab-btn" onclick="switchVenue('quiz', this)">Quiz</button>
+                    <button class="venue-tab-btn" onclick="switchVenue('hackathon', this)">Hardware (IoT) & Software Hackathon</button>
+                    <button class="venue-tab-btn" onclick="switchVenue('myidea', this)">MY Idea</button>
+                    <button class="venue-tab-btn" onclick="switchVenue('techfun', this)">Technical & Fun</button>
+                    <button class="venue-tab-btn" onclick="switchVenue('ewaste', this)">E-Waste</button>
+                    <button class="venue-tab-btn" onclick="switchVenue('asyoulikeit', this)">As You Like It</button>
                 </div>
 
                 <div class="venue-display-card" id="venueDisplayCard">
@@ -2508,7 +2508,7 @@ body.intro-lock #fxRing{opacity:0!important}
                 quiz_restart_btn: "Restart quiz",
                 map_section_tag: "VENUES",
                 map_title: "Venue <span class='gradient-text'>guide</span>",
-                map_sub: "Where each event takes place and what you will find around campus.",
+                map_sub: "Select an event below to view its campus venue, room details, and facilities.",
                 customizer_title: "Fill in the details below. The letter, VIP card and WhatsApp message update as you type:",
                 cust_col_label: "Your College / Institution Name:",
                 cust_cg_name: "Chief Guest Name:",
@@ -2831,7 +2831,7 @@ body.intro-lock #fxRing{opacity:0!important}
                 quiz_restart_btn: "மீண்டும் தொடங்க ",
                 map_section_tag: "வளாக வழிகாட்டி",
                 map_title: "ஊடாடும் <span class='gradient-text'>அரங்க வழிகாட்டி</span>",
-                map_sub: "நிகழ்வுகள் நடைபெறும் ஆய்வகங்கள், ஆடிட்டோரியம் மற்றும் வசதிகளை எளிதில் கண்டறியுங்கள்",
+                map_sub: "கீழே உள்ள நிகழ்வைத் தேர்ந்தெடுத்து அதன் நடைபெறும் இடம் மற்றும் வசதிகளைப் பார்க்கவும்",
                 customizer_title: "நேரடி அழைப்பிதழ் தனிப்பயனாக்கம் (கீழே உள்ள விவரங்களை நிரப்பினால் கடிதம், வி.ஐ.பி அட்டை, வாட்ஸ்அப் மெசேஜ் தானாக மாறும்):",
                 cust_col_label: "உங்கள் கல்லூரி பெயர்:",
                 cust_cg_name: "சிறப்பு விருந்தினர் பெயர்:",
@@ -4780,12 +4780,13 @@ _இந்த மெசேஜை உங்கள் கல்லூரி வா
         // CAMPUS ARENA & VENUE NAVIGATOR
         // ======================================================
         const venueData = {
-            vc_hall: {
-                title: { en: "VC Hall", ta: "VC ஹால் (VC Hall)" },
-                badge: { en: "SYMPOSIUM RESEARCH & CEREMONY HALL", ta: "ஆய்வுக் கட்டுரை & விழா அரங்கம்" },
+            paper: {
+                eventTitle: { en: "Paper Presentation – TechVista", ta: "ஆய்வுக் கட்டுரை சமர்ப்பித்தல் – TechVista" },
+                venueName: { en: "VC Hall", ta: "VC ஹால் (VC Hall)" },
+                badge: { en: "ASSIGNED VENUE • VC HALL • 22.12.2026", ta: "நடைபெறும் இடம் • VC ஹால் • 22.12.2026" },
                 desc: {
-                    en: "Dedicated presentation auditorium equipped with 4K projection, podium acoustics, and jury seating for formal research paper presentations.",
-                    ta: "ஆய்வுக் கட்டுரை சமர்ப்பித்தல் மற்றும் தொடக்க விழாக்களுக்கான பிரத்யேக குளிர்சாதன அரங்கம்."
+                    en: "Venue: VC Hall — Formal presentation auditorium equipped with 4K projection, podium acoustics, and jury evaluation seating for research paper presentations.",
+                    ta: "இடம்: VC ஹால் — 4K புரொஜெக்டர், ஒலி அமைப்பு மற்றும் நடுவர் இருக்கைகளுடன் கூடிய ஆய்வுக் கட்டுரை சமர்ப்பித்தல் அரங்கம்."
                 },
                 amenities: [
                     { en: "4K Laser Projector", ta: "4K புரொஜெக்டர்" },
@@ -4793,64 +4794,76 @@ _இந்த மெசேஜை உங்கள் கல்லூரி வா
                     { en: "Centralized A/C", ta: "மத்திய குளிரூட்டல்" },
                     { en: "Jury Evaluation Desk", ta: "நடுவர் மேடை" }
                 ],
-                events: [
-                    { en: "Paper Presentation – TechVista (22.12.2026)", ta: "ஆய்வுக் கட்டுரை சமர்ப்பித்தல் – TechVista" }
+                details: [
+                    { en: "Venue: VC Hall", ta: "இடம்: VC ஹால் (VC Hall)" },
+                    { en: "Date: 22.12.2026 • Morning (10:45 AM – 01:00 PM)", ta: "தேதி: 22.12.2026 • காலை (10:45 AM – 01:00 PM)" },
+                    { en: "Category: Technical • Research Symposium", ta: "பிரிவு: தொழில்நுட்பம் • ஆராய்ச்சி" }
                 ]
             },
-            lab_2: {
-                title: { en: "LAB II", ta: "ஆய்வகம் II (LAB II)" },
-                badge: { en: "COMPUTER SCIENCE LAB BLOCK • LAB II", ta: "கணினி ஆய்வகப் பிரிவு • LAB II" },
+            prompt: {
+                eventTitle: { en: "Prompt Engineering – PromptX", ta: "பிராம்ட் இன்ஜினியரிங் – PromptX" },
+                venueName: { en: "II-MCA Class Room", ta: "II-MCA வகுப்பறை (II-MCA Class Room)" },
+                badge: { en: "ASSIGNED VENUE • II-MCA CLASS ROOM • 22.12.2026", ta: "நடைபெறும் இடம் • II-MCA வகுப்பறை • 22.12.2026" },
                 desc: {
-                    en: "High-performance programming laboratory pre-configured with C, C++, JDK, Python, and isolated offline/LAN evaluation environments for debugging.",
-                    ta: "C, C++, Java மற்றும் Python நிரலாக்கப் பிழை திருத்தும் போட்டிகளுக்கான அதிவேக கணினி ஆய்வகம்."
-                },
-                amenities: [
-                    { en: "Pre-installed GCC, JDK, Python", ta: "GCC, JDK, Python வசதி" },
-                    { en: "1:1 Individual Systems", ta: "தனிப்பட்ட கணினி அமைப்பு" },
-                    { en: "100% UPS Power Backup", ta: "தடையில்லா மின்சாரம்" }
-                ],
-                events: [
-                    { en: "Debugging – Bug Busters (C, C++, Java, Python)", ta: "கோடிங் பிழை திருத்துதல் – Bug Busters" }
-                ]
-            },
-            ii_mca: {
-                title: { en: "II-MCA Class Room", ta: "II-MCA வகுப்பறை (II-MCA Class Room)" },
-                badge: { en: "PG BLOCK • II-MCA CLASS ROOM", ta: "முதுகலைப் பிரிவு • II-MCA வகுப்பறை" },
-                desc: {
-                    en: "Smart interactive classroom with high-speed Wi-Fi and display projection dedicated to generative AI prompting, video creation, and AI web builds.",
-                    ta: "AI வீடியோ மற்றும் இணையதள உருவாக்கத்திற்கான அதிவேக Wi-Fi மற்றும் ஸ்மார்ட் போர்டு வகுப்பறை."
+                    en: "Venue: II-MCA Class Room — PG smart interactive classroom with high-speed Wi-Fi, power extension bays, and display screen for AI video & AI website builds.",
+                    ta: "இடம்: II-MCA வகுப்பறை — AI வீடியோ மற்றும் இணையதள உருவாக்கத்திற்கான அதிவேக Wi-Fi மற்றும் ஸ்மார்ட் போர்டு வகுப்பறை."
                 },
                 amenities: [
                     { en: "High-Speed Campus Wi-Fi", ta: "அதிவேக Wi-Fi" },
                     { en: "Smart Display Screen", ta: "ஸ்மார்ட் திரை" },
                     { en: "Power Extension Bays", ta: "பவர் பிளக் வசதி" }
                 ],
-                events: [
-                    { en: "Prompt Engineering – PromptX (AI Video & Web Creation)", ta: "பிராம்ட் இன்ஜினியரிங் – PromptX" }
+                details: [
+                    { en: "Venue: II-MCA Class Room", ta: "இடம்: II-MCA வகுப்பறை (II-MCA Class Room)" },
+                    { en: "Date: 22.12.2026 • Afternoon (02:00 PM – 03:45 PM)", ta: "தேதி: 22.12.2026 • மதியம் (02:00 PM – 03:45 PM)" },
+                    { en: "Rounds: Level 1 AI Video + Level 2 AI Website", ta: "சுற்றுகள்: AI வீடியோ + AI இணையதளம்" }
                 ]
             },
-            i_mca: {
-                title: { en: "I-MCA Class Room", ta: "I-MCA வகுப்பறை (I-MCA Class Room)" },
-                badge: { en: "PG BLOCK • I-MCA CLASS ROOM", ta: "முதுகலைப் பிரிவு • I-MCA வகுப்பறை" },
+            debug: {
+                eventTitle: { en: "Debugging – Bug Busters", ta: "கோடிங் பிழை திருத்துதல் – Bug Busters" },
+                venueName: { en: "LAB II", ta: "ஆய்வகம் II (LAB II)" },
+                badge: { en: "ASSIGNED VENUE • LAB II • 22.12.2026", ta: "நடைபெறும் இடம் • LAB II • 22.12.2026" },
                 desc: {
-                    en: "Spacious collaborative arena set up for high-energy team coordination challenges, whisper games, and silent tech dumb charades.",
-                    ta: "குழு ஒருங்கிணைப்பு மற்றும் தொழில்நுட்ப சைகை விளையாட்டுகளுக்கான விசாலமான வகுப்பறை."
+                    en: "Venue: LAB II — High-performance computer science laboratory pre-configured with C, C++, JDK, Python, and 1:1 individual evaluation workstations.",
+                    ta: "இடம்: LAB II — C, C++, Java மற்றும் Python நிரலாக்கப் பிழை திருத்தும் போட்டிகளுக்கான அதிவேக கணினி ஆய்வகம்."
                 },
                 amenities: [
-                    { en: "Team Activity Space", ta: "குழு செயல்பாட்டு இடம்" },
-                    { en: "Audio & Timer Display", ta: "நேரக் கண்காணிப்பு திரை" },
-                    { en: "Moderator Desk", ta: "நடுவர் பகுதி" }
+                    { en: "Pre-installed GCC, JDK, Python", ta: "GCC, JDK, Python வசதி" },
+                    { en: "1:1 Individual Systems", ta: "தனிப்பட்ட கணினி அமைப்பு" },
+                    { en: "100% UPS Power Backup", ta: "தடையில்லா மின்சாரம்" }
                 ],
-                events: [
-                    { en: "Technical and Fun – Code & Chaos (Whisper & Tech Dumb Charades)", ta: "Technical and Fun – Code & Chaos" }
+                details: [
+                    { en: "Venue: LAB II", ta: "இடம்: ஆய்வகம் II (LAB II)" },
+                    { en: "Date: 22.12.2026 • Morning (10:45 AM – 01:00 PM)", ta: "தேதி: 22.12.2026 • காலை (10:45 AM – 01:00 PM)" },
+                    { en: "Languages: C, C++, Java, Python", ta: "மொழிகள்: C, C++, Java, Python" }
                 ]
             },
-            i_bsc_cs: {
-                title: { en: "I BSC CS Class Room", ta: "I BSC CS வகுப்பறை (I BSC CS Class Room)" },
-                badge: { en: "CS BLOCK • I BSC CS CLASS ROOM", ta: "கணினி அறிவியல் பிரிவு • I BSC CS வகுப்பறை" },
+            quiz: {
+                eventTitle: { en: "Quiz – BrainByte", ta: "டெக் வினாடி வினா – BrainByte" },
+                venueName: { en: "II Bsc CS Class Room", ta: "II Bsc CS வகுப்பறை (II Bsc CS Class Room)" },
+                badge: { en: "ASSIGNED VENUE • II BSC CS CLASS ROOM • 22.12.2026", ta: "நடைபெறும் இடம் • II Bsc CS வகுப்பறை • 22.12.2026" },
                 desc: {
-                    en: "Dual-purpose maker & software prototyping classroom equipped with power strips, Wi-Fi hotspots, and demo tables for IoT hardware and software hackathon teams.",
-                    ta: "IoT ஹார்டுவேர் மற்றும் சாஃப்ட்வேர் ஹேக்கத்தான் போட்டிகளுக்கான சிறப்பு வகுப்பறை."
+                    en: "Venue: II Bsc CS Class Room — Visual projection classroom set up for rapid technical trivia rounds and ConnectIQ image-clue challenges.",
+                    ta: "இடம்: II Bsc CS வகுப்பறை — டெக் வினாடி வினா மற்றும் ConnectIQ காட்சிப் புதிர் சுற்றுகளுக்கான வகுப்பறை."
+                },
+                amenities: [
+                    { en: "HD Visual Clue Projection", ta: "HD காட்சித் திரை" },
+                    { en: "Quiz Buzzer & Scoring Setup", ta: "பஸ்ஸர் மற்றும் மதிப்பெண் அமைப்பு" },
+                    { en: "Tiered Team Seating", ta: "அணி இருக்கைகள்" }
+                ],
+                details: [
+                    { en: "Venue: II Bsc CS Class Room", ta: "இடம்: II Bsc CS வகுப்பறை" },
+                    { en: "Date: 22.12.2026 • Afternoon (02:00 PM – 03:45 PM)", ta: "தேதி: 22.12.2026 • மதியம் (02:00 PM – 03:45 PM)" },
+                    { en: "Rounds: Level 1 Tech Quiz + Level 2 ConnectIQ", ta: "சுற்றுகள்: டெக் வினாடி வினா + ConnectIQ" }
+                ]
+            },
+            hackathon: {
+                eventTitle: { en: "Hardware (IoT) & Software-Only Hackathon", ta: "ஹார்டுவேர் (IoT) & சாஃப்ட்வேர் ஹேக்கத்தான்" },
+                venueName: { en: "I BSC CS Class Room", ta: "I BSC CS வகுப்பறை (I BSC CS Class Room)" },
+                badge: { en: "ASSIGNED VENUE • I BSC CS CLASS ROOM • 22.12.2026", ta: "நடைபெறும் இடம் • I BSC CS வகுப்பறை • 22.12.2026" },
+                desc: {
+                    en: "Venue: I BSC CS Class Room — Dedicated classroom hosting both Hardware (IoT) Prototype Making (CircuitCraft) and Software-Only Hackathon (Pixel to Product) with desk power & Wi-Fi.",
+                    ta: "இடம்: I BSC CS வகுப்பறை — IoT ஹார்டுவேர் முன்மாதிரி (CircuitCraft) மற்றும் சாஃப்ட்வேர் ஹேக்கத்தான் (Pixel to Product) போட்டிகளுக்கான வகுப்பறை."
                 },
                 amenities: [
                     { en: "IoT Demo & Wiring Tables", ta: "IoT சோதனை மேசைகள்" },
@@ -4858,80 +4871,95 @@ _இந்த மெசேஜை உங்கள் கல்லூரி வா
                     { en: "Power Strips at Every Desk", ta: "மின் இணைப்பு வசதி" },
                     { en: "Projector Evaluation Screen", ta: "மதிப்பீட்டுத் திரை" }
                 ],
-                events: [
-                    { en: "Hardware (IoT) Prototype Making – CircuitCraft", ta: "ஹார்டுவேர் (IoT) முன்மாதிரி – CircuitCraft" },
-                    { en: "Software-Only Hackathon – Pixel to Product", ta: "சாஃப்ட்வேர் ஹேக்கத்தான் – Pixel to Product" }
+                details: [
+                    { en: "Venue: I BSC CS Class Room", ta: "இடம்: I BSC CS வகுப்பறை" },
+                    { en: "Hardware (IoT) – CircuitCraft: 10:45 AM – 01:00 PM", ta: "ஹார்டுவேர் (IoT) – CircuitCraft: காலை 10:45 – 01:00" },
+                    { en: "Software-Only Hackathon – Pixel to Product: 02:00 PM – 03:45 PM", ta: "சாஃப்ட்வேர் ஹேக்கத்தான் – Pixel to Product: மதியம் 02:00 – 03:45" }
                 ]
             },
-            ii_bsc_cs: {
-                title: { en: "II Bsc CS Class Room", ta: "II Bsc CS வகுப்பறை (II Bsc CS Class Room)" },
-                badge: { en: "CS BLOCK • II BSC CS CLASS ROOM", ta: "கணினி அறிவியல் பிரிவு • II Bsc CS வகுப்பறை" },
+            myidea: {
+                eventTitle: { en: "MY Idea – IdeaSpark ( & Startup Sprint)", ta: "எனது யோசனை (MY Idea) – IdeaSpark" },
+                venueName: { en: "III BSC CS Class Room", ta: "III BSC CS வகுப்பறை (III BSC CS Class Room)" },
+                badge: { en: "ASSIGNED VENUE • III BSC CS CLASS ROOM • 22.12.2026", ta: "நடைபெறும் இடம் • III BSC CS வகுப்பறை • 22.12.2026" },
                 desc: {
-                    en: "Visual projection classroom configured for multi-round technical quizzes and rapid ConnectIQ image-clue buzzer rounds.",
-                    ta: "டெக் வினாடி வினா மற்றும் ConnectIQ காட்சிப் புதிர் சுற்றுகளுக்கான வகுப்பறை."
-                },
-                amenities: [
-                    { en: "HD Visual Clue Projection", ta: "HD காட்சித் திரை" },
-                    { en: "Quiz Buzzer & Scoring Setup", ta: "பஸ்ஸர் மற்றும் மதிப்பெண் அமைப்பு" },
-                    { en: "Tiered Team Seating", ta: "அணி இருக்கைகள்" }
-                ],
-                events: [
-                    { en: "Quiz – BrainByte (Tech Quiz & ConnectIQ)", ta: "வினாடி வினா – BrainByte" }
-                ]
-            },
-            iii_bsc_cs: {
-                title: { en: "III BSC CS Class Room", ta: "III BSC CS வகுப்பறை (III BSC CS Class Room)" },
-                badge: { en: "CS BLOCK • III BSC CS CLASS ROOM", ta: "கணினி அறிவியல் பிரிவு • III BSC CS வகுப்பறை" },
-                desc: {
-                    en: "Innovation pitch classroom outfitted with presentation screens and podium seating for My Idea and Startup Sprint visionary pitches.",
-                    ta: "புதுமை யோசனை மற்றும் ஸ்டார்ட்-அப் சவால் விளக்கக்காட்சிகளுக்கான வகுப்பறை."
+                    en: "Venue: III BSC CS Class Room — Innovation pitch classroom outfitted with presentation projection and jury Q&A podium for MY Idea (IdeaSpark) & Startup Sprint.",
+                    ta: "இடம்: III BSC CS வகுப்பறை — புதுமை யோசனை (MY Idea) மற்றும் ஸ்டார்ட்-அப் சவால் விளக்கக்காட்சிகளுக்கான வகுப்பறை."
                 },
                 amenities: [
                     { en: "Pitch Deck Projection", ta: "விளக்கக்காட்சித் திரை" },
                     { en: "Jury Q&A Podium", ta: "நடுவர் கேள்வி-பதில் மேடை" },
                     { en: "Model Demo Counter", ta: "மாதிரி காட்சி மேசை" }
                 ],
-                events: [
-                    { en: "MY Idea – IdeaSpark", ta: "எனது யோசனை (MY Idea) – IdeaSpark" },
-                    { en: "Startup Sprint – Startup Idea Challenge", ta: "Startup Sprint – ஸ்டார்ட்-அப் சவால்" }
+                details: [
+                    { en: "Venue: III BSC CS Class Room", ta: "இடம்: III BSC CS வகுப்பறை" },
+                    { en: "Date: 22.12.2026 • Afternoon (02:00 PM – 03:45 PM)", ta: "தேதி: 22.12.2026 • மதியம் (02:00 PM – 03:45 PM)" },
+                    { en: "Events: MY Idea (IdeaSpark) & Startup Sprint", ta: "நிகழ்வுகள்: MY Idea (IdeaSpark) & Startup Sprint" }
                 ]
             },
-            multi_aud: {
-                title: { en: "Multi Purpose Auditorium", ta: "மல்டி பர்ப்பஸ் ஆடிட்டோரியம் (Multi Purpose Auditorium)" },
-                badge: { en: "CENTRAL BLOCK • MULTI PURPOSE AUDITORIUM", ta: "மத்திய வளாகம் • மல்டி பர்ப்பஸ் ஆடிட்டோரியம்" },
+            techfun: {
+                eventTitle: { en: "Technical and Fun – Code & Chaos", ta: "தொழில்நுட்பம் & வேடிக்கை – Code & Chaos" },
+                venueName: { en: "I-MCA Class Room", ta: "I-MCA வகுப்பறை (I-MCA Class Room)" },
+                badge: { en: "ASSIGNED VENUE • I-MCA CLASS ROOM • 22.12.2026", ta: "நடைபெறும் இடம் • I-MCA வகுப்பறை • 22.12.2026" },
                 desc: {
-                    en: "Large indoor exhibition hall providing generous workbench tables and display space for assembling and demonstrating creative E-Waste innovations.",
-                    ta: "மின்னணு கழிவு மறுசுழற்சி தயாரிப்புகள் மற்றும் கண்காட்சிக்கான விசாலமான உள் அரங்கம்."
+                    en: "Venue: I-MCA Class Room — Spacious interactive room arranged for high-energy team coordination challenges, Riddle Raiders whisper games, and Tech Dumb Charades.",
+                    ta: "இடம்: I-MCA வகுப்பறை — குழு ஒருங்கிணைப்பு மற்றும் தொழில்நுட்ப சைகை விளையாட்டுகளுக்கான விசாலமான வகுப்பறை."
+                },
+                amenities: [
+                    { en: "Team Activity Space", ta: "குழு செயல்பாட்டு இடம்" },
+                    { en: "Audio & Timer Display", ta: "நேரக் கண்காணிப்பு திரை" },
+                    { en: "Moderator Desk", ta: "நடுவர் பகுதி" }
+                ],
+                details: [
+                    { en: "Venue: I-MCA Class Room", ta: "இடம்: I-MCA வகுப்பறை (I-MCA Class Room)" },
+                    { en: "Date: 22.12.2026 • Morning (10:45 AM – 01:00 PM)", ta: "தேதி: 22.12.2026 • காலை (10:45 AM – 01:00 PM)" },
+                    { en: "Category: Non-Technical • Whisper & Dumb Charades", ta: "பிரிவு: தொழில்நுட்பம் அல்லாத போட்டி" }
+                ]
+            },
+            ewaste: {
+                eventTitle: { en: "E-Waste – ReTech Revolution", ta: "இ-வேஸ்ட் மறுசுழற்சி – ReTech Revolution" },
+                venueName: { en: "Multi Purpose Auditorium", ta: "மல்டி பர்ப்பஸ் ஆடிட்டோரியம் (Multi Purpose Auditorium)" },
+                badge: { en: "ASSIGNED VENUE • MULTI PURPOSE AUDITORIUM • 22.12.2026", ta: "நடைபெறும் இடம் • மல்டி பர்ப்பஸ் ஆடிட்டோரியம் • 22.12.2026" },
+                desc: {
+                    en: "Venue: Multi Purpose Auditorium — Large indoor auditorium providing wide exhibition workbenches and display bays for creative e-waste prototypes & upcycling.",
+                    ta: "இடம்: மல்டி பர்ப்பஸ் ஆடிட்டோரியம் — மின்னணு கழிவு மறுசுழற்சி தயாரிப்புகள் மற்றும் கண்காட்சிக்கான விசாலமான உள் அரங்கம்."
                 },
                 amenities: [
                     { en: "Wide Exhibition Workbenches", ta: "காட்சி மற்றும் பணி மேசைகள்" },
                     { en: "Indoor Acoustic PA System", ta: "ஒலிபெருக்கி வசதி" },
                     { en: "Power & Lighting Points", ta: "மின் இணைப்பு & விளக்குகள்" }
                 ],
-                events: [
-                    { en: "E-Waste – ReTech Revolution", ta: "E-Waste – ReTech Revolution" }
+                details: [
+                    { en: "Venue: Multi Purpose Auditorium", ta: "இடம்: மல்டி பர்ப்பஸ் ஆடிட்டோரியம்" },
+                    { en: "Date: 22.12.2026 • Morning (10:45 AM – 01:00 PM)", ta: "தேதி: 22.12.2026 • காலை (10:45 AM – 01:00 PM)" },
+                    { en: "Category: Non-Technical • Eco Innovation", ta: "பிரிவு: சுற்றுச்சூழல் புதுமை" }
                 ]
             },
-            open_aud: {
-                title: { en: "Open Auditorium", ta: "திறந்தவெளி ஆடிட்டோரியம் (Open Auditorium)" },
-                badge: { en: "MAIN CAMPUS GROUNDS • OPEN AUDITORIUM", ta: "முக்கிய வளாகம் • திறந்தவெளி ஆடிட்டோரியம்" },
+            asyoulikeit: {
+                eventTitle: { en: "As You Like It – Talent Fiesta", ta: "தனித்திறமை மேடை – Talent Fiesta" },
+                venueName: { en: "Open Auditorium", ta: "திறந்தவெளி ஆடிட்டோரியம் (Open Auditorium)" },
+                badge: { en: "ASSIGNED VENUE • OPEN AUDITORIUM • 22.12.2026", ta: "நடைபெறும் இடம் • திறந்தவெளி ஆடிட்டோரியம் • 22.12.2026" },
                 desc: {
-                    en: "Vibrant open-air performance amphitheatre with stage audio, wireless mics, and spectator seating for singing, dancing, mimicry, poetry, and cultural showcase.",
-                    ta: "பாடல், நடனம், மிமிக்ரி மற்றும் தனித்திறமை நிகழ்ச்சிகளுக்கான திறந்தவெளி மேடை அரங்கம்."
+                    en: "Venue: Open Auditorium — Open-air performance amphitheatre featuring stage audio, wireless microphones, and spectator seating for singing, dancing, mimicry, poetry & cultural talent.",
+                    ta: "இடம்: திறந்தவெளி ஆடிட்டோரியம் — பாடல், நடனம், மிமிக்ரி மற்றும் தனித்திறமை நிகழ்ச்சிகளுக்கான திறந்தவெளி மேடை அரங்கம்."
                 },
                 amenities: [
                     { en: "Open-Air Main Stage", ta: "திறந்தவெளி பிரதான மேடை" },
                     { en: "High-Output Stage Sound", ta: "மேடை ஒலி அமைப்பு" },
                     { en: "Audience Gallery Seating", ta: "பார்வையாளர் இருக்கைகள்" }
                 ],
-                events: [
-                    { en: "As You Like It – Talent Fiesta", ta: "தனித்திறமை மேடை (As You Like It) – Talent Fiesta" }
+                details: [
+                    { en: "Venue: Open Auditorium", ta: "இடம்: திறந்தவெளி ஆடிட்டோரியம் (Open Auditorium)" },
+                    { en: "Date: 22.12.2026 • Afternoon (02:00 PM – 03:45 PM)", ta: "தேதி: 22.12.2026 • மதியம் (02:00 PM – 03:45 PM)" },
+                    { en: "Category: Non-Technical • Open Talent Stage", ta: "பிரிவு: தனித்திறமை மேடை" }
                 ]
             }
         };
 
+        let currentVenueKey = 'paper';
+
         function switchVenue(venueKey, btnEl) {
             playCyberClick();
+            currentVenueKey = venueKey;
             document.querySelectorAll('.venue-tab-btn').forEach(b => b.classList.remove('active'));
             if (btnEl) btnEl.classList.add('active');
 
@@ -4947,21 +4975,21 @@ _இந்த மெசேஜை உங்கள் கல்லூரி வா
                 amenitiesHtml += `<span class="venue-amenity-chip">${a[lang]}</span>`;
             });
 
-            let eventsHtml = '';
-            data.events.forEach(e => {
-                eventsHtml += `<li><span>${e[lang]}</span></li>`;
+            let detailsHtml = '';
+            data.details.forEach(d => {
+                detailsHtml += `<li><span>${d[lang]}</span></li>`;
             });
 
             card.innerHTML = `
                 <div class="venue-info">
-                    <h3>${data.title[lang]}</h3>
+                    <h3>${data.venueName[lang]}</h3>
                     <span class="venue-location-badge">${data.badge[lang]}</span>
                     <p>${data.desc[lang]}</p>
                     <div class="venue-amenities-list">${amenitiesHtml}</div>
                 </div>
                 <div class="venue-events-hosted">
-                    <h4>${lang === 'ta' ? 'இங்கு நடைபெறும் நிகழ்வுகள்:' : 'Arenas Hosted Here:'}</h4>
-                    <ul class="venue-event-list">${eventsHtml}</ul>
+                    <h4>${lang === 'ta' ? 'நிகழ்வு & இடம் விவரங்கள்:' : 'Venue & Session Details:'}</h4>
+                    <ul class="venue-event-list">${detailsHtml}</ul>
                 </div>
             `;
         }
@@ -5351,7 +5379,7 @@ _இந்த மெசேஜை உங்கள் கல்லூரி வா
             initScrollProgress();
             initCardTiltAndReveal();
             renderQuizQuestion();
-            switchVenue('vc_hall');
+            switchVenue('paper', document.querySelector('#venueTabsBar .venue-tab-btn'));
             // Always erase all form values and start completely fresh on load / refresh
             clearRegistrationForm();
             window.addEventListener('pageshow', clearRegistrationForm);
