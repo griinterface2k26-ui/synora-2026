@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYNORA 2026 | Event Venue & Campus Locator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #120c07;
+      --surface: #1c140e;
+      --card: rgba(28, 20, 14, 0.94);
+      --line: rgba(214, 163, 84, 0.35);
+      --accent: #d6a354;
+      --gold: #fbbf24;
+      --good: #4ade80;
+      --text-main: #f5ede2;
+      --text-muted: #c4b5a2;
+      --font: "Source Sans 3", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 14px 44px;
+      background: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -15%, rgba(214, 163, 84, 0.22), transparent 70%),
+        radial-gradient(circle at 85% 90%, rgba(251, 191, 36, 0.08), transparent 45%);
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .college-top {
+      background: linear-gradient(145deg, rgba(28,20,14,0.95), rgba(18,12,7,0.98));
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .college-top h2 {
+      margin: 0;
+      font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+    .college-top p {
+      margin: 4px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .locator-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72);
+    }
+    .pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(214, 163, 84, 0.14);
+      border: 1px solid rgba(214, 163, 84, 0.4);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 4vw, 2.05rem);
+      color: #fff;
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .info-box {
+      background: rgba(14, 9, 5, 0.76);
+      border: 1px solid rgba(214, 163, 84, 0.25);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .info-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .info-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.35;
+    }
+    .info-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    .gps-box {
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .gps-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #d6a354 0%, #fbbf24 100%);
+      color: #120c07;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid rgba(214, 163, 84, 0.5);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .incharge-card {
+      background: rgba(214, 163, 84, 0.09);
+      border: 1px solid rgba(214, 163, 84, 0.4);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .map-frame-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #0d0805;
+      margin-bottom: 18px;
+    }
+    .map-frame-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 290px;
+      border: 0;
+    }
+    .event-switcher {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .switcher-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .sw-btn {
+      background: rgba(14, 9, 5, 0.8);
+      border: 1px solid var(--line);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sw-btn.active {
+      background: var(--gold);
+      color: #120c07;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="college-top">
+      <h2>THE GANDHIGRAM RURAL INSTITUTE (DEEMED TO BE UNIVERSITY)</h2>
+      <p>SYNORA 2026 • Date: 21.12.2026 • Department of Computer Science and Applications</p>
+    </div>
+
+    <div class="locator-card">
+      <span class="pill" id="evCategory">EVENT VENUE &amp; LIVE NAVIGATOR</span>
+      <h1 id="evTitle">Paper Presentation</h1>
+      <p class="subtitle" id="evTagline">Live campus room guide, event schedule, and in-charge contact.</p>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="info-label">Where to Go (Assigned Venue)</div>
+          <div class="info-val" id="evVenue">VC Hall</div>
+          <div class="info-sub" id="evDirections">Inside Main Academic / Auditorium Block</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">When It Happens</div>
+          <div class="info-val" id="evTiming">21.12.2026 • Morning</div>
+          <div class="info-sub" id="evHours">10:45 AM – 01:00 PM</div>
+        </div>
+      </div>
+
+      <!-- In-Charge Box -->
+      <div class="incharge-card">
+        <div>
+          <div class="info-label" style="margin-bottom:2px;">Event In-Charge &amp; Coordinator</div>
+          <div class="info-val" id="evInchargeName" style="color:var(--gold);">SRISASI S</div>
+          <div class="info-sub" id="evInchargePhone">Contact: 8428888431</div>
+        </div>
+        <a id="evCallBtn" href="tel:8428888431" class="btn-primary">
+          📞 Call In-Charge
+        </a>
+      </div>
+
+      <!-- Current Location (You Are Here) & Google Maps Directions -->
+      <div class="gps-box">
+        <div class="gps-row">
+          <div>
+            <div class="info-label" style="color:var(--good);">Your Current Location &amp; Campus Map</div>
+            <div id="gpsStatusText" style="font-size:0.9rem; color:var(--text-main);">
+              Tap "Detect My Location" to see where you are on campus &amp; open walking directions.
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-outline" onclick="detectUserLocation()">📍 Detect My Location</button>
+            <a id="mapsDirLink" href="https://www.google.com/maps/dir/?api=1&destination=The+Gandhigram+Rural+Institute+Gandhigram+Tamil+Nadu" target="_blank" rel="noopener" class="btn-primary">
+              🧭 Open Campus Directions
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Embedded Google Map of The Gandhigram Rural Institute -->
+      <div class="map-frame-wrap">
+        <iframe id="campusMapFrame" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=The+Gandhigram+Rural+Institute+Deemed+to+be+University+Gandhigram&t=&z=16&ie=UTF8&iwloc=&output=embed">
+        </iframe>
+      </div>
+
+      <!-- Switch to another event -->
+      <div class="event-switcher">
+        <div class="info-label">Switch Event (Registered for 2 events? Tap below):</div>
+        <div class="switcher-grid" id="eventSwitcherGrid"></div>
+      </div>
+
+      <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center;">
+        <a href="index.html" class="btn-outline">← Back to SYNORA 2026 Home</a>
+        <a href="index.html#registration" class="btn-outline">Go to Registration Form</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const EVENT_GUIDE_DATA = {
+      e1: {
+        name: "Paper Presentation",
+        category: "TECHNICAL • MORNING SESSION",
+        venue: "VC Hall",
+        directions: "Main Campus Block — VC Hall (Report 15 mins before 10:45 AM).",
+        timing: "21.12.2026 • Morning Session",
+        hours: "10:45 AM – 01:00 PM",
+        incharge: "SRISASI S (President)",
+        phone: "8428888431"
+      },
+      e2: {
+        name: "Prompt Engineering – II",
+        category: "TECHNICAL • MORNING SESSION",
+        venue: "MCA Classroom",
+        directions: "Computer Science & Applications Block — II-MCA Classroom.",
+        timing: "21.12.2026 • Morning Session",
+        hours: "10:45 AM – 01:00 PM",
+        incharge: "HARI HARA SUDHAN D (Secretary)",
+        phone: "8148680702"
+      },
+      e3: {
+        name: "Debugging",
+        category: "TECHNICAL • MORNING SESSION",
+        venue: "Lab II",
+        directions: "Computer Science Lab Block — Lab II.",
+        timing: "21.12.2026 • Morning Session",
+        hours: "10:45 AM – 01:00 PM",
+        incharge: "PONMUTHU P (Treasurer)",
+        phone: "7904828087"
+      },
+      e4: {
+        name: "Quiz – II",
+        category: "TECHNICAL • MORNING SESSION",
+        venue: "B.Sc. CS Classroom",
+        directions: "CS Department Wing — II B.Sc. CS Classroom.",
+        timing: "21.12.2026 • Morning Session",
+        hours: "10:45 AM – 01:00 PM",
+        incharge: "SRISASI S (President)",
+        phone: "8428888431"
+      },
+      e5: {
+        name: "Hardware (IoT) & Software-only Hackathon",
+        category: "TECHNICAL • MORNING SESSION",
+        venue: "I B.Sc. CS Classroom",
+        directions: "CS Department Wing — I B.Sc. CS Classroom.",
+        timing: "21.12.2026 • Morning Session",
+        hours: "10:45 AM – 01:00 PM",
+        incharge: "HARI HARA SUDHAN D (Secretary)",
+        phone: "8148680702"
+      },
+      e6: {
+        name: "MY Idea – III",
+        category: "TECHNICAL • MORNING SESSION",
+        venue: "B.Sc. CS Classroom",
+        directions: "CS Department Wing — III B.Sc. CS Classroom.",
+        timing: "21.12.2026 • Morning Session",
+        hours: "10:45 AM – 01:00 PM",
+        incharge: "PONMUTHU P (Treasurer)",
+        phone: "7904828087"
+      },
+      e7: {
+        name: "Technical and Fun – I",
+        category: "NON-TECHNICAL • MORNING SESSION",
+        venue: "MCA Classroom",
+        directions: "Computer Science & Applications Block — I-MCA Classroom.",
+        timing: "21.12.2026 • Morning Session",
+        hours: "10:45 AM – 01:00 PM",
+        incharge: "SRISASI S (President)",
+        phone: "8428888431"
+      },
+      e8: {
+        name: "E-Waste",
+        category: "NON-TECHNICAL • MORNING SESSION",
+        venue: "Multipurpose Auditorium",
+        directions: "Central Campus — Multipurpose Auditorium.",
+        timing: "21.12.2026 • Morning Session",
+        hours: "10:45 AM – 01:00 PM",
+        incharge: "HARI HARA SUDHAN D (Secretary)",
+        phone: "8148680702"
+      },
+      e9: {
+        name: "As You Like It",
+        category: "NON-TECHNICAL • AFTERNOON + PRIZE DISTRIBUTION",
+        venue: "Open Auditorium",
+        directions: "Main Campus Grounds — Open Auditorium (followed by Prize Distribution at 03:45 PM).",
+        timing: "21.12.2026 • Afternoon Session",
+        hours: "02:00 PM – 03:45 PM (+ Prize Distribution 03:45 PM)",
+        incharge: "PONMUTHU P (Treasurer)",
+        phone: "7904828087"
+      }
+    };
+
+    function selectGuideEvent(evId) {
+      const ev = EVENT_GUIDE_DATA[evId] || EVENT_GUIDE_DATA.e1;
+      document.getElementById('evCategory').textContent = ev.category;
+      document.getElementById('evTitle').textContent = ev.name;
+      document.getElementById('evTagline').textContent = 'Assigned Venue: ' + ev.venue + ' • SYNORA 2026 (21.12.2026)';
+      document.getElementById('evVenue').textContent = ev.venue;
+      document.getElementById('evDirections').textContent = ev.directions;
+      document.getElementById('evTiming').textContent = ev.timing;
+      document.getElementById('evHours').textContent = ev.hours;
+      document.getElementById('evInchargeName').textContent = ev.incharge;
+      document.getElementById('evInchargePhone').textContent = 'Contact: ' + ev.phone;
+      document.getElementById('evCallBtn').href = 'tel:' + ev.phone;
+
+      document.querySelectorAll('.sw-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.eid === evId);
+      });
+    }
+
+    function detectUserLocation() {
+      const statusEl = document.getElementById('gpsStatusText');
+      const dirLink = document.getElementById('mapsDirLink');
+      if (!navigator.geolocation) {
+        statusEl.textContent = 'GPS is not supported on this browser. Tap Open Campus Directions.';
+        return;
+      }
+      statusEl.textContent = 'Detecting your current GPS location...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          const dest = encodeURIComponent('The Gandhigram Rural Institute Deemed to be University Gandhigram Tamil Nadu');
+          statusEl.innerHTML = `<strong style="color:#4ade80;">✓ You Are Here:</strong> ${lat}, ${lng} (±${Math.round(pos.coords.accuracy)}m)`;
+          dirLink.href = `https://www.google.com/maps/dir/?api=1&origin=${lat},${lng}&destination=${dest}&travelmode=walking`;
+        },
+        () => {
+          statusEl.textContent = 'Location permission denied. Tap Open Campus Directions to navigate via Google Maps.';
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
+    // Build switcher buttons
+    const grid = document.getElementById('eventSwitcherGrid');
+    Object.keys(EVENT_GUIDE_DATA).forEach(id => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sw-btn';
+      btn.dataset.eid = id;
+      btn.textContent = EVENT_GUIDE_DATA[id].name;
+      btn.onclick = () => {
+        selectGuideEvent(id);
+        const u = new URL(window.location.href);
+        u.searchParams.set('event', id);
+        window.history.replaceState({}, '', u.toString());
+      };
+      grid.appendChild(btn);
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const reqEvent = (params.get('event') || 'e1').toLowerCase();
+    selectGuideEvent(EVENT_GUIDE_DATA[reqEvent] ? reqEvent : 'e1');
+  </script>
+</body>
+</html>
