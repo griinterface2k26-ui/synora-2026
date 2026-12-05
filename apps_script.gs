@@ -1,14 +1,11 @@
 // =====================================================================
-// SYNORA 2026 - National Level Inter-Collegiate Technical Symposium
-// Google Sheets Backend API for Registration Form (v2026-5)
+// INTERFACE 2026 - The Gandhigram Rural Institute (Deemed to be University)
+// Google Sheets Backend API (v2026-6)
 // =====================================================================
-// SPREADSHEET: Website Registration Database
-// SHEET TAB: Registrations
-//
-// 12 EXACT COLUMNS IN YOUR SPREADSHEET:
+// SHEET TAB 1: Registrations (12 Exact Columns)
 // A: Timestamp
 // B: Full Name
-// C: Gender
+// C: Programme
 // D: Email
 // E: Phone
 // F: College
@@ -18,12 +15,15 @@
 // J: Transaction ID
 // K: Event
 // L: Payment Proof (Google Drive clickable link to uploaded screenshot)
+//
+// SHEET TAB 2: Brochure_Downloads
+// A: Timestamp | B: Entered Name on Brochure | C: Event
 // =====================================================================
 
 var HEADERS = [
   'Timestamp',
   'Full Name',
-  'Gender',
+  'Programme',
   'Email',
   'Phone',
   'College',
@@ -69,7 +69,7 @@ function buildResponse_(payload, useJson) {
 
 function savePaymentProofToDrive_(base64Data, mimeType, origName, regId, fullName, txnId) {
   if (!base64Data) return '';
-  var folderName = 'SYNORA_2026_Payment_Proofs';
+  var folderName = 'INTERFACE_2026_Payment_Proofs';
   var folders = DriveApp.getFoldersByName(folderName);
   var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);
 
@@ -82,9 +82,7 @@ function savePaymentProofToDrive_(base64Data, mimeType, origName, regId, fullNam
   var file = folder.createFile(blob);
   try {
     file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-  } catch (shareErr) {
-    // Workspace domain policy fallback: sheet owner still retains access via link
-  }
+  } catch (shareErr) {}
   return file.getUrl();
 }
 
@@ -105,6 +103,22 @@ function ensureProofHeaderColumn_(sh, sheetHeaders) {
   return sheetHeaders;
 }
 
+function logBrochureDownload_(ss, brochureName) {
+  var bSheet = ss.getSheetByName('Brochure_Downloads');
+  if (!bSheet) {
+    bSheet = ss.insertSheet('Brochure_Downloads');
+    var hdr = bSheet.getRange(1, 1, 1, 3);
+    hdr.setValues([['Timestamp', 'Entered Name on Brochure', 'Action']]);
+    hdr.setBackground('#1c140e');
+    hdr.setFontColor('#fbbf24');
+    hdr.setFontWeight('bold');
+    bSheet.setFrozenRows(1);
+  }
+  var ts = Utilities.formatDate(new Date(), "Asia/Kolkata", "MM/dd/yyyy HH:mm:ss");
+  bSheet.appendRow([ts, brochureName || 'Visitor', 'Brochure Downloaded']);
+  return ts;
+}
+
 function doPost(e) {
   var useJson = false;
   var lock = LockService.getScriptLock();
@@ -122,8 +136,20 @@ function doPost(e) {
     }
 
     useJson = (String(d._mode || '') === 'fetch');
-
     var ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    // Handle Brochure Download notification in Google Sheets
+    if (String(d.action || '') === 'brochure_download') {
+      var bName = String(d.brochure_name || 'Visitor').trim();
+      var tsLogged = logBrochureDownload_(ss, bName);
+      return buildResponse_({
+        type: 'brochure_log',
+        ok: true,
+        success: true,
+        timestamp: tsLogged
+      }, useJson);
+    }
+
     var sh = ss.getSheetByName("Registrations") || ss.getActiveSheet() || ss.getSheets()[0];
 
     // If sheet is completely empty, initialize the 12 headers in Row 1
@@ -136,7 +162,6 @@ function doPost(e) {
       sh.setFrozenRows(1);
     }
 
-    // Read existing row 1 headers and ensure Payment Proof column exists
     var lastCol = Math.max(sh.getLastColumn(), HEADERS.length);
     var sheetHeaders = sh.getRange(1, 1, 1, lastCol).getValues()[0];
     sheetHeaders = ensureProofHeaderColumn_(sh, sheetHeaders);
@@ -144,7 +169,7 @@ function doPost(e) {
 
     // Extract and sanitize all fields submitted by the website form
     var fullName = String(d.name || d.full_name || d.fullName || d['Full Name'] || '').trim();
-    var gender = String(d.gender || d.Gender || '').trim();
+    var programme = String(d.programme || d.program || d.Programme || '').trim();
     var email = String(d.email || d.email_address || d.Email || '').trim();
     var phone = String(d.phone || d.mobile || d.contact || d.Phone || '').trim();
     var college = String(d.college || d.institution || d.College || '').trim();
@@ -156,7 +181,6 @@ function doPost(e) {
     var proofType = String(d.payment_proof_type || 'image/jpeg').trim();
     var proofName = String(d.payment_proof_name || 'payment_proof.jpg').trim();
 
-    // Event extraction with multi-select checkbox support
     var eventName = String(d.event || d.events || d['Event'] || '').trim();
     if (!eventName && e && e.parameters && e.parameters.event_choice) {
       eventName = e.parameters.event_choice.join(', ');
@@ -166,18 +190,17 @@ function doPost(e) {
 
     var regId = String(d.registration_id || d.registrationId || d.id || d.reg_id || '').trim();
     if (!regId) {
-      regId = 'SYN-2026-' + Math.floor(1000 + Math.random() * 9000);
+      regId = 'INT-2026-' + Math.floor(1000 + Math.random() * 9000);
     }
     var timestamp = Utilities.formatDate(new Date(), "Asia/Kolkata", "MM/dd/yyyy HH:mm:ss");
 
-    // Basic required-field validation
-    if (!fullName || !gender || !email || !phone || !paymentDate || !transactionId || !eventName) {
+    if (!fullName || !programme || !email || !phone || !paymentDate || !transactionId || !eventName) {
       return buildResponse_({
         type: 'registration_result',
         ok: false,
         success: false,
         code: 'MISSING_FIELDS',
-        message: 'Please complete all required fields (Name, Gender, Email, Phone, Events, Payment Date, and Transaction ID).'
+        message: 'Please complete all required fields (Name, Programme, Email, Phone, Events, Payment Date, and Transaction ID).'
       }, useJson);
     }
 
@@ -202,11 +225,6 @@ function doPost(e) {
       else if (hdr === 'transaction id' || hdr === 'transaction_id' || hdr === 'utr' || hdr === 'txn id') txnCol = c;
     }
 
-    // Check existing rows for duplicates:
-    // 1. Duplicate Transaction ID is NOT allowed
-    // 2. Duplicate Mobile/Phone Number is NOT allowed
-    // 3. Duplicate Email / Gmail is NOT allowed
-    // (Duplicate Student Names ARE allowed)
     var incomingTxn = normalizeTxn_(transactionId);
     var incomingPhone = normalizePhone_(phone);
     var incomingEmail = normalizeEmail_(email);
@@ -274,7 +292,6 @@ function doPost(e) {
       }
     }
 
-    // Build the row data matching the sheet's exact columns in Row 1
     var row = [];
     var matchedAny = false;
     for (var i = 0; i < sheetHeaders.length; i++) {
@@ -286,8 +303,8 @@ function doPost(e) {
       } else if (h === 'full name' || h === 'name' || h === 'participant name') {
         row.push(fullName);
         matchedAny = true;
-      } else if (h === 'gender') {
-        row.push(gender);
+      } else if (h === 'programme' || h === 'program' || h === 'gender') {
+        row.push(programme);
         matchedAny = true;
       } else if (h === 'email' || h === 'email address' || h === 'gmail' || h === 'mail') {
         row.push(email);
@@ -316,9 +333,6 @@ function doPost(e) {
       } else if (h === 'payment proof' || h === 'proof' || h === 'screenshot' || h === 'payment screenshot') {
         row.push(proofUrl || '');
         matchedAny = true;
-      } else if (h === 'registration id' || h === 'reg id' || h === 'pass id' || h === 'id') {
-        row.push(regId);
-        matchedAny = true;
       } else {
         row.push('');
       }
@@ -328,7 +342,7 @@ function doPost(e) {
       row = [
         timestamp,
         fullName,
-        gender,
+        programme,
         email,
         phone ? "'" + phone : '',
         college,
@@ -341,7 +355,6 @@ function doPost(e) {
       ];
     }
 
-    // Append the accurately mapped row
     sh.appendRow(row);
 
     return buildResponse_({
@@ -369,35 +382,60 @@ function doPost(e) {
 }
 
 function doGet(e) {
+  var params = (e && e.parameter) ? e.parameter : {};
+  if (params.action === 'ping') {
+    var cache = CacheService.getScriptCache();
+    var sid = String(params.sid || 'anon').slice(0, 48);
+    var now = new Date().getTime();
+    var raw = cache.get('ACTIVE_VIEWERS_MAP');
+    var map = {};
+    if (raw) {
+      try { map = JSON.parse(raw); } catch (err) { map = {}; }
+    }
+    map[sid] = now;
+    var activeCount = 0;
+    var cleanMap = {};
+    for (var k in map) {
+      if (now - map[k] <= 90000) {
+        cleanMap[k] = map[k];
+        activeCount++;
+      }
+    }
+    cache.put('ACTIVE_VIEWERS_MAP', JSON.stringify(cleanMap), 300);
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        status: 'active',
+        activeViewers: Math.max(1, activeCount)
+      }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
   return ContentService
     .createTextOutput(JSON.stringify({
       status: "active",
-      version: "2026-v5",
-      message: "SYNORA 2026 Registration API Active (2-Step + Payment Proof Drive Link)",
+      version: "2026-v6",
+      message: "INTERFACE 2026 Registration API Active",
       headers: HEADERS
     }))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-/**
- * Run this function inside Apps Script once to test & authorize Sheet + Google Drive permissions!
- */
 function testSubmission() {
   var uniqueSuffix = String(new Date().getTime()).slice(-6);
   var res = doPost({
     parameter: {
       _mode: "fetch",
-      name: "Test Delegate " + uniqueSuffix,
-      gender: "Male",
+      name: "Test Participant " + uniqueSuffix,
+      programme: "MCA",
       email: "test" + uniqueSuffix + "@example.com",
       phone: "9876" + uniqueSuffix,
-      college: "GTN Arts & Science College",
-      department: "Computer Science",
-      year: "3rd Year",
-      payment_date: "2026-12-03",
+      college: "The Gandhigram Rural Institute",
+      department: "Computer Science and Applications",
+      year: "1st Year",
+      payment_date: "2026-12-05",
       transaction_id: "UPI-TEST-" + uniqueSuffix,
-      event: "TechVista (Paper Presentation), PromptX (Prompt Engineering)",
-      registration_id: "SYN-2026-" + uniqueSuffix.slice(-4),
+      event: "Paper Presentation, Debugging",
+      registration_id: "INT-2026-" + uniqueSuffix.slice(-4),
       payment_proof_base64: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
       payment_proof_type: "image/png"
     }
@@ -405,9 +443,6 @@ function testSubmission() {
   Logger.log("Test output: " + res.getContent());
 }
 
-/**
- * Run this function to clean, format, and align all 12 header columns in Row 1 (and authorize Drive permissions)!
- */
 function setupSheetHeaders() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName("Registrations") || ss.getActiveSheet() || ss.getSheets()[0];
@@ -423,10 +458,21 @@ function setupSheetHeaders() {
   for (var i = 1; i <= HEADERS.length; i++) {
     sh.autoResizeColumn(i);
   }
-  // Ensure Drive folder is initialized & permissions granted
-  var folders = DriveApp.getFoldersByName('SYNORA_2026_Payment_Proofs');
-  if (!folders.hasNext()) {
-    DriveApp.createFolder('SYNORA_2026_Payment_Proofs');
+
+  var bSheet = ss.getSheetByName('Brochure_Downloads');
+  if (!bSheet) {
+    bSheet = ss.insertSheet('Brochure_Downloads');
+    var hdr = bSheet.getRange(1, 1, 1, 3);
+    hdr.setValues([['Timestamp', 'Entered Name on Brochure', 'Action']]);
+    hdr.setBackground('#1c140e');
+    hdr.setFontColor('#fbbf24');
+    hdr.setFontWeight('bold');
+    bSheet.setFrozenRows(1);
   }
-  Logger.log("Headers (12 cols) & Google Drive folder ready!");
+
+  var folders = DriveApp.getFoldersByName('INTERFACE_2026_Payment_Proofs');
+  if (!folders.hasNext()) {
+    DriveApp.createFolder('INTERFACE_2026_Payment_Proofs');
+  }
+  Logger.log("Headers (12 cols), Brochure_Downloads tab & Drive folder ready!");
 }

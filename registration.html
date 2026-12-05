@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SYNORA 2026 | Official Event Registration</title>
+  <title>Interface 2026 | Official Event Registration</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -266,11 +266,11 @@
 
   <div class="registration-container">
     <div style="text-align: center;">
-      <span class="brand-badge">⚡ SYNORA 2026 // NATIONAL SYMPOSIUM</span>
-      <h1>Register for <span class="gold-text">SYNORA '26</span></h1>
+      <span class="brand-badge">⚡ Interface 2026 // THE GANDHIGRAM RURAL INSTITUTE</span>
+      <h1>Register for <span class="gold-text">INTERFACE '26</span></h1>
       <p class="sub-desc">
         Department of Computer Science &amp; Applications<br>
-        22.12.2026 • Official Registration Form
+        21.12.2026 • Official Registration Form
       </p>
     </div>
 
@@ -303,11 +303,14 @@
             <input type="text" name="name" id="regName" required maxlength="100" placeholder="e.g. Alex Morgan / கே. சரவணன்">
           </div>
           <div class="form-group">
-            <label>Gender *</label>
-            <select name="gender" id="regGender" required>
-              <option value="">Select Gender</option>
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
+            <label>Programme *</label>
+            <select name="programme" id="regProgramme" required>
+              <option value="">Select Programme</option>
+              <option value="B.Sc. (CS / IT / AI / DS)">B.Sc. (CS / IT / AI / DS)</option>
+              <option value="BCA">BCA</option>
+              <option value="MCA">MCA</option>
+              <option value="M.Sc. (CS / IT / DS)">M.Sc. (CS / IT / DS)</option>
+              <option value="B.E / B.Tech">B.E / B.Tech</option>
               <option value="Other">Other</option>
             </select>
           </div>
@@ -357,50 +360,15 @@
             <span id="regEventCountBadge" style="font-size:0.8rem; color:var(--accent); font-family:var(--font-mono); font-weight:700;">Selected: 0 / 2</span>
           </div>
           <div class="reg-event-grid" id="regEventGrid">
-            <label class="event-check-item">
-              <input type="checkbox" name="event_choice" value="TechVista (Paper Presentation)" onchange="handleRegEventCheckbox(this)">
-              <span>TechVista (Paper Presentation)</span>
-            </label>
-            <label class="event-check-item">
-              <input type="checkbox" name="event_choice" value="PromptX (Prompt Engineering)" onchange="handleRegEventCheckbox(this)">
-              <span>PromptX (Prompt Engineering)</span>
-            </label>
-            <label class="event-check-item">
-              <input type="checkbox" name="event_choice" value="Bug Busters (Code Debugging)" onchange="handleRegEventCheckbox(this)">
-              <span>Bug Busters (Code Debugging)</span>
-            </label>
-            <label class="event-check-item">
-              <input type="checkbox" name="event_choice" value="BrainByte (Tech Quiz)" onchange="handleRegEventCheckbox(this)">
-              <span>BrainByte (Tech Quiz)</span>
-            </label>
-            <label class="event-check-item">
-              <input type="checkbox" name="event_choice" value="Startup Sprint (Idea Challenge)" onchange="handleRegEventCheckbox(this)">
-              <span>Startup Sprint (Idea Challenge)</span>
-            </label>
-            <label class="event-check-item">
-              <input type="checkbox" name="event_choice" value="CircuitCraft (IoT Prototype)" onchange="handleRegEventCheckbox(this)">
-              <span>CircuitCraft (IoT Prototype)</span>
-            </label>
-            <label class="event-check-item">
-              <input type="checkbox" name="event_choice" value="Pixel to Product (Hackathon)" onchange="handleRegEventCheckbox(this)">
-              <span>Pixel to Product (Hackathon)</span>
-            </label>
-            <label class="event-check-item">
-              <input type="checkbox" name="event_choice" value="IdeaSpark (My Idea Pitch)" onchange="handleRegEventCheckbox(this)">
-              <span>IdeaSpark (My Idea Pitch)</span>
-            </label>
-            <label class="event-check-item">
-              <input type="checkbox" name="event_choice" value="Code &amp; Chaos (Fun &amp; Dumb Charades)" onchange="handleRegEventCheckbox(this)">
-              <span>Code &amp; Chaos (Fun &amp; Charades)</span>
-            </label>
-            <label class="event-check-item">
-              <input type="checkbox" name="event_choice" value="ReTech Revolution (E-Waste Innovation)" onchange="handleRegEventCheckbox(this)">
-              <span>ReTech Revolution (E-Waste)</span>
-            </label>
-            <label class="event-check-item">
-              <input type="checkbox" name="event_choice" value="Talent Fiesta (Open Talent Stage)" onchange="handleRegEventCheckbox(this)">
-              <span>Talent Fiesta (Open Stage)</span>
-            </label>
+            <label class="event-check-item"><input type="checkbox" name="event_choice" value="Paper Presentation" onchange="handleRegEventCheckbox(this)"><span>Paper Presentation</span></label>
+            <label class="event-check-item"><input type="checkbox" name="event_choice" value="Prompt Engineering - II" onchange="handleRegEventCheckbox(this)"><span>Prompt Engineering – II</span></label>
+            <label class="event-check-item"><input type="checkbox" name="event_choice" value="Debugging" onchange="handleRegEventCheckbox(this)"><span>Debugging</span></label>
+            <label class="event-check-item"><input type="checkbox" name="event_choice" value="Quiz - II" onchange="handleRegEventCheckbox(this)"><span>Quiz – II</span></label>
+            <label class="event-check-item"><input type="checkbox" name="event_choice" value="Hardware (IoT) & Software-only Hackathon" onchange="handleRegEventCheckbox(this)"><span>Hardware (IoT) &amp; Software-only Hackathon</span></label>
+            <label class="event-check-item"><input type="checkbox" name="event_choice" value="MY Idea - III" onchange="handleRegEventCheckbox(this)"><span>MY Idea – III</span></label>
+            <label class="event-check-item"><input type="checkbox" name="event_choice" value="Technical and Fun - I" onchange="handleRegEventCheckbox(this)"><span>Technical and Fun – I</span></label>
+            <label class="event-check-item"><input type="checkbox" name="event_choice" value="E-Waste" onchange="handleRegEventCheckbox(this)"><span>E-Waste</span></label>
+            <label class="event-check-item"><input type="checkbox" name="event_choice" value="As You Like It" onchange="handleRegEventCheckbox(this)"><span>As You Like It</span></label>
           </div>
           <input type="hidden" name="event" id="mainRegEventHidden" value="">
           <input type="hidden" name="registration_id" id="regIdHidden" value="">
@@ -432,7 +400,8 @@
           <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--accent); letter-spacing:0.12em; text-transform:uppercase; font-weight:700; margin-bottom:4px;">
             STEP 2 • SCAN &amp; PAY REGISTRATION FEE
           </div>
-          <div style="font-size:1.12rem; font-weight:700; color:var(--text-main); margin-bottom:12px;">Official Symposium UPI QR</div>
+          <div style="font-size:1.12rem; font-weight:700; color:var(--text-main); margin-bottom:8px;">Official Interface 2026 UPI QR</div>
+          <div style="display:inline-block; background:rgba(214,163,84,0.18); border:1px solid var(--accent); color:#fbbf24; font-weight:800; font-size:0.9rem; padding:4px 12px; border-radius:999px; margin-bottom:12px;">Registration Fee is Rs. 200 per head</div>
 
           <div style="display:inline-block; background:#ffffff; padding:10px; border-radius:12px; border:3px solid var(--accent);">
             <img src="payment_qr.jpg" alt="UPI Payment QR - PONMUTHU P" style="display:block; width:230px; max-width:65vw; height:auto; border-radius:8px;">
@@ -506,7 +475,7 @@
     </form>
 
     <div style="text-align: center;">
-      <a href="index.html" class="back-home">← Return to SYNORA 2026 Home</a>
+      <a href="index.html" class="back-home">← Return to Interface 2026 Home</a>
     </div>
 
     <!-- Response Target Iframe -->
@@ -566,7 +535,7 @@
       const err1 = document.getElementById('step1Error');
       if (err1) err1.innerHTML = '';
 
-      const step1Ids = ['regName', 'regGender', 'regEmail', 'regPhone', 'regCollege', 'regDept', 'regYear'];
+      const step1Ids = ['regName', 'regProgramme', 'regEmail', 'regPhone', 'regCollege', 'regDept', 'regYear'];
       for (const id of step1Ids) {
         const el = document.getElementById(id);
         if (el && !el.checkValidity()) {
@@ -711,7 +680,7 @@
         const el = document.getElementById(id);
         if (el) el.value = '';
       });
-      const g = document.getElementById('regGender'); if (g) g.selectedIndex = 0;
+      const g = document.getElementById('regProgramme'); if (g) g.selectedIndex = 0;
       const y = document.getElementById('regYear'); if (y) y.selectedIndex = 0;
       const pi = document.getElementById('regProofInput'); if (pi) pi.value = '';
       const pw = document.getElementById('regProofPreviewWrap'); if (pw) pw.style.display = 'none';
@@ -739,23 +708,23 @@
       hasHandledSuccess = true;
       if (submitTimeout) clearTimeout(submitTimeout);
 
-      const regId = registrationId || ('SYN-2026-' + Math.floor(1000 + Math.random() * 9000));
+      const regId = registrationId || ('INT-2026-' + Math.floor(1000 + Math.random() * 9000));
       const delegateName = name || document.getElementById('regName').value || 'Delegate';
-      const gender = document.getElementById('regGender').value || 'N/A';
+      const gender = document.getElementById('regProgramme').value || 'N/A';
       const college = document.getElementById('regCollege').value || 'University';
       const dept = document.getElementById('regDept').value || 'CSE';
       const year = document.getElementById('regYear').value || '3rd Year';
 
       const checkedBoxes = document.querySelectorAll('input[name="event_choice"]:checked');
       const selectedEvents = Array.from(checkedBoxes).map(cb => cb.value);
-      const eventName = selectedEvents.length > 0 ? selectedEvents.join(', ') : 'SYNORA Events';
+      const eventName = selectedEvents.length > 0 ? selectedEvents.join(', ') : 'Interface 2026 Events';
 
       const paymentDate = document.getElementById('regPaymentDate').value || new Date().toISOString().split('T')[0];
       const txnId = document.getElementById('regTransactionId').value || 'TXN-PAID';
 
       const regData = {
         name: delegateName,
-        gender: gender,
+        programme: programme,
         email: document.getElementById('regEmail').value,
         phone: document.getElementById('regPhone').value,
         college: college,
@@ -766,7 +735,7 @@
         events: eventName,
         event: eventName,
         regId: regId,
-        date: '22.12.2026',
+        date: '21.12.2026',
         timestamp: new Date().toISOString()
       };
       try {
@@ -838,7 +807,7 @@
       }
 
       const cleanName = document.getElementById('regName').value.trim();
-      const cleanGender = document.getElementById('regGender').value.trim();
+      const cleanGender = document.getElementById('regProgramme').value.trim();
       const cleanEmail = document.getElementById('regEmail').value.trim();
       const cleanPhone = document.getElementById('regPhone').value.trim();
       const cleanCollege = document.getElementById('regCollege').value.trim();
@@ -847,7 +816,7 @@
       const cleanPayDate = document.getElementById('regPaymentDate').value.trim();
       const cleanTxn = document.getElementById('regTransactionId').value.trim();
 
-      if (!cleanName || !cleanGender || !cleanEmail || !cleanPhone || !cleanCollege || !cleanDept || !cleanYear) {
+      if (!cleanName || !cleanProg || !cleanEmail || !cleanPhone || !cleanCollege || !cleanDept || !cleanYear) {
         goToStep1();
         handleError('Please fill out all required delegate fields.');
         return;
@@ -874,7 +843,7 @@
 
       const regIdInput = document.getElementById('regIdHidden');
       if (regIdInput && !regIdInput.value) {
-        regIdInput.value = 'SYN-2026-' + Math.floor(1000 + Math.random() * 9000);
+        regIdInput.value = 'INT-2026-' + Math.floor(1000 + Math.random() * 9000);
       }
 
       button.disabled = true;
@@ -885,7 +854,7 @@
       payload.append('_mode', 'fetch');
       payload.append('_require_proof', '1');
       payload.append('name', cleanName);
-      payload.append('gender', cleanGender);
+      payload.append('programme', cleanProg);
       payload.append('email', cleanEmail);
       payload.append('phone', cleanPhone);
       payload.append('college', cleanCollege);
