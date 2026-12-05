@@ -1259,7 +1259,7 @@ body.intro-lock #fxRing{opacity:0!important}
          ====================================================== -->
     <div class="fullscreen-video-overlay" id="fullscreenVideoOverlay" onclick="toggleFullscreenAudio()">
         <!-- Edge-to-Edge Fullscreen Video with Audio -->
-        <video id="mainIntroVideo" playsinline preload="auto">
+        <video id="mainIntroVideo" playsinline webkit-playsinline="true" x5-playsinline="true" disablePictureInPicture preload="auto">
             <source src="intro_hd.mp4" type="video/mp4">
             <source src="intro.mp4" type="video/mp4">
             <source src="intro_clean.mp4" type="video/mp4">
@@ -3673,7 +3673,7 @@ _காந்திகிராம கிராமிய நிகர்நி�
             vid.addEventListener('timeupdate', () => {
                 const fill = document.getElementById('cinemaProgressFill');
                 if (vid.duration && fill) fill.style.width = (vid.currentTime / vid.duration * 100) + '%';
-                if (vid.duration && vid.currentTime >= vid.duration - 0.12 && !hasEntranceTriggered) {
+                if (vid.duration && vid.currentTime >= vid.duration - 0.18 && !hasEntranceTriggered) {
                     triggerCinematicWebsiteEntrance();
                 }
             });
@@ -3681,27 +3681,48 @@ _காந்திகிராம கிராமிய நிகர்நி�
             vid.addEventListener('error', () => { triggerCinematicWebsiteEntrance(); });
             const srcs = vid.querySelectorAll('source');
             if (srcs.length) srcs[srcs.length - 1].addEventListener('error', () => { triggerCinematicWebsiteEntrance(); });
-            // never leave visitors stuck on a black screen
-            setTimeout(() => { if (!hasEntranceTriggered && vid.paused && vid.readyState < 2) triggerCinematicWebsiteEntrance(); }, 6000);
+
+            // Never leave mobile or desktop visitors stuck on intro screen
+            setTimeout(() => { if (!hasEntranceTriggered && vid.paused && vid.readyState < 2) triggerCinematicWebsiteEntrance(); }, 6500);
+            setTimeout(() => { if (!hasEntranceTriggered) triggerCinematicWebsiteEntrance(); }, 13500);
+
             vid.currentTime = 0; vid.volume = 1; vid.muted = false;
-            const startWithSound = () => {
-                window.__introStartedAt = Date.now();
-                vid.muted = false; vid.volume = 1;
-                const q = vid.play();
-                if (q && q.catch) q.catch(() => triggerCinematicWebsiteEntrance());
-            };
             const pr = vid.play();
             if (pr && pr.catch) pr.catch(() => {
-                // browser needs one click before it allows sound: wait here, then start WITH sound
-                vid.pause(); vid.currentTime = 0;
-                if (hint) hint.style.display = 'block';
-                const go = (e) => {
+                // Mobile browsers block unmuted autoplay: immediately start muted so video never stalls!
+                vid.muted = true;
+                isCinemaVideoMuted = true;
+                updateHudSoundLabel();
+                const mutedPr = vid.play();
+                if (hint) {
+                    hint.innerHTML = '🔊 Tap anywhere for sound';
+                    hint.style.display = 'block';
+                }
+                const unmuteOnTap = (e) => {
                     if (e && e.target && e.target.closest && e.target.closest('.cinema-hud-btn')) return;
-                    ['pointerdown','keydown','touchstart'].forEach(ev => window.removeEventListener(ev, go, true));
+                    ['click','touchend','keydown'].forEach(ev => window.removeEventListener(ev, unmuteOnTap, true));
                     if (hint) hint.style.display = 'none';
-                    startWithSound();
+                    window.__introStartedAt = Date.now();
+                    vid.muted = false;
+                    vid.volume = 1;
+                    isCinemaVideoMuted = false;
+                    updateHudSoundLabel();
+                    if (vid.paused) {
+                        const p2 = vid.play();
+                        if (p2 && p2.catch) p2.catch(() => triggerCinematicWebsiteEntrance());
+                    }
                 };
-                ['pointerdown','keydown','touchstart'].forEach(ev => window.addEventListener(ev, go, true));
+                ['click','touchend','keydown'].forEach(ev => window.addEventListener(ev, unmuteOnTap, true));
+
+                if (mutedPr && mutedPr.catch) {
+                    mutedPr.catch(() => {
+                        // Even muted autoplay blocked (e.g. Low Power Mode): tap to play or auto-exit after timeout
+                        if (hint) {
+                            hint.innerHTML = '▶ Tap anywhere to start intro';
+                            hint.style.display = 'block';
+                        }
+                    });
+                }
             });
         }
 
@@ -3767,6 +3788,7 @@ _காந்திகிராம கிராமிய நிகர்நி�
             setTimeout(() => {
                 if (overlay) {
                     overlay.style.display = 'none';
+                    overlay.style.visibility = 'hidden';
                     overlay.style.opacity = '';
                     overlay.style.pointerEvents = '';
                 }
@@ -3790,6 +3812,7 @@ _காந்திகிராம கிராமிய நிகர்நி�
             if (flare) flare.classList.remove('active');
             if (overlay) {
                 overlay.classList.remove('cinema-exit');
+                overlay.style.visibility = 'visible';
                 overlay.style.display = 'flex';
                 void overlay.offsetWidth;
             }
