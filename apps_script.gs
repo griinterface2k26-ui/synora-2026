@@ -1,5 +1,5 @@
 // =====================================================================
-// INTERFACE 2026 - The Gandhigram Rural Institute (Deemed to be University)
+// SYNORA 2026 - The Gandhigram Rural Institute (Deemed to be University)
 // Google Sheets Backend API (v2026-6)
 // =====================================================================
 // SHEET TAB 1: Registrations (12 Exact Columns)
@@ -69,7 +69,7 @@ function buildResponse_(payload, useJson) {
 
 function savePaymentProofToDrive_(base64Data, mimeType, origName, regId, fullName, txnId) {
   if (!base64Data) return '';
-  var folderName = 'INTERFACE_2026_Payment_Proofs';
+  var folderName = 'SYNORA_2026_Payment_Proofs';
   var folders = DriveApp.getFoldersByName(folderName);
   var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);
 
@@ -414,7 +414,7 @@ function doGet(e) {
     .createTextOutput(JSON.stringify({
       status: "active",
       version: "2026-v6",
-      message: "INTERFACE 2026 Registration API Active",
+      message: "SYNORA 2026 Registration API Active",
       headers: HEADERS
     }))
     .setMimeType(ContentService.MimeType.JSON);
@@ -470,9 +470,9 @@ function setupSheetHeaders() {
     bSheet.setFrozenRows(1);
   }
 
-  var folders = DriveApp.getFoldersByName('INTERFACE_2026_Payment_Proofs');
+  var folders = DriveApp.getFoldersByName('SYNORA_2026_Payment_Proofs');
   if (!folders.hasNext()) {
-    DriveApp.createFolder('INTERFACE_2026_Payment_Proofs');
+    DriveApp.createFolder('SYNORA_2026_Payment_Proofs');
   }
   Logger.log("Headers (12 cols), Brochure_Downloads tab & Drive folder ready!");
 }
