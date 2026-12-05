@@ -1307,6 +1307,82 @@ body.intro-lock #fxRing{opacity:0!important}
             <a href="#guidelines" class="nav-link" data-i18n="nav_guidelines">Guidelines</a>
         </nav>
         <div class="nav-actions-group">
+
+            <!-- Pigeon Messenger Replay Button -->
+            <button class="pigeon-nav-btn" onclick="startPigeonIntro()" id="navPigeonBtn" title="Watch the intro video">
+                <span data-i18n="nav_pigeon_btn">Intro Video</span>
+            </button>
+
+            <!-- Campus BG Opacity Adjuster -->
+
+            <!-- Sound FX Toggle Button -->
+            <button class="sound-fx-btn" id="btnSoundFX" onclick="toggleGlobalSoundFX()" title="Toggle UI Audio FX">
+                <span id="fxSoundLabel">FX: ON</span>
+            </button>
+
+            <!-- Language Switcher Pill -->
+            <div class="lang-switch-box" title="Switch Language / மொழியை மாற்றுக">
+                <button class="lang-btn active" id="btn-en" onclick="setLanguage('en')">English</button>
+                <button class="lang-btn" id="btn-ta" onclick="setLanguage('ta')">தமிழ்</button>
+            </div>
+            <a href="#invitations" class="btn-primary-small" data-i18n="nav_btn_kit">Invitation Kit</a>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button class="mobile-nav-toggle" id="mobileNavToggle" onclick="toggleMobileNav()" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+        <div class="mobile-nav-links">
+            <a href="#overview" class="mobile-nav-link" onclick="closeMobileNav()" data-i18n="nav_overview">Overview</a>
+            <a href="#unique-events" class="mobile-nav-link" onclick="closeMobileNav()" data-i18n="nav_events">Events</a>
+            <a href="#registration" class="mobile-nav-link" onclick="closeMobileNav()" data-i18n="nav_register">Register</a>
+            <a href="#quiz-arena" class="mobile-nav-link" onclick="closeMobileNav()" data-i18n="nav_quiz">Live Quiz</a>
+            <a href="#venue-map" class="mobile-nav-link" onclick="closeMobileNav()" data-i18n="nav_map">Venue Map</a>
+            <a href="#brochure" class="mobile-nav-link" onclick="closeMobileNav()" data-i18n="nav_brochure">Brochure</a>
+            <a href="#poster-section" class="mobile-nav-link" onclick="closeMobileNav()" data-i18n="nav_poster">Poster</a>
+            <a href="#invitations" class="mobile-nav-link" onclick="closeMobileNav()" data-i18n="nav_invitations">Invitations</a>
+            <a href="#guidelines" class="mobile-nav-link" onclick="closeMobileNav()" data-i18n="nav_guidelines">Guidelines</a>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px; margin-top:1.5rem;">
+            <div class="lang-switch-box" style="justify-content:center;">
+                <button class="lang-btn active" id="btn-m-en" onclick="setLanguage('en'); closeMobileNav();">English</button>
+                <button class="lang-btn" id="btn-m-ta" onclick="setLanguage('ta'); closeMobileNav();">தமிழ்</button>
+            </div>
+            <button class="sound-fx-btn" onclick="toggleGlobalSoundFX()" id="btnSoundFXMobile" style="width:100%; justify-content:center; display:inline-flex;">FX: ON</button>
+            <button class="pigeon-nav-btn" onclick="startPigeonIntro(); closeMobileNav();" style="width:100%; justify-content:center;">
+                <span data-i18n="nav_pigeon_btn">Intro Video</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="overview">
+                        <!-- Official University Header Banner (Obsidian Gold Web Theme) -->
+            <div class="college-header-banner" style="width:100%; max-width:960px; margin:0 auto 1.35rem; background:linear-gradient(145deg, rgba(28,20,14,0.92), rgba(18,12,7,0.96)); border:1px solid rgba(224,168,78,0.45); border-radius:12px; padding:1rem 1.4rem; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.45);">
+                <div style="font-size:clamp(1.05rem, 2.5vw, 1.45rem); font-weight:800; letter-spacing:0.04em; color:#fbbf24; text-transform:uppercase; line-height:1.25;">
+                    THE GANDHIGRAM RURAL INSTITUTE
+                    <span style="font-size:0.78em; font-weight:700; color:#f5ede2; display:inline-block;">(DEEMED TO BE UNIVERSITY)</span>
+                </div>
+                <div style="font-size:0.84rem; color:#e0ba7e; margin-top:0.25rem; font-weight:600;">
+                    காந்திகிராம கிராமிய நிகர்நிலைப் பல்கலைக்கழகம் &nbsp;|&nbsp; गांधीग्राम ग्रामीण संस्थान (मानित विश्वविद्यालय)
+                </div>
+                <div style="height:1px; background:linear-gradient(90deg, transparent, rgba(224,168,78,0.55), transparent); margin:0.55rem auto; max-width:720px;"></div>
+                <div style="font-size:0.8rem; color:#cdbba2; line-height:1.45;">
+                    கிராமம் உயர நாடு உயரும் &nbsp;•&nbsp; Ministry of Education (Shiksha Mantralaya), Government of India &nbsp;•&nbsp; Accredited by NAAC with 'A++' Grade (4th Cycle)
+                </div>
+            </div>
+            <div class="campus-badge" data-i18n="campus_badge">DEPARTMENT OF COMPUTER SCIENCE & APPLICATIONS (SUPPORTED BY UGC-SAP & DST-FIST)</div>
+            <div class="hero-badge" data-i18n="hero_badge">A SYNERGY OF MINDS IN THE NEW DIGITAL ERA</div>
+            <h1 class="hero-title" id="synoraHeroTitle" data-scramble="SYNORA 2026">
+                <span class="synora-brand-title"><span class="synora-text-glow" id="synoraGlowText" title="Click or hover to decrypt">SYNORA</span> <span class="gradient-text">2026</span></span>
             </h1>
             <div class="synora-tech-coords">
                 <span class="coord-pill"><span class="coord-dot"></span> 0xINTERFACE // NODE.ACTIVE</span>
