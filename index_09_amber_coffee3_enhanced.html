@@ -53,8 +53,11 @@ section[id],.section[id]{scroll-margin-top:84px}
 
 /* ---------- Top bar ---------- */
 .navbar{position:sticky!important;top:0!important;left:0!important;right:0!important;width:100%!important;z-index:99999!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:1rem;
-  padding:.75rem 1.5rem!important;background:rgba(18,12,7,.96)!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;transition:padding .3s,box-shadow .3s,background .3s;border-bottom:1px solid rgba(214,163,84,.35)!important;box-shadow:0 4px 24px rgba(0,0,0,.75)!important;pointer-events:auto!important}
-.navbar.scrolled{padding-top:.45rem!important;padding-bottom:.45rem!important;background:rgba(14,9,5,.98)!important;box-shadow:0 8px 32px rgba(0,0,0,.85),0 0 16px rgba(214,163,84,.2)!important}
+  padding:.75rem 1.5rem!important;background:rgba(18,12,7,.97)!important;border-bottom:1px solid rgba(214,163,84,.35)!important;box-shadow:0 4px 20px rgba(0,0,0,.7)!important;pointer-events:auto!important}
+.navbar.scrolled{background:rgba(14,9,5,.99)!important;box-shadow:0 8px 28px rgba(0,0,0,.85),0 0 14px rgba(214,163,84,.18)!important}
+.desktop-hint-bar{display:none;background:linear-gradient(90deg, rgba(214,163,84,0.18), rgba(251,191,36,0.12));border-bottom:1px solid rgba(214,163,84,0.38);color:#fde68a;font-size:0.79rem;font-weight:700;padding:0.42rem 0.9rem;align-items:center;justify-content:center;gap:0.55rem;text-align:center;position:relative;z-index:100000}
+.desktop-hint-close{background:transparent;border:1px solid rgba(251,191,36,0.45);color:#fbbf24;border-radius:4px;padding:1px 6px;font-size:0.72rem;cursor:pointer;line-height:1.2}
+@media (max-width: 960px){.desktop-hint-bar{display:flex}}
 .navbar *{pointer-events:auto}
 .nav-links{z-index:100001;position:relative}
 .nav-link{position:relative;z-index:100002;cursor:pointer}
@@ -72,10 +75,22 @@ section[id],.section[id]{scroll-margin-top:84px}
 .lang-switch-box{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .lang-btn{background:transparent;border:0;color:var(--text-muted);padding:.35rem .7rem;font-size:.85rem}
 .lang-btn.active{background:var(--accent);color:#1c140e;font-weight:700}
-.mobile-nav-toggle{display:none;flex-direction:column;gap:4px;background:transparent;border:1px solid var(--line);border-radius:4px;padding:.55rem .6rem}
-.mobile-nav-toggle span{display:block;width:20px;height:2px;background:var(--text-main)}
-.mobile-nav-drawer{display:none;position:fixed;top:62px;left:0;right:0;z-index:99;background:var(--surface);border-bottom:1px solid var(--line);padding:1rem 1.25rem;max-height:calc(100vh - 62px);overflow:auto}
+.mobile-nav-toggle{display:none;flex-direction:column;justify-content:center;align-items:center;gap:4px;background:transparent;border:1px solid var(--line);border-radius:6px;padding:.55rem .6rem;cursor:pointer;min-width:38px;min-height:36px;transition:border-color .2s,background .2s}
+.mobile-nav-toggle span{display:block;width:20px;height:2px;background:var(--text-main);transition:transform .22s ease,opacity .18s ease}
+.mobile-nav-toggle.open{border-color:var(--accent);background:rgba(214,163,84,.16)}
+.mobile-nav-toggle.open span:nth-child(1){transform:translateY(6px) rotate(45deg);background:var(--accent)}
+.mobile-nav-toggle.open span:nth-child(2){opacity:0}
+.mobile-nav-toggle.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);background:var(--accent)}
+.mobile-nav-drawer{display:none;position:fixed;top:62px;left:0;right:0;z-index:99;background:var(--surface);border-bottom:1px solid var(--line);padding:0.85rem 1.25rem 1.15rem;max-height:calc(100vh - 62px);overflow:auto;-webkit-overflow-scrolling:touch}
 .mobile-nav-drawer.open{display:block}
+.mobile-drawer-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:0.55rem;margin-bottom:0.35rem;border-bottom:1px solid var(--line)}
+.mobile-drawer-close{background:rgba(214,163,84,0.16);border:1px solid rgba(214,163,84,0.5);color:var(--accent);border-radius:6px;padding:0.28rem 0.7rem;font-size:0.82rem;font-weight:700;cursor:pointer}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip;-webkit-overflow-scrolling:touch}
+@media (max-width: 900px), (hover: none){
+  .event-card,.pillar-card,.strategy-card,.contact-card,.stat-card,.hero,.reg-container,.venue-display-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .reveal-on-scroll{transition:opacity .25s ease!important;transform:none!important}
+}
 .mobile-nav-links{display:flex;flex-direction:column}
 .mobile-nav-link{color:var(--text-main);text-decoration:none;padding:.6rem 0;border-bottom:1px solid var(--line)}
 
@@ -1289,6 +1304,12 @@ body.intro-lock #fxRing{opacity:0!important}
         </div>
     </div>
 
+    <!-- Mobile Desktop-Site Recommendation Bar -->
+    <div class="desktop-hint-bar" id="desktopHintBar">
+        <span>💻 Use Desktop Site for better experience</span>
+        <button type="button" class="desktop-hint-close" onclick="document.getElementById('desktopHintBar').style.display='none'" aria-label="Dismiss notice">✕</button>
+    </div>
+
     <!-- Navigation Header -->
     <header class="navbar">
         <div class="nav-brand">
@@ -1336,6 +1357,10 @@ body.intro-lock #fxRing{opacity:0!important}
 
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-nav-drawer" id="mobileNavDrawer">
+        <div class="mobile-drawer-top">
+            <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--accent); letter-spacing:0.1em; text-transform:uppercase; font-weight:700;">Navigation Menu</span>
+            <button type="button" class="mobile-drawer-close" onclick="closeMobileNav()" aria-label="Close menu">✕ Close</button>
+        </div>
         <div class="mobile-nav-links">
             <a href="#overview" class="mobile-nav-link" onclick="closeMobileNav()" data-i18n="nav_overview">Overview</a>
             <a href="#unique-events" class="mobile-nav-link" onclick="closeMobileNav()" data-i18n="nav_events">Events</a>
@@ -4737,6 +4762,16 @@ _காந்திகிராம கிராமிய நிகர்நி�
             if (toggle) toggle.classList.remove('open');
         }
 
+        document.addEventListener('click', (e) => {
+            const drawer = document.getElementById('mobileNavDrawer');
+            const toggle = document.getElementById('mobileNavToggle');
+            if (drawer && drawer.classList.contains('open')) {
+                if (!drawer.contains(e.target) && (!toggle || !toggle.contains(e.target))) {
+                    closeMobileNav();
+                }
+            }
+        });
+
         // ======================================================
         // 3D TILT EFFECT ON EVENT CARDS & INTERSECTION OBSERVER
         // ======================================================
@@ -5450,11 +5485,12 @@ _காந்திகிராம கிராமிய நிகர்நி�
    o.observe(el);
  });
 
- // ---- background parallax + navbar + nav highlight (one rAF-throttled scroll handler) ----
+ // ---- background parallax (desktop only) + navbar + nav highlight ----
  var bg = document.getElementById('deptBgLayer'), nav = document.querySelector('.navbar'), ticking = false;
+ var isMobileViewport = window.innerWidth < 900 || window.matchMedia('(pointer: coarse)').matches;
  function onScroll(){ if (ticking) return; ticking = true; requestAnimationFrame(function(){
    var y = window.pageYOffset;
-   if (bg && !reduce) bg.style.transform = 'translate3d(0,' + (-y * 0.06).toFixed(1) + 'px,0)';
+   if (bg && !reduce && !isMobileViewport) bg.style.transform = 'translate3d(0,' + (-y * 0.05).toFixed(1) + 'px,0)';
    if (nav) nav.classList.toggle('scrolled', y > 30);
    ticking = false; }); }
  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
@@ -5462,8 +5498,8 @@ _காந்திகிராம கிராமிய நிகர்நி�
  if (io) { var spy = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) links.forEach(function(l){ l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id); }); }); }, {threshold:.4});
    secs.forEach(function(s){ spy.observe(s); }); }
 
- // ---- light particle field (45 dots, paused when hidden or during intro) ----
- if (!reduce) {
+ // ---- light particle field (desktop only so mobile stays 60fps smooth) ----
+ if (!reduce && !isMobileViewport) {
    var cv = document.createElement('canvas'); cv.id = 'fxCanvas'; body.appendChild(cv);
    var ctx = cv.getContext('2d'), W, H, pts = [], N = window.innerWidth < 768 ? 22 : 45, mx = -999, my = -999;
    function size(){ W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
