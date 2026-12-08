@@ -748,7 +748,7 @@
 
       const regId = registrationId || ('INT-2026-' + Math.floor(1000 + Math.random() * 9000));
       const delegateName = name || document.getElementById('regName').value || 'Delegate';
-      const gender = document.getElementById('regProgramme').value || 'N/A';
+      const programme = document.getElementById('regProgramme').value || 'N/A';
       const college = document.getElementById('regCollege').value || 'University';
       const dept = document.getElementById('regDept').value || 'CSE';
       const year = document.getElementById('regYear').value || '3rd Year';
@@ -845,7 +845,7 @@
       }
 
       const cleanName = document.getElementById('regName').value.trim();
-      const cleanGender = document.getElementById('regProgramme').value.trim();
+      const cleanProg = document.getElementById('regProgramme').value.trim();
       const cleanEmail = document.getElementById('regEmail').value.trim();
       const cleanPhone = document.getElementById('regPhone').value.trim();
       const cleanCollege = document.getElementById('regCollege').value.trim();
