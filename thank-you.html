@@ -266,17 +266,45 @@
     <div class="perm-prompt-box">
       <div class="perm-prompt-title">Do you want to print / download your Permission Letter?</div>
       <p class="perm-prompt-sub">
-        Choose <strong>Yes</strong> to download your pre-filled On-Duty Permission Letter as a PDF, or <strong>No</strong> to return to the website.
+        If you need your On-Duty Permission Letter, choose <strong>Yes</strong> to download it as a PDF, or <strong>No</strong> to proceed directly to your Official Registration Pass below.
       </p>
       <div class="yes-no-grid">
         <button type="button" onclick="downloadPermissionLetterPDF()" class="btn-main">
           Yes — Download Permission Letter (PDF)
         </button>
-        <a href="index.html" class="btn-secondary" style="display:flex; align-items:center; justify-content:center;">
-          No — Return to Website
-        </a>
+        <button type="button" onclick="skipPermissionLetter()" class="btn-secondary">
+          No — Go to Registration Pass
+        </button>
       </div>
       <div id="pdfStatusMsg" style="margin-top:10px; font-size:0.86rem; color:var(--good); font-weight:700;"></div>
+    </div>
+
+    <!-- Official Registration Pass (Right Below Permission Letter) -->
+    <div id="officialPassSection" style="background:rgba(14,9,5,0.88); border:2px solid var(--accent); border-radius:14px; padding:20px 18px; margin-bottom:18px; text-align:left; box-shadow:0 12px 32px rgba(0,0,0,0.5);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:12px;">
+        <div>
+          <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--gold); letter-spacing:0.12em; text-transform:uppercase; font-weight:700;">OFFICIAL DELEGATE PASS</span>
+          <div style="font-size:1.15rem; font-weight:800; color:#fff;">SYNORA 2026 • 21.12.2026</div>
+        </div>
+        <span id="passBadgeId" style="font-family:var(--font-mono); font-size:0.84rem; font-weight:800; color:#120c07; background:var(--gold); padding:4px 10px; border-radius:6px;">INT-2026</span>
+      </div>
+      <div style="font-size:0.9rem; line-height:1.65; color:var(--text-main);">
+        <div><strong style="color:var(--text-muted);">Delegate:</strong> <span id="passName">Participant</span></div>
+        <div><strong style="color:var(--text-muted);">Programme &amp; Dept:</strong> <span id="passProgDept">MCA • CS</span></div>
+        <div><strong style="color:var(--text-muted);">College:</strong> <span id="passCollege">Institution</span></div>
+        <div><strong style="color:var(--text-muted);">Events:</strong> <span id="passEvents" style="color:var(--gold); font-weight:700;">SYNORA 2026</span></div>
+        <div><strong style="color:var(--text-muted);">Venue:</strong> The Gandhigram Rural Institute (Deemed to be University)</div>
+        <div><strong style="color:var(--text-muted);">Fee Status:</strong> <span style="color:var(--good); font-weight:700;">Rs. 200 Paid &amp; Submitted ✓</span></div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;">
+        <button type="button" onclick="downloadRegistrationPassPDF()" class="btn-main">
+          🖨️ Print / Download Registration Pass
+        </button>
+        <a href="index.html?skipintro=1" class="btn-secondary" style="display:flex; align-items:center; justify-content:center;">
+          ✓ Finish &amp; Exit to Website
+        </a>
+      </div>
+      <div id="passPdfMsg" style="margin-top:8px; font-size:0.84rem; color:var(--good); font-weight:700; text-align:center;"></div>
     </div>
 
     <div style="display:flex; flex-direction:column; gap:10px;">
@@ -314,6 +342,10 @@
       }
     } catch(e) {}
 
+    try {
+      sessionStorage.setItem('synora_intro_played', 'true');
+    } catch(e) {}
+
     document.getElementById('dispRegId').textContent = currentRegData.regId;
     document.getElementById('dispName').textContent = currentRegData.name;
     document.getElementById('dispProgramme').textContent = currentRegData.programme || currentRegData.gender || 'MCA';
@@ -325,6 +357,19 @@
     document.getElementById('dispPayDate').textContent = currentRegData.paymentDate || '21.12.2026';
     document.getElementById('dispTxnId').textContent = currentRegData.transactionId || '-';
     document.getElementById('dispEvents').textContent = currentRegData.events || currentRegData.event || '-';
+
+    document.getElementById('passBadgeId').textContent = currentRegData.regId;
+    document.getElementById('passName').textContent = currentRegData.name;
+    document.getElementById('passProgDept').textContent = (currentRegData.programme || currentRegData.gender || '') + ' • ' + (currentRegData.dept || '') + ' (' + (currentRegData.year || '') + ')';
+    document.getElementById('passCollege').textContent = currentRegData.college || '-';
+    document.getElementById('passEvents').textContent = currentRegData.events || currentRegData.event || '-';
+
+    function skipPermissionLetter() {
+      const statusEl = document.getElementById('pdfStatusMsg');
+      if (statusEl) statusEl.textContent = 'Proceeding to your Official Registration Pass below.';
+      const passSec = document.getElementById('officialPassSection');
+      if (passSec) passSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
 
     function downloadPermissionLetterPDF() {
       const statusEl = document.getElementById('pdfStatusMsg');
@@ -392,8 +437,71 @@
 
         const safeFile = ('SYNORA_2026_Permission_Letter_' + d.name).replace(/[^a-zA-Z0-9_-]/g, '_') + '.pdf';
         doc.save(safeFile);
-        if (statusEl) statusEl.textContent = '✓ Permission Letter PDF downloaded! Returning to website...';
-        setTimeout(() => { window.location.href = 'index.html'; }, 1800);
+        if (statusEl) statusEl.textContent = '✓ Permission Letter PDF downloaded! Scroll down to print your Official Registration Pass below.';
+        setTimeout(() => {
+          const passSec = document.getElementById('officialPassSection');
+          if (passSec) passSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 500);
+      } else {
+        window.print();
+      }
+    }
+
+    function downloadRegistrationPassPDF() {
+      const msgEl = document.getElementById('passPdfMsg');
+      const d = currentRegData;
+      const prog = d.programme || d.gender || '';
+      const evts = d.events || d.event || 'SYNORA 2026';
+
+      if (window.jspdf && window.jspdf.jsPDF) {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: 'pt', format: 'a5', orientation: 'landscape' });
+        doc.setFillColor(18, 12, 7);
+        doc.rect(0, 0, 595, 420, 'F');
+        doc.setDrawColor(214, 163, 84);
+        doc.setLineWidth(3);
+        doc.rect(18, 18, 559, 384);
+
+        doc.setTextColor(251, 191, 36);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(18);
+        doc.text('SYNORA 2026 — OFFICIAL DELEGATE PASS', 297.5, 58, { align: 'center' });
+
+        doc.setTextColor(245, 237, 226);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+        doc.text('THE GANDHIGRAM RURAL INSTITUTE (DEEMED TO BE UNIVERSITY) • 21.12.2026', 297.5, 78, { align: 'center' });
+
+        doc.line(40, 92, 555, 92);
+
+        doc.setFontSize(12);
+        let y = 122;
+        const rows = [
+          ['Reference / Pass ID:', d.regId],
+          ['Delegate Name:', d.name],
+          ['Programme & Dept:', (prog ? prog + ' • ' : '') + (d.dept || '') + ' (' + (d.year || '') + ')'],
+          ['College:', d.college || '-'],
+          ['Registered Events:', evts],
+          ['Transaction ID:', (d.transactionId || '-') + '  (Rs. 200 Paid)'],
+          ['Reporting Time:', '21.12.2026 • 09:00 AM IST']
+        ];
+        rows.forEach(([k, v]) => {
+          doc.setFont('helvetica', 'bold');
+          doc.setTextColor(214, 163, 84);
+          doc.text(k, 48, y);
+          doc.setFont('helvetica', 'normal');
+          doc.setTextColor(255, 255, 255);
+          doc.text(String(v).slice(0, 62), 185, y);
+          y += 30;
+        });
+
+        doc.setFontSize(9.5);
+        doc.setTextColor(74, 222, 128);
+        doc.text('Present this pass at the registration desk on 21.12.2026.', 297.5, 368, { align: 'center' });
+
+        const safePass = ('SYNORA_2026_Pass_' + d.regId).replace(/[^a-zA-Z0-9_-]/g, '_') + '.pdf';
+        doc.save(safePass);
+        if (msgEl) msgEl.textContent = '✓ Registration Pass PDF downloaded! Click "Finish & Exit to Website" when done.';
       } else {
         window.print();
       }

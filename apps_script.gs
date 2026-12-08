@@ -20,6 +20,9 @@
 // A: Timestamp | B: Entered Name on Brochure | C: Event
 // =====================================================================
 
+// Organizer notification email (set your email address here and redeploy Apps Script)
+var ORGANIZER_EMAIL = 'YOUR_ORGANIZER_EMAIL@gmail.com';
+
 var HEADERS = [
   'Timestamp',
   'Full Name',
@@ -103,6 +106,76 @@ function ensureProofHeaderColumn_(sh, sheetHeaders) {
   return sheetHeaders;
 }
 
+function logPosterDownload_(ss, assetName) {
+  var pSheet = ss.getSheetByName('Poster_Downloads');
+  if (!pSheet) {
+    pSheet = ss.insertSheet('Poster_Downloads');
+    var hdr = pSheet.getRange(1, 1, 1, 3);
+    hdr.setValues([['Timestamp', 'Asset', 'Total Downloads']]);
+    hdr.setBackground('#1c140e');
+    hdr.setFontColor('#fbbf24');
+    hdr.setFontWeight('bold');
+    pSheet.setFrozenRows(1);
+  }
+  var ts = Utilities.formatDate(new Date(), "Asia/Kolkata", "MM/dd/yyyy HH:mm:ss");
+  var totalCount = Math.max(1, pSheet.getLastRow());
+  pSheet.appendRow([ts, assetName || 'SYNORA 2026 Official Poster', totalCount]);
+  return { timestamp: ts, total: totalCount };
+}
+
+function sendRegistrationEmails_(info, proofBase64, proofType, proofName) {
+  var summaryLines = [
+    'SYNORA 2026 — Registration & Payment Details',
+    'The Gandhigram Rural Institute (Deemed to be University)',
+    'Date: 21.12.2026',
+    '--------------------------------------------------',
+    'Reference / Pass ID : ' + info.regId,
+    'Full Name           : ' + info.fullName,
+    'Programme           : ' + info.programme,
+    'Email               : ' + info.email,
+    'Phone               : ' + info.phone,
+    'College             : ' + info.college,
+    'Department          : ' + info.department,
+    'Year of Study       : ' + info.year,
+    'Registered Event(s) : ' + info.eventName,
+    'Fee Paid            : Rs. 200 per head',
+    'Payment Date        : ' + info.paymentDate,
+    'Transaction ID/UTR  : ' + info.transactionId,
+    'Payment Proof Link  : ' + (info.proofUrl || 'Attached / Saved in Drive'),
+    '--------------------------------------------------'
+  ].join('\n');
+
+  // 1) Confirmation copy to participant
+  if (info.email && info.email.indexOf('@') !== -1) {
+    try {
+      MailApp.sendEmail({
+        to: info.email,
+        subject: 'SYNORA 2026 Registration Confirmed — Ref: ' + info.regId,
+        body: 'Dear ' + info.fullName + ',\n\nThank you for registering for SYNORA 2026 (21.12.2026).\nHere is a copy of your submitted registration:\n\n' +
+          summaryLines + '\n\nPlease bring your Official Pass / Reference ID (' + info.regId + ') on 21.12.2026.\n\nWarm regards,\nSYNORA 2026 Organizing Committee\nDepartment of Computer Science and Applications'
+      });
+    } catch (e1) {}
+  }
+
+  // 2) Full copy + proof attachment to organizer
+  if (ORGANIZER_EMAIL && ORGANIZER_EMAIL.indexOf('@') !== -1 && ORGANIZER_EMAIL.indexOf('YOUR_ORGANIZER_EMAIL') === -1) {
+    try {
+      var mailOpts = {
+        to: ORGANIZER_EMAIL,
+        subject: '[SYNORA 2026] New Registration — ' + info.fullName + ' (' + info.regId + ')',
+        body: 'New registration received for SYNORA 2026:\n\n' + summaryLines
+      };
+      if (proofBase64) {
+        var cleanB64 = String(proofBase64).replace(/^data:[^;]+;base64,/, '');
+        var decoded = Utilities.base64Decode(cleanB64);
+        var ext = (proofType && proofType.indexOf('png') !== -1) ? '.png' : '.jpg';
+        mailOpts.attachments = [Utilities.newBlob(decoded, proofType || 'image/jpeg', (info.regId + '_' + (proofName || 'proof' + ext)))];
+      }
+      MailApp.sendEmail(mailOpts);
+    } catch (e2) {}
+  }
+}
+
 function logBrochureDownload_(ss, brochureName) {
   var bSheet = ss.getSheetByName('Brochure_Downloads');
   if (!bSheet) {
@@ -137,6 +210,19 @@ function doPost(e) {
 
     useJson = (String(d._mode || '') === 'fetch');
     var ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    // Handle Poster Download count in Google Sheets
+    if (String(d.action || '') === 'poster_download') {
+      var pAsset = String(d.asset_name || 'SYNORA 2026 Official Poster').trim();
+      var pRes = logPosterDownload_(ss, pAsset);
+      return buildResponse_({
+        type: 'poster_log',
+        ok: true,
+        success: true,
+        timestamp: pRes.timestamp,
+        totalDownloads: pRes.total
+      }, useJson);
+    }
 
     // Handle Brochure Download notification in Google Sheets
     if (String(d.action || '') === 'brochure_download') {
@@ -356,6 +442,21 @@ function doPost(e) {
     }
 
     sh.appendRow(row);
+
+    sendRegistrationEmails_({
+      regId: regId,
+      fullName: fullName,
+      programme: programme,
+      email: email,
+      phone: phone,
+      college: college,
+      department: department,
+      year: year,
+      eventName: eventName,
+      paymentDate: paymentDate,
+      transactionId: transactionId,
+      proofUrl: proofUrl
+    }, proofBase64, proofType, proofName);
 
     return buildResponse_({
       type: 'registration_result',

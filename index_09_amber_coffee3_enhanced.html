@@ -1302,7 +1302,6 @@ body.intro-lock #fxRing{opacity:0!important}
             <a href="#quiz-arena" class="nav-link" data-i18n="nav_quiz">Live Quiz</a>
             <a href="#venue-map" class="nav-link" data-i18n="nav_map">Venue Map</a>
             <a href="#poster-section" class="nav-link" data-i18n="nav_poster">Poster</a>
-            <a href="#invitations" class="nav-link" data-i18n="nav_invitations">Permission Letter</a>
             <a href="#guidelines" class="nav-link" data-i18n="nav_guidelines">Guidelines</a>
         </nav>
         <div class="nav-actions-group">
@@ -1324,7 +1323,7 @@ body.intro-lock #fxRing{opacity:0!important}
                 <button class="lang-btn active" id="btn-en" onclick="setLanguage('en')">English</button>
                 <button class="lang-btn" id="btn-ta" onclick="setLanguage('ta')">தமிழ்</button>
             </div>
-            <a href="#invitations" class="btn-primary-small" data-i18n="nav_btn_kit">Permission Letter</a>
+            <a href="#registration" class="btn-primary-small" data-i18n="nav_register">Register</a>
 
             <!-- Mobile Hamburger Toggle -->
             <button class="mobile-nav-toggle" id="mobileNavToggle" onclick="toggleMobileNav()" aria-label="Toggle navigation menu">
@@ -1344,7 +1343,6 @@ body.intro-lock #fxRing{opacity:0!important}
             <a href="#quiz-arena" class="mobile-nav-link" onclick="closeMobileNav()" data-i18n="nav_quiz">Live Quiz</a>
             <a href="#venue-map" class="mobile-nav-link" onclick="closeMobileNav()" data-i18n="nav_map">Venue Map</a>
             <a href="#poster-section" class="mobile-nav-link" onclick="closeMobileNav()" data-i18n="nav_poster">Poster</a>
-            <a href="#invitations" class="mobile-nav-link" onclick="closeMobileNav()" data-i18n="nav_invitations">Permission Letter</a>
             <a href="#guidelines" class="mobile-nav-link" onclick="closeMobileNav()" data-i18n="nav_guidelines">Guidelines</a>
         </div>
         <div style="display:flex; flex-direction:column; gap:12px; margin-top:1.5rem;">
@@ -1433,7 +1431,7 @@ body.intro-lock #fxRing{opacity:0!important}
                 <div class="cyber-pillar-card tilt-box">
                     <div class="pillar-icon-box"></div>
                     <h3 class="pillar-title">9 events</h3>
-                    <p class="pillar-desc">Six technical events (Paper Presentation, Prompt Engineering, Debugging, Quiz, Hardware (IoT) & Software-only Hackathon, MY Idea – III) and three non-technical events (Technical and Fun, E-Waste, As You Like It).</p>
+                    <p class="pillar-desc">Six technical events (Paper Presentation, Prompt Engineering, Debugging, Quiz, Hardware (IoT) & Software-only Hackathon, My Idea) and three non-technical events (Technical and Fun, E-Waste, As You Like It).</p>
                     <span class="pillar-tag">6 TECH + 3 NON-TECH</span>
                 </div>
                 <div class="cyber-pillar-card tilt-box">
@@ -1537,7 +1535,7 @@ body.intro-lock #fxRing{opacity:0!important}
             </div>
         </section>
 
-        <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Paper Presentation</span><span>Prompt Engineering</span><span>Debugging</span><span>Quiz</span><span>MY Idea – III</span><span>Hardware (IoT)</span><span>Software-only Hackathon</span><span>MY Idea – III</span><span>Technical and Fun</span><span>E-Waste</span><span>As You Like It</span><span>Paper Presentation</span><span>Prompt Engineering</span><span>Debugging</span><span>Quiz</span><span>MY Idea – III</span><span>Hardware (IoT)</span><span>Software-only Hackathon</span><span>MY Idea – III</span><span>Technical and Fun</span><span>E-Waste</span><span>As You Like It</span></div></div>
+        <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Paper Presentation</span><span>Prompt Engineering</span><span>Debugging</span><span>Quiz</span><span>My Idea</span><span>Hardware (IoT)</span><span>Software-only Hackathon</span><span>My Idea</span><span>Technical and Fun</span><span>E-Waste</span><span>As You Like It</span><span>Paper Presentation</span><span>Prompt Engineering</span><span>Debugging</span><span>Quiz</span><span>My Idea</span><span>Hardware (IoT)</span><span>Software-only Hackathon</span><span>My Idea</span><span>Technical and Fun</span><span>E-Waste</span><span>As You Like It</span></div></div>
 
         <!-- SYNORA 2026 Events Section (8 Technical + 3 Non-Technical) -->
         <section class="section" id="unique-events">
@@ -1655,16 +1653,16 @@ body.intro-lock #fxRing{opacity:0!important}
                     </div>
                 </div>
 
-                <!-- 6. MY Idea – III -->
+                <!-- 6. My Idea -->
                 <div class="event-card tech-card reveal-on-scroll" data-event-id="e6">
                     <div class="card-glow"></div><div class="card-shine"></div>
                     <div class="event-badge">TECHNICAL • IDEATION PITCH</div>
-                    <h3 class="event-title">6. MY Idea – III</h3>
+                    <h3 class="event-title">6. My Idea</h3>
                     <p class="event-one-liner">Present creative technology solutions to real-world problems</p>
                     <ul class="event-features">
                         <li><strong>Format:</strong> <span>Slide deck / Concept presentation (working model optional)</span></li>
                         <li><strong>Evaluation:</strong> <span>Creativity, feasibility, scalability, and Q&amp;A defense.</span></li>
-                        <li><strong>Venue:</strong> <span style="color:var(--accent); font-weight:700;">B.Sc. CS Classroom</span></li>
+                        <li><strong>Venue:</strong> <span style="color:var(--accent); font-weight:700;">III BSc.CS Classroom</span></li>
                     </ul>
                     <span class="event-prize">Exciting Gifts &amp; Merit Certificate</span>
                     <div class="event-card-actions">
@@ -1739,54 +1737,9 @@ body.intro-lock #fxRing{opacity:0!important}
                 <div class="poster-preview-box" style="width:100%;">
                     <img loading="lazy" decoding="async" src="interface2k26.png" alt="SYNORA 2026 Official Poster" class="poster-image" id="mainPosterImg" onclick="openPosterLightbox()" title="Click to view Fullscreen & Zoom" style="cursor:zoom-in; max-width:100%; border-radius:12px;">
                     <div class="poster-actions" style="justify-content:center; margin-top:1rem;">
-                        <a href="interface2k26.png" download="interface2k26.png" class="btn-glow" data-i18n="btn_dl_poster">Download Official Poster</a>
+                        <a href="interface2k26.png" download="interface2k26.png" class="btn-glow" data-i18n="btn_dl_poster" onclick="trackPosterDownload()">Download Official Poster</a>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <section class="section" id="invitations">
-            <div class="section-header">
-                <span class="section-tag">PARTICIPANT PERMISSION LETTER</span>
-                <h2 class="section-title">Official <span class="gradient-text">Permission Letter</span></h2>
-                <p class="section-subtitle">Fill in your details below to generate, copy, or print your On-Duty / Permission Letter:</p>
-            </div>
-
-            <!-- Participant Fillable Fields -->
-            <div class="invite-customizer-box reveal-on-scroll">
-                <div class="invite-customizer-title">
-                    Fill Your Details (Auto-updates the Permission Letter below):
-                </div>
-                <div class="customizer-grid">
-                    <div class="cust-input-group">
-                        <label for="custPartName">Participant Name:</label>
-                        <input type="text" id="custPartName" placeholder="e.g. Alex Morgan" oninput="updateInviteTemplates()">
-                    </div>
-                    <div class="cust-input-group">
-                        <label for="custCollege">Your College / Institution Name:</label>
-                        <input type="text" id="custCollege" placeholder="e.g. ABC College of Arts &amp; Science" oninput="updateInviteTemplates()">
-                    </div>
-                    <div class="cust-input-group">
-                        <label for="custProgYear">Programme &amp; Year:</label>
-                        <input type="text" id="custProgYear" placeholder="e.g. B.Sc. CS • 3rd Year" oninput="updateInviteTemplates()">
-                    </div>
-                    <div class="cust-input-group">
-                        <label for="custEvents">Events Participating:</label>
-                        <input type="text" id="custEvents" placeholder="e.g. Paper Presentation, Debugging" oninput="updateInviteTemplates()">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Single Format: Permission Letter Only -->
-            <div class="invite-display" id="invite-formal">
-                <div class="invite-header-bar" style="flex-wrap:wrap; gap:0.5rem;">
-                    <span>ON-DUTY / PERMISSION LETTER FORMAT</span>
-                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-                        <button class="copy-btn" onclick="copyText('formal-text')">Copy Letter</button>
-                        <button class="copy-btn" onclick="printSinglePermissionLetter()" style="background:var(--accent); color:#120c07;">🖨️ Print / Save PDF</button>
-                    </div>
-                </div>
-                <div class="letter-content" id="formal-text"></div>
             </div>
         </section>
 
@@ -1923,54 +1876,64 @@ body.intro-lock #fxRing{opacity:0!important}
                             </div>
                         </div>
 
-                        <!-- Row 5: Event Selection (Checkboxes, Maximum 2 selections) -->
+                        <!-- Row 5: Event Selection (Max 1 Morning Event + Optional Afternoon "As You Like It") -->
                         <div class="pass-form-group" style="margin-top:1rem;">
                             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:0.4rem;">
-                                <label style="margin:0;"><span data-i18n="reg_lbl_events">Select Your Events (Only 2 Selections Permitted) *</span></label>
+                                <label style="margin:0;"><span>Select Your Events (1 Morning Event + Optional Afternoon "As You Like It") *</span></label>
                                 <span id="regEventCountBadge" style="font-size:0.8rem; color:var(--accent); font-family:var(--font-mono); font-weight:700;">Selected: 0 / 2</span>
                             </div>
-                            <div class="reg-event-grid" id="regEventGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:0.65rem; background:rgba(14,9,5,0.7); border:1px solid var(--line); border-radius:8px; padding:0.95rem;">
-                                <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
-                                    <input type="checkbox" name="event_choice" value="Paper Presentation" onchange="handleRegEventCheckbox(this)">
-                                    <span>Paper Presentation</span>
-                                </label>
-                                <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
-                                    <input type="checkbox" name="event_choice" value="Prompt Engineering" onchange="handleRegEventCheckbox(this)">
-                                    <span>Prompt Engineering</span>
-                                </label>
-                                <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
-                                    <input type="checkbox" name="event_choice" value="Debugging" onchange="handleRegEventCheckbox(this)">
-                                    <span>Debugging</span>
-                                </label>
-                                <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
-                                    <input type="checkbox" name="event_choice" value="Quiz" onchange="handleRegEventCheckbox(this)">
-                                    <span>Quiz</span>
-                                </label>
-                                <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
-                                    <input type="checkbox" name="event_choice" value="Hardware (IoT) & Software-only Hackathon" onchange="handleRegEventCheckbox(this)">
-                                    <span>Hardware (IoT) &amp; Software-only Hackathon</span>
-                                </label>
-                                <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
-                                    <input type="checkbox" name="event_choice" value="MY Idea - III" onchange="handleRegEventCheckbox(this)">
-                                    <span>MY Idea – III</span>
-                                </label>
-                                <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
-                                    <input type="checkbox" name="event_choice" value="Technical and Fun" onchange="handleRegEventCheckbox(this)">
-                                    <span>Technical and Fun</span>
-                                </label>
-                                <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
-                                    <input type="checkbox" name="event_choice" value="E-Waste" onchange="handleRegEventCheckbox(this)">
-                                    <span>E-Waste</span>
-                                </label>
-                                <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
-                                    <input type="checkbox" name="event_choice" value="As You Like It" onchange="handleRegEventCheckbox(this)">
-                                    <span>As You Like It</span>
-                                </label>
+                            <div class="reg-event-grid" id="regEventGrid" style="background:rgba(14,9,5,0.7); border:1px solid var(--line); border-radius:8px; padding:0.95rem;">
+                                <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--accent); text-transform:uppercase; letter-spacing:0.08em; font-weight:700; margin-bottom:0.55rem;">
+                                    ☀️ Morning Session Events (Choose 1 Only)
+                                </div>
+                                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:0.65rem; margin-bottom:0.9rem;">
+                                    <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
+                                        <input type="checkbox" name="event_choice" value="Paper Presentation" onchange="handleRegEventCheckbox(this)">
+                                        <span>Paper Presentation</span>
+                                    </label>
+                                    <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
+                                        <input type="checkbox" name="event_choice" value="Prompt Engineering" onchange="handleRegEventCheckbox(this)">
+                                        <span>Prompt Engineering</span>
+                                    </label>
+                                    <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
+                                        <input type="checkbox" name="event_choice" value="Debugging" onchange="handleRegEventCheckbox(this)">
+                                        <span>Debugging</span>
+                                    </label>
+                                    <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
+                                        <input type="checkbox" name="event_choice" value="Quiz" onchange="handleRegEventCheckbox(this)">
+                                        <span>Quiz</span>
+                                    </label>
+                                    <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
+                                        <input type="checkbox" name="event_choice" value="Hardware (IoT) & Software-only Hackathon" onchange="handleRegEventCheckbox(this)">
+                                        <span>Hardware (IoT) &amp; Software-only Hackathon</span>
+                                    </label>
+                                    <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
+                                        <input type="checkbox" name="event_choice" value="My Idea" onchange="handleRegEventCheckbox(this)">
+                                        <span>My Idea</span>
+                                    </label>
+                                    <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
+                                        <input type="checkbox" name="event_choice" value="Technical and Fun" onchange="handleRegEventCheckbox(this)">
+                                        <span>Technical and Fun</span>
+                                    </label>
+                                    <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
+                                        <input type="checkbox" name="event_choice" value="E-Waste" onchange="handleRegEventCheckbox(this)">
+                                        <span>E-Waste</span>
+                                    </label>
+                                </div>
+                                <div style="border-top:1px solid var(--line); padding-top:0.75rem;">
+                                    <div style="font-family:var(--font-mono); font-size:0.75rem; color:#4ade80; text-transform:uppercase; letter-spacing:0.08em; font-weight:700; margin-bottom:0.45rem;">
+                                        🌤️ Afternoon Session Event (Optional — Can combine with 1 Morning event)
+                                    </div>
+                                    <label class="event-check-item" style="cursor:pointer; display:flex; align-items:center; gap:0.55rem; font-size:0.9rem; color:var(--text-main);">
+                                        <input type="checkbox" name="event_choice" value="As You Like It" onchange="handleRegEventCheckbox(this)">
+                                        <span>As You Like It (Afternoon)</span>
+                                    </label>
+                                </div>
                             </div>
                             <input type="hidden" name="event" id="mainRegEventHidden" value="">
                             <input type="hidden" name="registration_id" id="mainRegIdHidden" value="">
                             <div id="regEventNotice" style="font-size:0.83rem; color:var(--text-muted); margin-top:0.4rem;">
-                                * Select exactly 1 or 2 events to participate.
+                                * Select 1 Morning event, and optionally "As You Like It" in the Afternoon (cannot select 2 Morning events).
                             </div>
                         </div>
 
@@ -2143,7 +2106,7 @@ body.intro-lock #fxRing{opacity:0!important}
                     <button class="venue-tab-btn" onclick="switchVenue('debug', this)">Debugging</button>
                     <button class="venue-tab-btn" onclick="switchVenue('quiz', this)">Quiz</button>
                     <button class="venue-tab-btn" onclick="switchVenue('hackathon', this)">Hardware (IoT) &amp; Software-only Hackathon</button>
-                    <button class="venue-tab-btn" onclick="switchVenue('myidea', this)">MY Idea – III</button>
+                    <button class="venue-tab-btn" onclick="switchVenue('myidea', this)">My Idea</button>
                     <button class="venue-tab-btn" onclick="switchVenue('techfun', this)">Technical and Fun</button>
                     <button class="venue-tab-btn" onclick="switchVenue('ewaste', this)">E-Waste</button>
                     <button class="venue-tab-btn" onclick="switchVenue('asyoulikeit', this)">As You Like It</button>
@@ -2194,7 +2157,6 @@ body.intro-lock #fxRing{opacity:0!important}
                 <a href="#quiz-arena" data-i18n="nav_quiz">Live Quiz</a>
                 <a href="#venue-map" data-i18n="nav_map">Venue Map</a>
                 <a href="#poster-section" data-i18n="nav_poster">Poster</a>
-                <a href="#invitations" data-i18n="nav_invitations">Permission Letter</a>
                 <a href="#guidelines" data-i18n="nav_guidelines">Guidelines</a>
             </div>
         </div>
@@ -2372,7 +2334,7 @@ body.intro-lock #fxRing{opacity:0!important}
                 e4_test: "Technical accuracy, speed buzzer rounds, deductive logic and visual recognition.",
 
                 e5_badge: "TECHNICAL • STARTUP SPRINT",
-                e5_title: "5. MY Idea – III – Startup Idea Challenge",
+                e5_title: "5. My Idea – Startup Idea Challenge",
                 e5_tag: "Draw a problem and a technology, then pitch a startup idea",
                 e5_desc: "Participants will randomly select a problem statement and a technology and develop an innovative startup idea within the given time.",
                 e5_format: "Blind draw of domain & tech stack -> Rapid ideation -> Pitch deck delivery",
@@ -2393,7 +2355,7 @@ body.intro-lock #fxRing{opacity:0!important}
                 e7_test: "UI/UX responsiveness, functional prototype completeness, creativity and execution.",
 
                 e8_badge: "TECHNICAL • IDEATION PITCH",
-                e8_title: "8. My Idea – MY Idea – III",
+                e8_title: "8. My Idea – My Idea",
                 e8_tag: "Present your idea for a real-world problem",
                 e8_desc: "Participants will present innovative ideas addressing real-world problems. A working model will be optional, and ideas will be evaluated based on creativity, feasibility, and impact.",
                 e8_format: "Slide deck / Concept presentation (Working model optional)",
@@ -2468,7 +2430,7 @@ body.intro-lock #fxRing{opacity:0!important}
                 bp3_badge: "EVENT DETAILS & CRITERIA",
                 bp3_title: "Events & General Guidelines",
                 r1_t: "Technical Events (8 Arenas)",
-                r1_d: "• Paper Presentation (Paper Presentation) • Prompt Engineering (AI Video & Web) • Debugging (Debugging)<br>• Quiz (Tech Quiz & ConnectIQ) • MY Idea – III (Idea Challenge) • Hardware (IoT) (IoT Prototype)<br>• Software-only Hackathon (Software Hackathon) • MY Idea – III (My Idea Pitch)",
+                r1_d: "• Paper Presentation (Paper Presentation) • Prompt Engineering (AI Video & Web) • Debugging (Debugging)<br>• Quiz (Tech Quiz & ConnectIQ) • My Idea (Idea Challenge) • Hardware (IoT) (IoT Prototype)<br>• Software-only Hackathon (Software Hackathon) • My Idea (My Idea Pitch)",
                 r2_t: "Non-Technical Events (3 Arenas)",
                 r2_d: "• Technical and Fun (Whisper Challenge & Tech Dumb Charades)<br>• E-Waste (E-Waste Upcycling & Management)<br>• As You Like It (Singing, Dancing, Mimicry, Poetry & Open Stage)",
                 r3_t: "Awards & Honors",
@@ -2482,7 +2444,7 @@ body.intro-lock #fxRing{opacity:0!important}
                 t2: "Grand Inaugural Ceremony & Keynote Address by Chief Guest",
                 t3: "Morning Battles: Paper Presentation, Debugging, Hardware (IoT), Technical and Fun",
                 t4: "Networking Lunch & Interactive Tech Stalls",
-                t5: "Afternoon Battles: Prompt Engineering, Quiz, Software-only Hackathon, MY Idea – III, As You Like It",
+                t5: "Afternoon Battles: Prompt Engineering, Quiz, Software-only Hackathon, My Idea, As You Like It",
                 t6: "Valedictory Ceremony, Trophy & Certificate Distribution",
 
                 bp5_badge: "REGISTRATION & CONTACT",
@@ -2695,7 +2657,7 @@ body.intro-lock #fxRing{opacity:0!important}
                 e4_test: "துல்லியமான பதில்கள், பஸ்ஸர் சுற்றுகள், தர்க்க சிந்தனை மற்றும் காட்சிப் புரிதல்.",
 
                 e5_badge: "டெக்னிக்கல் • ஸ்டார்ட்-அப் யோசனை",
-                e5_title: "5. MY Idea – III – Startup Idea Challenge",
+                e5_title: "5. My Idea – Startup Idea Challenge",
                 e5_tag: "திடீர் பிரச்சனை மற்றும் தொழில்நுட்பத்திற்கு ஒரு புதுமையான ஸ்டார்ட்-அப் வணிக யோசனை!",
                 e5_desc: "குலுக்கல் முறையில் தற்செயலாக ஒரு பிரச்சனை மற்றும் ஒரு தொழில்நுட்பம் ஒதுக்கப்படும். குறிப்பிட்ட நேரத்திற்குள் அதற்கான புதுமையான ஸ்டார்ட்-அப் யோசனையையும் வணிகத் திட்டத்தையும் உருவாக்க வேண்டும்.",
                 e5_format: "தற்செயல் ஒதுக்கீடு -> அதிவேக யோசனை -> வணிக விளக்கக்காட்சி (Pitch Deck)",
@@ -2716,7 +2678,7 @@ body.intro-lock #fxRing{opacity:0!important}
                 e7_test: "UI/UX நேர்த்தி, ஊடாடும் முன்மாதிரியின் முழுமை, படைப்பாற்றல் மற்றும் செயல்முறை.",
 
                 e8_badge: "டெக்னிக்கல் • புதுமை யோசனை அரங்கம்",
-                e8_title: "8. My Idea – MY Idea – III",
+                e8_title: "8. My Idea – My Idea",
                 e8_tag: "சமூக மற்றும் நிஜ உலகப் பிரச்சனைகளுக்கு புதுமையான சிந்தனைகளை முன்வையுங்கள்!",
                 e8_desc: "நிஜ உலக பிரச்சனைகளுக்கு தீர்வு காணும் புதுமையான யோசனைகளை முன்வைத்தல். இதில் பணி மாதிரி (Working Model) விருப்பத் தேர்வு; படைப்பாற்றல், சாத்தியக்கூறு மற்றும் தாக்கத்தின் அடிப்படையில் மதிப்பீடு செய்யப்படும்.",
                 e8_format: "ஸ்லைடு பிரசன்டேஷன் (பணி மாதிரி விருப்பத் தேர்வு)",
@@ -2791,7 +2753,7 @@ body.intro-lock #fxRing{opacity:0!important}
                 bp3_badge: "போட்டிகள் மற்றும் வழிகாட்டு நெறிமுறைகள்",
                 bp3_title: "போட்டி விதிகள் & வழிகாட்டுதல்கள்",
                 r1_t: "தொழில்நுட்ப போட்டிகள் (8 Arenas)",
-                r1_d: "• Paper Presentation (Paper Presentation) • Prompt Engineering (AI Video & Web) • Debugging (Debugging)<br>• Quiz (Tech Quiz & ConnectIQ) • MY Idea – III (Idea Challenge) • Hardware (IoT) (IoT Prototype)<br>• Software-only Hackathon (Software Hackathon) • MY Idea – III (My Idea Pitch)",
+                r1_d: "• Paper Presentation (Paper Presentation) • Prompt Engineering (AI Video & Web) • Debugging (Debugging)<br>• Quiz (Tech Quiz & ConnectIQ) • My Idea (Idea Challenge) • Hardware (IoT) (IoT Prototype)<br>• Software-only Hackathon (Software Hackathon) • My Idea (My Idea Pitch)",
                 r2_t: "தொழில்நுட்பம் அல்லாத போட்டிகள் (3 Arenas)",
                 r2_d: "• Technical and Fun (Whisper Challenge & Tech Dumb Charades)<br>• E-Waste (E-Waste மறுசுழற்சி)<br>• As You Like It (பாடல், நடனம், மிமிக்ரி, கவிதை & திறமை மேடை)",
                 r3_t: "விருதுகள் & கோப்பைகள்",
@@ -2805,7 +2767,7 @@ body.intro-lock #fxRing{opacity:0!important}
                 t2: "பிரம்மாண்ட தொடக்க விழா & சிறப்பு விருந்தினர் முக்கிய உரை",
                 t3: "காலை போட்டிகள்: Paper Presentation, Debugging, Hardware (IoT), Technical and Fun",
                 t4: "நெட்வொர்க்கிங் பஃபே மதிய உணவு & வேடிக்கை டெக் ஸ்டால்கள்",
-                t5: "மதிய போட்டிகள்: Prompt Engineering, Quiz, Software-only Hackathon, MY Idea – III, As You Like It",
+                t5: "மதிய போட்டிகள்: Prompt Engineering, Quiz, Software-only Hackathon, My Idea, As You Like It",
                 t6: "நிறைவு விழா, சான்றிதழ் & வெற்றிக் கோப்பை வழங்குதல்",
 
                 bp5_badge: "பதிவு & ஒருங்கிணைப்பாளர்கள்",
@@ -2849,7 +2811,7 @@ body.intro-lock #fxRing{opacity:0!important}
                 s2_t: "அதிநவீன ஆய்வகம் & ஹார்டுவேர் வசதிகள்",
                 s2_d: "Debugging மற்றும் Software-only Hackathon போட்டிகளுக்கு அதிவேக இணையம், GCC, Python, Java சாப்ட்வேர்கள் தயார் நிலையில் இருக்கும். Hardware (IoT) அணி மாணவர்கள் தங்களின் சொந்த மைக்ரோகண்ட்ரோலர்கள் கொண்டு வரலாம்.",
                 s3_t: "நேர்மையான போட்டி & நடுவர் நெறிமுறைகள்",
-                s3_d: "அனைத்து ஆய்வுக் கட்டுரைகளும் சாஃப்ட்வேர் கோடுகளும் தானியங்கி AI/Plagiarism சோதனைக்கு உட்படுத்தப்படும். Prompt Engineering, MY Idea – III போட்டிகளுக்கான தலைப்புகள் ஸ்பாட்டில் நடுவர்களால் வழங்கப்படும்.",
+                s3_d: "அனைத்து ஆய்வுக் கட்டுரைகளும் சாஃப்ட்வேர் கோடுகளும் தானியங்கி AI/Plagiarism சோதனைக்கு உட்படுத்தப்படும். Prompt Engineering, My Idea போட்டிகளுக்கான தலைப்புகள் ஸ்பாட்டில் நடுவர்களால் வழங்கப்படும்.",
                 s4_t: "அறுசுவை உணவு, உபசரிப்பு & வெல்கம் கிட்",
                 s4_d: "பதிவு செய்த அனைத்து மாணவப் பிரதிநிதிகளுக்கும் அறுசுவை மதிய உணவு, சிற்றுண்டி, பிரத்யேக சிம்போசியம் பேட்ஜ், குறிப்பேடு அடங்கிய வெல்கம் கிட் மற்றும் டிஜிட்டல் பாஸ் இலவசமாக வழங்கப்படும்.",
                 s5_t: "பரிசுகள் & அங்கீகரிக்கப்பட்ட சான்றிதழ்",
@@ -2925,7 +2887,7 @@ Dept. of Computer Science and Applications
 3. *Debugging* — Lab II
 4. *Quiz* — B.Sc. CS Classroom
 5. *Hardware (IoT) & Software-only Hackathon* — I B.Sc. CS Classroom
-6. *MY Idea – III* — B.Sc. CS Classroom
+6. *My Idea* — III BSc.CS Classroom
 7. *Technical and Fun* — MCA Classroom
 8. *E-Waste* — Multipurpose Auditorium
 9. *As You Like It* — Open Auditorium *(Afternoon + Prize Distribution)*
@@ -2975,7 +2937,7 @@ _காந்திகிராம கிராமிய நிகர்நி�
 3. Debugging — Lab II
 4. Quiz — B.Sc. CS Classroom
 5. Hardware (IoT) & Software-only Hackathon — I B.Sc. CS Classroom
-6. MY Idea – III — B.Sc. CS Classroom
+6. My Idea — III BSc.CS Classroom
 7. Technical and Fun — MCA Classroom
 8. E-Waste — Multipurpose Auditorium
 9. As You Like It — Open Auditorium (மதியம் & பரிசு வழங்கும் விழா)
@@ -3885,12 +3847,12 @@ _காந்திகிராம கிராமிய நிகர்நி�
             },
             e6: {
                 icon: "",
-                title: { en: "6. MY Idea – III", ta: "6. MY Idea – III" },
+                title: { en: "6. My Idea", ta: "6. My Idea" },
                 tagline: { en: "Present innovative ideas addressing real-world challenges", ta: "புதுமை தீர்வு சிந்தனை விளக்கக்காட்சி" },
                 category: { en: "Technical • Ideation", ta: "தொழில்நுட்பம் • புதுமை யோசனை" },
                 timing: { en: "Morning (10:45 AM – 01:00 PM)", ta: "காலை (10:45 AM – 01:00 PM)" },
                 teamSize: { en: "1 – 2 Members / Team", ta: "1 – 2 நபர்கள்" },
-                venue: { en: "B.Sc. CS Classroom", ta: "B.Sc. CS Classroom" },
+                venue: { en: "III BSc.CS Classroom", ta: "III BSc.CS Classroom" },
                 domains: { en: "Smart Campus, Agritech, Healthcare AI, FinTech & Social Sustainability.", ta: "Smart Campus, சுகாதார AI, விவசாய தொழில்நுட்பம்." },
                 rounds: { en: "5-minute pitch deck presentation + 3-minute jury Q&A.", ta: "5 நிமிட விளக்கக்காட்சி + 3 நிமிட கேள்வி-பதில்." },
                 rubric: [
@@ -4156,10 +4118,10 @@ _காந்திகிராம கிராமிய நிகர்நி�
             e2: { en: "Prompt Engineering (Gen AI Video & Web)", ta: "Prompt Engineering (AI வீடியோ & வெப்)" },
             e3: { en: "Debugging (Code Debug)", ta: "Debugging (பிழை திருத்துதல்)" },
             e4: { en: "Quiz (Tech & IQ Quiz)", ta: "Quiz (வினாடி வினா)" },
-            e5: { en: "MY Idea – III (Idea Challenge)", ta: "MY Idea – III (ஸ்டார்ட்-அப்)" },
+            e5: { en: "My Idea (Idea Challenge)", ta: "My Idea (ஸ்டார்ட்-அப்)" },
             e6: { en: "Hardware (IoT) (IoT Prototype)", ta: "Hardware (IoT) (IoT மாதிரி)" },
             e7: { en: "Software-only Hackathon (Software Hack)", ta: "Software-only Hackathon (ஹேக்கத்தான்)" },
-            e8: { en: "MY Idea – III (Visionary Pitch)", ta: "MY Idea – III (புதுமை அரங்கம்)" },
+            e8: { en: "My Idea (Visionary Pitch)", ta: "My Idea (புதுமை அரங்கம்)" },
             e9: { en: "Technical and Fun (Whisper & Gestures)", ta: "Technical and Fun (சைகை விளையாட்டு)" },
             e10: { en: "E-Waste (E-Waste)", ta: "E-Waste (இ-வேஸ்ட்)" },
             e11: { en: "As You Like It (Open Stage)", ta: "As You Like It (தனித்திறமை)" }
@@ -4180,7 +4142,7 @@ _காந்திகிராம கிராமிய நிகர்நி�
             'e3': 'Debugging',
             'e4': 'Quiz',
             'e5': 'Hardware (IoT) & Software-only Hackathon',
-            'e6': 'MY Idea - III',
+            'e6': 'My Idea',
             'e7': 'Technical and Fun',
             'e8': 'E-Waste',
             'e9': 'As You Like It'
@@ -4410,11 +4372,11 @@ _காந்திகிராம கிராமிய நிகர்நி�
                 details: [{ en: "Venue: I B.Sc. CS Classroom", ta: "இடம்: I B.Sc. CS Classroom" }, { en: "Session: Morning (10:45 AM – 01:00 PM)", ta: "நேரம்: காலை" }]
             },
             myidea: {
-                venueName: { en: "B.Sc. CS Classroom", ta: "B.Sc. CS Classroom" },
-                badge: { en: "MY IDEA – III • B.SC. CS CLASSROOM • 21.12.2026", ta: "MY IDEA – III • B.SC. CS CLASSROOM" },
-                desc: { en: "Venue: B.Sc. CS Classroom — Morning Session (10:45 AM – 01:00 PM) for MY Idea – III.", ta: "இடம்: B.Sc. CS Classroom — காலை (10:45 AM – 01:00 PM)" },
+                venueName: { en: "III BSc.CS Classroom", ta: "III BSc.CS Classroom" },
+                badge: { en: "MY IDEA • III BSC.CS CLASSROOM • 21.12.2026", ta: "MY IDEA • III BSC.CS CLASSROOM" },
+                desc: { en: "Venue: III BSc.CS Classroom — Morning Session (10:45 AM – 01:00 PM) for My Idea.", ta: "இடம்: III BSc.CS Classroom — காலை (10:45 AM – 01:00 PM)" },
                 amenities: [{ en: "Pitch Projection", ta: "விளக்கக்காட்சித் திரை" }, { en: "Jury Desk", ta: "நடுவர் மேடை" }],
-                details: [{ en: "Venue: B.Sc. CS Classroom", ta: "இடம்: B.Sc. CS Classroom" }, { en: "Session: Morning (10:45 AM – 01:00 PM)", ta: "நேரம்: காலை" }]
+                details: [{ en: "Venue: III BSc.CS Classroom", ta: "இடம்: III BSc.CS Classroom" }, { en: "Session: Morning (10:45 AM – 01:00 PM)", ta: "நேரம்: காலை" }]
             },
             techfun: {
                 venueName: { en: "I MCA Classroom", ta: "I MCA Classroom" },
@@ -4505,6 +4467,20 @@ _காந்திகிராம கிராமிய நிகர்நி�
         // ======================================================
         // FULLSCREEN POSTER LIGHTBOX MODAL
         // ======================================================
+        function trackPosterDownload() {
+            try {
+                const payload = new URLSearchParams();
+                payload.append('action', 'poster_download');
+                payload.append('asset_name', 'SYNORA 2026 Official Poster (interface2k26.png)');
+                payload.append('_mode', 'fetch');
+                fetch('https://script.google.com/macros/s/AKfycbwRI3nuh1ijQ5w6t5YlaAWsF1eecPpMo1QngmSg4-Sjib0chvzUUWs6xDqaW351_fPs/exec', {
+                    method: 'POST',
+                    body: payload,
+                    keepalive: true
+                }).catch(() => {});
+            } catch (e) {}
+        }
+
         function openPosterLightbox() {
             playCyberClick();
             const lb = document.getElementById('posterLightbox');
@@ -5218,20 +5194,21 @@ _காந்திகிராம கிராமிய நிகர்நி�
         // SYNORA 2026 REGISTRATION - EVENT CHECKBOX LIMIT (ONLY 2 ALLOWED)
         // ======================================================
         function handleRegEventCheckbox(changedCheckbox) {
-            const checked = document.querySelectorAll('input[name="event_choice"]:checked');
+            const checked = Array.from(document.querySelectorAll('input[name="event_choice"]:checked'));
             const countBadge = document.getElementById('regEventCountBadge');
             const notice = document.getElementById('regEventNotice');
             const hiddenInput = document.getElementById('mainRegEventHidden');
 
-            if (checked.length > 2) {
+            const morningChecked = checked.filter(cb => cb.value !== 'As You Like It');
+            if (morningChecked.length > 1) {
                 if (changedCheckbox) {
                     changedCheckbox.checked = false;
                 }
                 if (notice) {
-                    notice.innerHTML = '<span style="color:#f87171; font-weight:700;">⚠️ Maximum 2 events permitted! Please deselect one first to choose this event.</span>';
+                    notice.innerHTML = '<span style="color:#f87171; font-weight:700;">⚠️ Only 1 Morning event is allowed! You can also select "As You Like It" for the Afternoon session.</span>';
                     setTimeout(() => {
-                        if (notice) notice.innerHTML = '<span style="color:var(--text-muted);">* Select exactly 1 or 2 events to participate.</span>';
-                    }, 3500);
+                        if (notice) notice.innerHTML = '<span style="color:var(--text-muted);">* Select 1 Morning event, and optionally "As You Like It" in the Afternoon (cannot select 2 Morning events).</span>';
+                    }, 4000);
                 }
             }
 
@@ -5288,6 +5265,7 @@ _காந்திகிராம கிராமிய நிகர்நி�
             };
             try {
                 localStorage.setItem('synora_registration', JSON.stringify(regRecord));
+                sessionStorage.setItem('synora_intro_played', 'true');
             } catch(e) {}
 
             // Update Pass Generator Badge with generatedId and values
@@ -5334,12 +5312,17 @@ _காந்திகிராம கிராமிய நிகர்நி�
                         </p>
                         <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
                             <a href="thank-you.html" class="btn-glow" style="padding:0.6rem 1.3rem; font-size:0.95rem;">
-                                View & Print Official Registration Pass ➔
+                                Print Permission Letter &amp; Official Pass ➔
                             </a>
                         </div>
                     </div>
                 `;
             }
+
+            setTimeout(() => {
+                alert('✅ Registration Confirmed!\n\nReference / Pass ID: ' + generatedId + '\n\nClick OK to print or download your Permission Letter and Official Registration Pass.');
+                window.location.href = 'thank-you.html';
+            }, 400);
         }
 
         function handleMainRegError(errorMsg) {

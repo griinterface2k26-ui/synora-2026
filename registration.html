@@ -359,27 +359,37 @@
           </select>
         </div>
 
-        <!-- Row 5: Event Selection Checkboxes (Only 2 allowed) -->
+        <!-- Row 5: Event Selection (1 Morning Event + Optional Afternoon "As You Like It") -->
         <div class="form-group">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:6px;">
-            <label style="margin:0;">Select Your Events (Only 2 Selections Permitted) *</label>
+            <label style="margin:0;">Select Your Events (1 Morning + Optional Afternoon) *</label>
             <span id="regEventCountBadge" style="font-size:0.8rem; color:var(--accent); font-family:var(--font-mono); font-weight:700;">Selected: 0 / 2</span>
           </div>
-          <div class="reg-event-grid" id="regEventGrid">
-            <label class="event-check-item"><input type="checkbox" name="event_choice" value="Paper Presentation" onchange="handleRegEventCheckbox(this)"><span>Paper Presentation</span></label>
-            <label class="event-check-item"><input type="checkbox" name="event_choice" value="Prompt Engineering" onchange="handleRegEventCheckbox(this)"><span>Prompt Engineering</span></label>
-            <label class="event-check-item"><input type="checkbox" name="event_choice" value="Debugging" onchange="handleRegEventCheckbox(this)"><span>Debugging</span></label>
-            <label class="event-check-item"><input type="checkbox" name="event_choice" value="Quiz" onchange="handleRegEventCheckbox(this)"><span>Quiz</span></label>
-            <label class="event-check-item"><input type="checkbox" name="event_choice" value="Hardware (IoT) & Software-only Hackathon" onchange="handleRegEventCheckbox(this)"><span>Hardware (IoT) &amp; Software-only Hackathon</span></label>
-            <label class="event-check-item"><input type="checkbox" name="event_choice" value="MY Idea - III" onchange="handleRegEventCheckbox(this)"><span>MY Idea – III</span></label>
-            <label class="event-check-item"><input type="checkbox" name="event_choice" value="Technical and Fun" onchange="handleRegEventCheckbox(this)"><span>Technical and Fun</span></label>
-            <label class="event-check-item"><input type="checkbox" name="event_choice" value="E-Waste" onchange="handleRegEventCheckbox(this)"><span>E-Waste</span></label>
-            <label class="event-check-item"><input type="checkbox" name="event_choice" value="As You Like It" onchange="handleRegEventCheckbox(this)"><span>As You Like It</span></label>
+          <div class="reg-event-grid" id="regEventGrid" style="display:block;">
+            <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--accent); text-transform:uppercase; letter-spacing:0.08em; font-weight:700; margin-bottom:8px;">
+              ☀️ Morning Session Events (Choose 1 Only)
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:8px; margin-bottom:12px;">
+              <label class="event-check-item"><input type="checkbox" name="event_choice" value="Paper Presentation" onchange="handleRegEventCheckbox(this)"><span>Paper Presentation</span></label>
+              <label class="event-check-item"><input type="checkbox" name="event_choice" value="Prompt Engineering" onchange="handleRegEventCheckbox(this)"><span>Prompt Engineering</span></label>
+              <label class="event-check-item"><input type="checkbox" name="event_choice" value="Debugging" onchange="handleRegEventCheckbox(this)"><span>Debugging</span></label>
+              <label class="event-check-item"><input type="checkbox" name="event_choice" value="Quiz" onchange="handleRegEventCheckbox(this)"><span>Quiz</span></label>
+              <label class="event-check-item"><input type="checkbox" name="event_choice" value="Hardware (IoT) & Software-only Hackathon" onchange="handleRegEventCheckbox(this)"><span>Hardware (IoT) &amp; Software-only Hackathon</span></label>
+              <label class="event-check-item"><input type="checkbox" name="event_choice" value="My Idea" onchange="handleRegEventCheckbox(this)"><span>My Idea</span></label>
+              <label class="event-check-item"><input type="checkbox" name="event_choice" value="Technical and Fun" onchange="handleRegEventCheckbox(this)"><span>Technical and Fun</span></label>
+              <label class="event-check-item"><input type="checkbox" name="event_choice" value="E-Waste" onchange="handleRegEventCheckbox(this)"><span>E-Waste</span></label>
+            </div>
+            <div style="border-top:1px solid var(--line); padding-top:10px;">
+              <div style="font-family:var(--font-mono); font-size:0.74rem; color:#4ade80; text-transform:uppercase; letter-spacing:0.08em; font-weight:700; margin-bottom:6px;">
+                🌤️ Afternoon Session Event (Optional — Can combine with 1 Morning event)
+              </div>
+              <label class="event-check-item"><input type="checkbox" name="event_choice" value="As You Like It" onchange="handleRegEventCheckbox(this)"><span>As You Like It (Afternoon)</span></label>
+            </div>
           </div>
           <input type="hidden" name="event" id="mainRegEventHidden" value="">
           <input type="hidden" name="registration_id" id="regIdHidden" value="">
           <div id="regEventNotice" style="font-size:0.83rem; color:var(--text-muted); margin-top:5px;">
-            * Select exactly 1 or 2 events to participate.
+            * Select 1 Morning event, and optionally "As You Like It" in the Afternoon (cannot select 2 Morning events).
           </div>
         </div>
 
@@ -682,20 +692,21 @@
       }
     }
 
-    // Event checkbox limiting logic (Max 2 selections)
+    // Event checkbox limiting logic (1 Morning event + Optional Afternoon "As You Like It")
     function handleRegEventCheckbox(changedCheckbox) {
-      const checked = document.querySelectorAll('input[name="event_choice"]:checked');
+      const checked = Array.from(document.querySelectorAll('input[name="event_choice"]:checked'));
       const countBadge = document.getElementById('regEventCountBadge');
       const notice = document.getElementById('regEventNotice');
       const hiddenInput = document.getElementById('mainRegEventHidden');
 
-      if (checked.length > 2) {
+      const morningChecked = checked.filter(cb => cb.value !== 'As You Like It');
+      if (morningChecked.length > 1) {
         if (changedCheckbox) changedCheckbox.checked = false;
         if (notice) {
-          notice.innerHTML = '<span style="color:#f87171; font-weight:700;">⚠️ Maximum 2 events permitted! Please deselect one first to choose this event.</span>';
+          notice.innerHTML = '<span style="color:#f87171; font-weight:700;">⚠️ Only 1 Morning event is allowed! You can also select "As You Like It" for the Afternoon session.</span>';
           setTimeout(() => {
-            if (notice) notice.innerHTML = '<span style="color:var(--text-muted);">* Select exactly 1 or 2 events to participate.</span>';
-          }, 3500);
+            if (notice) notice.innerHTML = '<span style="color:var(--text-muted);">* Select 1 Morning event, and optionally "As You Like It" in the Afternoon (cannot select 2 Morning events).</span>';
+          }, 4000);
         }
       }
 
@@ -778,6 +789,7 @@
       };
       try {
         localStorage.setItem('synora_registration', JSON.stringify(regData));
+        sessionStorage.setItem('synora_intro_played', 'true');
       } catch(e) {}
 
       button.disabled = false;
@@ -785,15 +797,16 @@
       status.innerHTML = `
         <div class="success-box">
           🎉 <strong>Registration Confirmed!</strong><br>
-          Official Pass ID: <strong>${regId}</strong><br>
+          Official Reference / Pass ID: <strong>${regId}</strong><br>
           Transaction Verified: <strong>${txnId}</strong><br>
-          Redirecting to your confirmation pass...
+          Opening your Permission Letter &amp; Registration Pass...
         </div>
       `;
 
       setTimeout(() => {
+        alert('✅ Registration Confirmed!\n\nReference / Pass ID: ' + regId + '\n\nClick OK to print or download your Permission Letter and Official Registration Pass.');
         window.location.href = "thank-you.html";
-      }, 1600);
+      }, 400);
     }
 
     function handleError(errorMsg) {
