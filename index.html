@@ -89,7 +89,9 @@ html{scroll-behavior:smooth;overflow-x:clip}
 body{overflow-x:clip;-webkit-overflow-scrolling:touch}
 @media (max-width: 900px), (hover: none){
   .event-card,.pillar-card,.strategy-card,.contact-card,.stat-card,.hero,.reg-container,.venue-display-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-  .reveal-on-scroll{transition:opacity .25s ease!important;transform:none!important}
+  .reveal-on-scroll,.rv,.rv.in,.rv.from-left.in,.rv.from-right.in,.rv.zoom.in{opacity:1!important;transition:none!important;animation:none!important;transform:none!important}
+  .dept-bg-img{animation:none!important;transform:none!important}
+  html{scroll-behavior:auto!important}
 }
 .mobile-nav-links{display:flex;flex-direction:column}
 .mobile-nav-link{color:var(--text-main);text-decoration:none;padding:.6rem 0;border-bottom:1px solid var(--line)}
@@ -2038,7 +2040,7 @@ body.intro-lock #fxRing{opacity:0!important}
                             <div style="background:rgba(14,9,5,0.7); border:1px dashed rgba(224,168,78,0.55); border-radius:8px; padding:1rem; text-align:center;">
                                 <input type="file" id="mainRegProofInput" accept="image/*" onchange="handleMainProofUpload(this)" style="color:var(--text-main); font-size:0.9rem; max-width:100%;">
                                 <div style="font-size:0.8rem; color:var(--text-muted); margin-top:0.4rem;">
-                                    Accepted: JPG, PNG, WEBP screenshot of your successful UPI payment (stored safely in Google Sheet).
+                                    Accepted: JPG, PNG, WEBP screenshot of your successful UPI payment (used only for payment verification).
                                 </div>
                                 <div id="mainRegProofPreviewWrap" style="display:none; margin-top:0.85rem; padding-top:0.75rem; border-top:1px solid var(--line);">
                                     <img id="mainRegProofPreviewImg" src="" alt="Payment Proof Preview" style="max-height:170px; max-width:100%; border-radius:6px; border:1px solid var(--accent);">
@@ -5149,13 +5151,13 @@ _காந்திகிராம கிராமிய நிகர்நி�
                     const btn = document.getElementById('mainRegSubmitBtn');
                     if (btn) {
                         btn.disabled = true;
-                        btn.textContent = 'Uploading Proof & Registering...';
+                        btn.textContent = 'Verifying & Processing Payment...';
                         btn.style.background = '';
                         btn.style.borderColor = '';
                     }
                     const statusDiv = document.getElementById('mainRegStatus');
                     if (statusDiv) {
-                        statusDiv.innerHTML = '<span style="color:var(--gold); font-size:0.95rem;">Verifying details, uploading payment screenshot & saving to Google Sheet...</span>';
+                        statusDiv.innerHTML = '<span style="color:var(--gold); font-size:0.95rem;">Verifying and processing your payment...</span>';
                     }
 
                     mainRegHandled = false;

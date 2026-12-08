@@ -462,7 +462,7 @@
           <div style="background:rgba(14,9,5,0.72); border:1px dashed rgba(214,163,84,0.55); border-radius:8px; padding:14px; text-align:center;">
             <input type="file" id="regProofInput" accept="image/*" onchange="handleProofUpload(this)" style="color:var(--text-main); font-size:0.88rem; max-width:100%;">
             <div style="font-size:0.78rem; color:var(--text-muted); margin-top:6px;">
-              Accepted: JPG, PNG, WEBP screenshot of your successful UPI payment (saved in Google Sheet).
+              Accepted: JPG, PNG, WEBP screenshot of your successful UPI payment (used only for payment verification).
             </div>
             <div id="regProofPreviewWrap" style="display:none; margin-top:12px; padding-top:10px; border-top:1px solid var(--line);">
               <img id="regProofPreviewImg" src="" alt="Payment Proof Preview" style="max-height:170px; max-width:100%; border-radius:6px; border:1px solid var(--accent);">
@@ -898,8 +898,8 @@
       }
 
       button.disabled = true;
-      button.textContent = "Uploading Proof & Registering...";
-      status.innerHTML = `<span style="color:var(--gold);">Checking duplicate rules, uploading screenshot & saving to Google Sheet...</span>`;
+      button.textContent = "Verifying & Processing Payment...";
+      status.innerHTML = `<span style="color:var(--gold);">Verifying and processing your payment...</span>`;
 
       const payload = new URLSearchParams();
       payload.append('_mode', 'fetch');
