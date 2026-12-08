@@ -274,15 +274,21 @@
       </p>
     </div>
 
-    <!-- 2-Step Progress Bar -->
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px;">
-      <div id="regStepInd1" style="padding:10px 12px; border-radius:8px; border:1px solid var(--accent); background:rgba(214,163,84,0.14); color:var(--text-main); font-size:0.86rem; font-weight:700; display:flex; align-items:center; gap:8px;">
-        <span style="width:22px; height:22px; border-radius:50%; background:var(--accent); color:#120c07; display:inline-flex; align-items:center; justify-content:center; font-size:0.78rem; font-weight:800;">1</span>
-        <span>Delegate &amp; Events</span>
+    <!-- 2-Step Loading Progress Box -->
+    <div id="regStepBar" style="background:rgba(14,9,5,0.65); border:1px solid rgba(214,163,84,0.4); border-radius:10px; padding:14px 16px; margin-bottom:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
+        <span id="regProgressLabel" style="font-size:0.88rem; font-weight:700; color:var(--text-main);">
+          Step 1 of 2: Delegate Details &amp; Events
+        </span>
+        <span id="regProgressPct" style="font-family:var(--font-mono); font-size:0.8rem; font-weight:800; color:var(--accent); background:rgba(214,163,84,0.14); border:1px solid rgba(214,163,84,0.4); padding:2px 9px; border-radius:999px;">
+          50%
+        </span>
       </div>
-      <div id="regStepInd2" style="padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:rgba(14,9,5,0.45); color:var(--text-muted); font-size:0.86rem; font-weight:600; display:flex; align-items:center; gap:8px;">
-        <span style="width:22px; height:22px; border-radius:50%; background:rgba(255,255,255,0.1); color:var(--text-muted); display:inline-flex; align-items:center; justify-content:center; font-size:0.78rem; font-weight:800;">2</span>
-        <span>Payment QR &amp; Proof</span>
+      <div style="width:100%; height:10px; background:rgba(255,255,255,0.08); border-radius:999px; overflow:hidden; border:1px solid rgba(255,255,255,0.08);">
+        <div id="regProgressFill" style="width:50%; height:100%; background:linear-gradient(90deg, #d6a354, #fbbf24); border-radius:999px; transition:width 0.45s ease;"></div>
+      </div>
+      <div id="regProgressHint" style="font-size:0.79rem; color:var(--text-muted); margin-top:8px;">
+        Fill your details &amp; select events below, then click <strong style="color:var(--accent);">Next: Proceed to Payment QR</strong> to load the payment &amp; screenshot upload section.
       </div>
     </div>
 
@@ -379,7 +385,7 @@
 
         <div id="step1Error" style="text-align:center; margin-top:8px;"></div>
 
-        <button type="button" class="btn-submit" onclick="goToStep2()">
+        <button type="button" id="regNextBtn" class="btn-submit" onclick="goToStep2()">
           Next: Proceed to Payment QR ➔
         </button>
       </div>
@@ -401,7 +407,12 @@
             STEP 2 • SCAN &amp; PAY REGISTRATION FEE
           </div>
           <div style="font-size:1.12rem; font-weight:700; color:var(--text-main); margin-bottom:8px;">Official SYNORA 2026 UPI QR</div>
-          <div style="display:inline-block; background:rgba(214,163,84,0.18); border:1px solid var(--accent); color:#fbbf24; font-weight:800; font-size:0.9rem; padding:4px 12px; border-radius:999px; margin-bottom:12px;">Registration Fee is Rs. 200 per head</div>
+          <div style="display:inline-block; background:rgba(214,163,84,0.18); border:1px solid var(--accent); color:#fbbf24; font-weight:800; font-size:0.92rem; padding:5px 14px; border-radius:999px; margin-bottom:10px;">Registration Fee: Rs. 200 per head</div>
+          <div style="background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.45); border-radius:8px; padding:10px 14px; margin:0 auto 14px; max-width:500px; text-align:left; font-size:0.84rem; line-height:1.5; color:#fde68a;">
+            <strong style="color:#fbbf24;">⚠️ Important Team &amp; Payment Rule:</strong><br>
+            • Registration fee is <strong>Rs. 200 per head</strong>.<br>
+            • If a team has <strong>4 members</strong> (or multiple participants), <strong>all 4 members must register and pay Rs. 200 individually</strong>.
+          </div>
 
           <div style="display:inline-block; background:#ffffff; padding:10px; border-radius:12px; border:3px solid var(--accent);">
             <img src="payment_qr.jpg" alt="UPI Payment QR - PONMUTHU P" style="display:block; width:230px; max-width:65vw; height:auto; border-radius:8px;">
@@ -488,23 +499,27 @@
     function showStep(stepNum) {
       const s1 = document.getElementById('regStep1');
       const s2 = document.getElementById('regStep2');
-      const ind1 = document.getElementById('regStepInd1');
-      const ind2 = document.getElementById('regStepInd2');
+      const pLabel = document.getElementById('regProgressLabel');
+      const pPct = document.getElementById('regProgressPct');
+      const pFill = document.getElementById('regProgressFill');
+      const pHint = document.getElementById('regProgressHint');
       if (!s1 || !s2) return;
 
       if (stepNum === 2) {
         s1.style.display = 'none';
         s2.style.display = 'block';
-        if (ind1) {
-          ind1.style.borderColor = 'rgba(74,222,128,0.5)';
-          ind1.style.background = 'rgba(34,197,94,0.1)';
-          ind1.style.color = '#4ade80';
+        if (pLabel) pLabel.innerHTML = 'Step 2 of 2: Payment QR &amp; Screenshot Upload <span style="color:#4ade80;">✓</span>';
+        if (pPct) {
+          pPct.textContent = '100%';
+          pPct.style.color = '#4ade80';
+          pPct.style.borderColor = 'rgba(74,222,128,0.5)';
+          pPct.style.background = 'rgba(34,197,94,0.14)';
         }
-        if (ind2) {
-          ind2.style.borderColor = 'var(--accent)';
-          ind2.style.background = 'rgba(214,163,84,0.14)';
-          ind2.style.color = 'var(--text-main)';
+        if (pFill) {
+          pFill.style.width = '100%';
+          pFill.style.background = 'linear-gradient(90deg, #22c55e, #4ade80)';
         }
+        if (pHint) pHint.innerHTML = 'Pay <strong style="color:#fbbf24;">Rs. 200 per head</strong> via UPI QR below, upload your payment screenshot, and complete registration.';
         const nVal = document.getElementById('regName').value.trim() || 'Delegate';
         const checked = Array.from(document.querySelectorAll('input[name="event_choice"]:checked')).map(c => c.value);
         document.getElementById('step2SummaryName').textContent = nVal;
@@ -512,16 +527,18 @@
       } else {
         s2.style.display = 'none';
         s1.style.display = 'block';
-        if (ind1) {
-          ind1.style.borderColor = 'var(--accent)';
-          ind1.style.background = 'rgba(214,163,84,0.14)';
-          ind1.style.color = 'var(--text-main)';
+        if (pLabel) pLabel.innerHTML = 'Step 1 of 2: Delegate Details &amp; Events';
+        if (pPct) {
+          pPct.textContent = '50%';
+          pPct.style.color = 'var(--accent)';
+          pPct.style.borderColor = 'rgba(214,163,84,0.4)';
+          pPct.style.background = 'rgba(214,163,84,0.14)';
         }
-        if (ind2) {
-          ind2.style.borderColor = 'var(--line)';
-          ind2.style.background = 'rgba(14,9,5,0.45)';
-          ind2.style.color = 'var(--text-muted)';
+        if (pFill) {
+          pFill.style.width = '50%';
+          pFill.style.background = 'linear-gradient(90deg, #d6a354, #fbbf24)';
         }
+        if (pHint) pHint.innerHTML = 'Fill your details &amp; select events below, then click <strong style="color:var(--accent);">Next: Proceed to Payment QR</strong> to load the payment &amp; screenshot upload section.';
       }
     }
 
@@ -560,8 +577,29 @@
         alert('Only 2 events permitted per delegate.');
         return;
       }
-      showStep(2);
+
+      const nextBtn = document.getElementById('regNextBtn');
+      const pLabel = document.getElementById('regProgressLabel');
+      const pPct = document.getElementById('regProgressPct');
+      const pFill = document.getElementById('regProgressFill');
+      const pHint = document.getElementById('regProgressHint');
+      if (nextBtn) {
+        nextBtn.disabled = true;
+        nextBtn.textContent = 'Loading Payment QR & Upload...';
+      }
+      if (pLabel) pLabel.textContent = 'Loading Step 2: Payment QR & Screenshot Upload...';
+      if (pPct) pPct.textContent = '85%';
+      if (pFill) pFill.style.width = '85%';
+      if (pHint) pHint.textContent = 'Preparing your Rs. 200 per head UPI QR & payment proof upload...';
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => {
+        if (nextBtn) {
+          nextBtn.disabled = false;
+          nextBtn.textContent = 'Next: Proceed to Payment QR ➔';
+        }
+        showStep(2);
+      }, 450);
     }
 
     function copyUpiId(btn) {
