@@ -7,15 +7,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <style>
     :root {
       --bg: #120c07;
       --surface: #1c140e;
-      --surface2: rgba(34, 24, 16, 0.90);
-      --line: rgba(214, 163, 84, 0.32);
+      --card-bg: rgba(28, 20, 14, 0.92);
+      --line: rgba(214, 163, 84, 0.35);
       --accent: #d6a354;
-      --accent-bright: #e0ba7e;
       --gold: #fbbf24;
+      --good: #4ade80;
       --text-main: #f5ede2;
       --text-muted: #c4b5a2;
       --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -25,212 +26,178 @@
     * { box-sizing: border-box; }
 
     body {
-      margin: 0;
+      font-family: var(--font);
       background: var(--bg);
       color: var(--text-main);
-      font-family: var(--font);
+      margin: 0;
+      padding: 40px 16px;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 32px 16px;
       background-image: 
-        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(214, 163, 84, 0.22), transparent 70%),
-        radial-gradient(circle at 15% 85%, rgba(251, 191, 36, 0.08), transparent 45%);
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(34, 197, 94, 0.14), transparent 70%),
+        radial-gradient(circle at 80% 90%, rgba(214, 163, 84, 0.12), transparent 45%);
     }
 
     .confirm-card {
-      background: var(--surface2);
+      width: 100%;
+      max-width: 600px;
+      background: var(--card-bg);
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 36px 30px;
-      max-width: 620px;
-      width: 100%;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(214, 163, 84, 0.2);
-      backdrop-filter: blur(16px);
+      padding: 36px 28px;
       text-align: center;
-      position: relative;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(214, 163, 84, 0.2);
+      backdrop-filter: blur(16px);
     }
 
     .badge-icon-box {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 1.1rem;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
-      background: rgba(214, 163, 84, 0.15);
-      border: 2px solid var(--accent);
+      background: rgba(34, 197, 94, 0.14);
+      border: 2px solid var(--good);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.9rem;
-      color: var(--gold);
-      box-shadow: 0 0 24px rgba(214, 163, 84, 0.35);
-      animation: pulseGlow 2.5s infinite ease-in-out;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 24px rgba(214, 163, 84, 0.35); }
-      50% { transform: scale(1.05); box-shadow: 0 0 36px rgba(251, 191, 36, 0.55); }
+      margin: 0 auto 18px;
+      font-size: 2rem;
+      color: var(--good);
+      box-shadow: 0 0 25px rgba(74, 222, 128, 0.25);
     }
 
     .brand-tag {
-      display: inline-block;
       font-family: var(--font-mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.14em;
+      font-size: 0.76rem;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--gold);
-      background: rgba(214, 163, 84, 0.12);
-      border: 1px solid rgba(214, 163, 84, 0.35);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 0.75rem;
+      display: block;
+      margin-bottom: 6px;
     }
 
     h1 {
-      font-size: clamp(1.8rem, 4vw, 2.2rem);
-      margin: 0 0 0.5rem;
-      font-weight: 800;
+      font-size: clamp(1.7rem, 4vw, 2.2rem);
+      margin: 0 0 8px;
       color: #fff;
+      font-weight: 800;
     }
 
-    .gradient-text {
-      background: linear-gradient(135deg, #fff 0%, #ecd5b2 30%, #d6a354 70%, #fbbf24 100%);
+    h1 .gradient-text {
+      background: linear-gradient(135deg, #fff 0%, #ecd5b2 35%, #d6a354 70%, #fbbf24 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
-    .lead-text {
+    p.lead-text {
       color: var(--text-muted);
-      font-size: 0.98rem;
-      margin: 0 0 1.4rem;
-      line-height: 1.5;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      margin: 0 0 22px;
     }
 
     .ticket-summary {
-      background: rgba(14, 9, 5, 0.88);
-      border: 1px dashed var(--line);
+      background: rgba(14, 9, 5, 0.78);
+      border: 1px dashed rgba(214, 163, 84, 0.45);
       border-radius: 12px;
-      padding: 18px 22px;
-      margin-bottom: 1.6rem;
+      padding: 16px 18px;
       text-align: left;
+      margin-bottom: 22px;
     }
 
     .ticket-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 7px 0;
-      border-bottom: 1px solid rgba(214, 163, 84, 0.12);
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       font-size: 0.92rem;
-    }
-    .ticket-row:last-child {
-      border-bottom: none;
-    }
-
-    .ticket-label {
-      color: var(--text-muted);
-    }
-
-    .ticket-val {
-      font-weight: 700;
-      color: #fff;
-      font-family: var(--font-mono);
-      text-align: right;
-    }
-
-    .ticket-val.highlight {
-      color: var(--gold);
-      font-size: 1.05rem;
-    }
-
-    .actions-grid {
-      display: flex;
-      flex-direction: column;
       gap: 10px;
     }
 
+    .ticket-row:last-child { border-bottom: none; }
+    .ticket-label { color: var(--text-muted); font-weight: 600; flex-shrink: 0; }
+    .ticket-val { color: #fff; font-weight: 700; text-align: right; word-break: break-word; }
+    .ticket-val.highlight { font-family: var(--font-mono); color: var(--gold); }
+
+    .perm-prompt-box {
+      background: rgba(214, 163, 84, 0.1);
+      border: 1px solid rgba(214, 163, 84, 0.45);
+      border-radius: 12px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+    }
+    .perm-prompt-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .perm-prompt-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+    }
+    .yes-no-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .yes-no-grid { grid-template-columns: 1fr; }
+    }
+
     .btn-main {
-      display: block;
       width: 100%;
       background: linear-gradient(135deg, #d6a354 0%, #fbbf24 100%);
-      color: #120c07 !important;
+      color: #120c07;
       font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: 0.04em;
-      padding: 13px;
+      font-size: 0.95rem;
+      padding: 13px 14px;
       border: none;
       border-radius: 8px;
       cursor: pointer;
       text-decoration: none;
-      box-shadow: 0 4px 18px rgba(214, 163, 84, 0.35);
-      transition: all 0.2s;
+      display: inline-block;
+      box-shadow: 0 4px 16px rgba(214, 163, 84, 0.35);
+      transition: transform 0.2s, filter 0.2s;
     }
-
-    .btn-main:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 24px rgba(251, 191, 36, 0.5);
-    }
+    .btn-main:hover { filter: brightness(1.08); transform: translateY(-2px); }
 
     .btn-secondary {
-      display: block;
       width: 100%;
       background: transparent;
+      color: var(--text-main);
       border: 1px solid var(--line);
-      color: var(--text-main) !important;
       font-weight: 600;
-      font-size: 0.95rem;
-      padding: 12px;
+      font-size: 0.93rem;
+      padding: 12px 14px;
       border-radius: 8px;
+      cursor: pointer;
       text-decoration: none;
-      transition: all 0.2s;
+      display: inline-block;
+      transition: border-color 0.2s, background 0.2s;
     }
-
     .btn-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent) !important;
+      border-color: var(--gold);
+      background: rgba(214, 163, 84, 0.1);
     }
 
     .footer-note {
-      margin-top: 1.4rem;
+      margin-top: 20px;
       font-size: 0.8rem;
       color: var(--text-muted);
+      line-height: 1.5;
     }
 
     @media print {
-      body {
-        background: #ffffff !important;
-        color: #120c07 !important;
-        padding: 0 !important;
-      }
-      .confirm-card {
-        border: 2px solid #000000 !important;
-        box-shadow: none !important;
-        background: #ffffff !important;
-        color: #000000 !important;
-      }
-      .actions-grid, .footer-note, .brand-tag, .badge-icon-box {
-        display: none !important;
-      }
-      .ticket-summary {
-        background: #f9f9f9 !important;
-        border: 1px solid #333 !important;
-      }
-      .ticket-row {
-        border-bottom-color: #ddd !important;
-      }
-      .ticket-label, .ticket-val {
-        color: #000000 !important;
-      }
-      .ticket-val.highlight {
-        color: #000000 !important;
-        font-weight: 800 !important;
-      }
-      .gradient-text {
-        -webkit-text-fill-color: #000000 !important;
-        color: #000000 !important;
-      }
+      body { background: #fff !important; color: #000 !important; }
+      .confirm-card { background: #fff !important; border: 2px solid #000 !important; box-shadow: none !important; color: #000 !important; }
+      .perm-prompt-box, .btn-secondary { display: none !important; }
+      .ticket-label, .ticket-val { color: #000 !important; }
     }
   </style>
 </head>
@@ -238,10 +205,10 @@
 
   <div class="confirm-card">
     <div class="badge-icon-box">✓</div>
-    <span class="brand-tag">SYNORA 2026 // DELEGATE ADMITTED</span>
+    <span class="brand-tag">SYNORA 2026 // REGISTRATION CONFIRMED</span>
     <h1>Registration <span class="gradient-text">Confirmed!</span></h1>
     <p class="lead-text">
-      Thank you for registering. Your official registration record and payment details have been saved for the SYNORA 2026 • The Gandhigram Rural Institute.
+      Your registration &amp; payment proof have been recorded for <strong>SYNORA 2026</strong> (21.12.2026) at The Gandhigram Rural Institute (Deemed to be University).
     </p>
 
     <div class="ticket-summary">
@@ -251,7 +218,7 @@
       </div>
       <div class="ticket-row">
         <span class="ticket-label">Full Name</span>
-        <span class="ticket-val" id="dispName">Delegate</span>
+        <span class="ticket-val" id="dispName">Participant</span>
       </div>
       <div class="ticket-row">
         <span class="ticket-label">Programme</span>
@@ -263,19 +230,19 @@
       </div>
       <div class="ticket-row">
         <span class="ticket-label">Phone</span>
-        <span class="ticket-val" id="dispPhone">+91 98765 43210</span>
+        <span class="ticket-val" id="dispPhone">8428888431</span>
       </div>
       <div class="ticket-row">
         <span class="ticket-label">College</span>
-        <span class="ticket-val" id="dispCollege">College / University</span>
+        <span class="ticket-val" id="dispCollege">The Gandhigram Rural Institute</span>
       </div>
       <div class="ticket-row">
         <span class="ticket-label">Department</span>
-        <span class="ticket-val" id="dispDept">CSE</span>
+        <span class="ticket-val" id="dispDept">Computer Science</span>
       </div>
       <div class="ticket-row">
         <span class="ticket-label">Year</span>
-        <span class="ticket-val" id="dispYear">3rd Year</span>
+        <span class="ticket-val" id="dispYear">1st Year</span>
       </div>
       <div class="ticket-row">
         <span class="ticket-label">Payment Date</span>
@@ -286,45 +253,151 @@
         <span class="ticket-val highlight" id="dispTxnId">TXN-PAID</span>
       </div>
       <div class="ticket-row">
-        <span class="ticket-label">Registered Arenas</span>
-        <span class="ticket-val" id="dispEvents" style="max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">All-Access Pass</span>
+        <span class="ticket-label">Registered Events</span>
+        <span class="ticket-val" id="dispEvents">Paper Presentation</span>
+      </div>
+      <div class="ticket-row">
+        <span class="ticket-label">Payment Proof</span>
+        <span class="ticket-val" style="color:var(--good);">Screenshot Uploaded ✓</span>
       </div>
     </div>
 
-    <div class="actions-grid">
-      <button onclick="window.print()" class="btn-main">Print Official Registration Pass 🖨️</button>
-      <a href="event-guide.html" class="btn-secondary" style="border-color:rgba(224,168,78,0.6); color:#fbbf24;">📍 View Venue, Timing &amp; In-Charge Map</a>
-      <a href="index.html" class="btn-secondary">Return to SYNORA 2026 Home</a>
+    <!-- Permission Letter Yes / No Prompt -->
+    <div class="perm-prompt-box">
+      <div class="perm-prompt-title">Do you want to print / download your Permission Letter?</div>
+      <p class="perm-prompt-sub">
+        Choose <strong>Yes</strong> to download your pre-filled On-Duty Permission Letter as a PDF, or <strong>No</strong> to return to the website.
+      </p>
+      <div class="yes-no-grid">
+        <button type="button" onclick="downloadPermissionLetterPDF()" class="btn-main">
+          Yes — Download Permission Letter (PDF)
+        </button>
+        <a href="index.html" class="btn-secondary" style="display:flex; align-items:center; justify-content:center;">
+          No — Return to Website
+        </a>
+      </div>
+      <div id="pdfStatusMsg" style="margin-top:10px; font-size:0.86rem; color:var(--good); font-weight:700;"></div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <a href="event-guide.html" class="btn-secondary" style="border-color:rgba(224,168,78,0.55); color:#fbbf24;">
+        📍 View Venue, Timing &amp; In-Charge Map
+      </a>
     </div>
 
     <p class="footer-note">
-      Department of Computer Science & Applications (Supported by UGC-SAP & DST-FIST)<br>
-      Please save or print this registration pass and bring it on event day for check-in.
+      THE GANDHIGRAM RURAL INSTITUTE (DEEMED TO BE UNIVERSITY)<br>
+      Department of Computer Science and Applications • SYNORA 2026 (21.12.2026)
     </p>
   </div>
 
   <script>
-    // Read from localStorage if present
+    let currentRegData = {
+      regId: 'INT-2026-' + Math.floor(1000 + Math.random() * 9000),
+      name: 'Participant',
+      programme: 'MCA',
+      email: 'participant@college.edu',
+      phone: '',
+      college: 'College / University',
+      dept: 'Computer Science',
+      year: '1st Year',
+      paymentDate: '21.12.2026',
+      transactionId: 'TXN-PAID',
+      events: 'SYNORA 2026'
+    };
+
     try {
       const stored = localStorage.getItem('synora_registration');
       if (stored) {
         const data = JSON.parse(stored);
-        if (data.regId) document.getElementById('dispRegId').textContent = data.regId;
-        if (data.name) document.getElementById('dispName').textContent = data.name;
-        if (data.programme || data.gender) document.getElementById('dispProgramme').textContent = data.programme || data.gender;
-        if (data.email) document.getElementById('dispEmail').textContent = data.email;
-        if (data.phone) document.getElementById('dispPhone').textContent = data.phone;
-        if (data.college) document.getElementById('dispCollege').textContent = data.college;
-        if (data.dept) document.getElementById('dispDept').textContent = data.dept;
-        if (data.year) document.getElementById('dispYear').textContent = data.year;
-        if (data.paymentDate) document.getElementById('dispPayDate').textContent = data.paymentDate;
-        if (data.transactionId) document.getElementById('dispTxnId').textContent = data.transactionId;
-        if (data.events || data.event) document.getElementById('dispEvents').textContent = data.events || data.event;
-      } else {
-        const randomId = 'INT-2026-' + Math.floor(1000 + Math.random() * 9000);
-        document.getElementById('dispRegId').textContent = randomId;
+        currentRegData = Object.assign(currentRegData, data);
       }
     } catch(e) {}
+
+    document.getElementById('dispRegId').textContent = currentRegData.regId;
+    document.getElementById('dispName').textContent = currentRegData.name;
+    document.getElementById('dispProgramme').textContent = currentRegData.programme || currentRegData.gender || 'MCA';
+    document.getElementById('dispEmail').textContent = currentRegData.email || '-';
+    document.getElementById('dispPhone').textContent = currentRegData.phone || '-';
+    document.getElementById('dispCollege').textContent = currentRegData.college || '-';
+    document.getElementById('dispDept').textContent = currentRegData.dept || '-';
+    document.getElementById('dispYear').textContent = currentRegData.year || '-';
+    document.getElementById('dispPayDate').textContent = currentRegData.paymentDate || '21.12.2026';
+    document.getElementById('dispTxnId').textContent = currentRegData.transactionId || '-';
+    document.getElementById('dispEvents').textContent = currentRegData.events || currentRegData.event || '-';
+
+    function downloadPermissionLetterPDF() {
+      const statusEl = document.getElementById('pdfStatusMsg');
+      const d = currentRegData;
+      const prog = d.programme || d.gender || '';
+      const evts = d.events || d.event || 'SYNORA 2026';
+
+      if (window.jspdf && window.jspdf.jsPDF) {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+        let y = 56;
+        const margin = 52;
+        const maxW = 490;
+
+        doc.setFont('times', 'bold');
+        doc.setFontSize(13);
+        doc.text('ON-DUTY / PERMISSION LETTER — SYNORA 2026', 297.5, y, { align: 'center' });
+        y += 18;
+        doc.setFont('times', 'normal');
+        doc.setFontSize(10.5);
+        doc.text('Host Institution: The Gandhigram Rural Institute (Deemed to be University) • Date: 21.12.2026', 297.5, y, { align: 'center' });
+        y += 16;
+        doc.line(margin, y, 595 - margin, y);
+        y += 28;
+
+        doc.setFontSize(11.5);
+        const lines = [
+          'From,',
+          d.name + ',',
+          (prog ? prog + ' • ' : '') + d.dept + ' (' + d.year + '),',
+          d.college + '.',
+          '',
+          'To,',
+          'The Head of the Department / Principal,',
+          d.college + '.',
+          '',
+          'Respected Sir / Madam,',
+          '',
+          'Sub: Request for On-Duty Permission to participate in "SYNORA 2026" on 21.12.2026 - Reg.',
+          '',
+          'I wish to bring to your kind notice that the Department of Computer Science and Applications,',
+          'The Gandhigram Rural Institute (Deemed to be University), is organizing "SYNORA 2026" on 21.12.2026.',
+          '',
+          'I have completed my registration (Pass ID: ' + d.regId + ' | Txn ID: ' + d.transactionId + ') for:',
+          'Registered Event(s): ' + evts,
+          '',
+          'I kindly request you to grant me On-Duty permission to attend and represent our institution',
+          'at SYNORA 2026 on 21.12.2026.',
+          '',
+          'Thanking you.',
+          '',
+          'Yours obediently,',
+          d.name,
+          'Contact: ' + (d.phone || '-') + ' | Email: ' + (d.email || '-')
+        ];
+
+        lines.forEach(line => {
+          const wrapped = doc.splitTextToSize(line, maxW);
+          if (wrapped.length === 0) { y += 14; return; }
+          wrapped.forEach(wl => {
+            doc.text(wl, margin, y);
+            y += 18;
+          });
+        });
+
+        const safeFile = ('SYNORA_2026_Permission_Letter_' + d.name).replace(/[^a-zA-Z0-9_-]/g, '_') + '.pdf';
+        doc.save(safeFile);
+        if (statusEl) statusEl.textContent = '✓ Permission Letter PDF downloaded! Returning to website...';
+        setTimeout(() => { window.location.href = 'index.html'; }, 1800);
+      } else {
+        window.print();
+      }
+    }
   </script>
 </body>
 </html>
