@@ -149,23 +149,27 @@ body{overflow-x:clip;-webkit-overflow-scrolling:touch}
 .event-search-input:focus,.pass-form-input:focus,.cust-input-group input:focus{outline:2px solid var(--accent);outline-offset:0}
 .search-clear-btn{position:absolute;right:.4rem;top:50%;transform:translateY(-50%);background:transparent;border:0;color:var(--text-muted);padding:.3rem .5rem}
 .search-results-meta{color:var(--text-muted);font-size:.9rem;margin-bottom:1rem}
-.events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.1rem}
-.event-card{padding:1.25rem;display:flex;flex-direction:column;border-left:4px solid var(--accent)}
+.events-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem;align-items:stretch}
+@media (max-width:1040px){.events-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.events-grid{grid-template-columns:1fr}}
+.event-card{padding:1.25rem;display:flex;flex-direction:column;height:100%;border-left:4px solid var(--accent);background:var(--surface);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:8px}
 .event-card.nontech-card,.non-tech{border-left-color:var(--good)}
 .event-badge{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:.3rem}
 .nontech-card .event-badge{color:var(--good)}
-.event-title{font-size:1.2rem}
-.event-one-liner{color:var(--text-muted);font-style:italic}
-.event-features{list-style:none;padding:0;margin:.4rem 0 .8rem;font-size:.95rem}
-.event-features li{margin-bottom:.4rem}
-.event-level-box{margin:.4rem 0 .8rem}
-.event-level-item{margin-bottom:.4rem;font-size:.95rem}
-.level-tag{display:block;font-weight:700;color:var(--text-main)}
-.event-prize{display:block;margin-top:auto;padding-top:.6rem;border-top:1px solid var(--line);font-size:.9rem;color:var(--accent);font-weight:600}
-.event-card-actions{display:flex;gap:.5rem;margin-top:.8rem}
-.btn-card-details{flex:1;padding:.45rem .8rem}
-.btn-card-add-pass{padding:.45rem .8rem}
+.event-title{font-size:1.18rem;margin:0 0 .25rem;color:var(--text-main)}
+.event-one-liner{color:var(--text-muted);font-style:italic;font-size:.92rem;margin:0 0 .7rem}
+.event-features{list-style:none;padding:0;margin:0 0 .85rem;font-size:.92rem;line-height:1.5;flex:1}
+.event-features li{margin-bottom:.42rem}
+.event-prize{display:block;margin-top:auto;padding-top:.65rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--accent);font-weight:700}
+.event-card-actions{display:flex;gap:.55rem;margin-top:.8rem}
+.btn-card-details{flex:1;padding:.5rem .8rem;background:transparent;border:1px solid var(--line);color:var(--text-main);border-radius:6px;font-weight:600;cursor:pointer}
+.btn-card-add-pass{padding:.5rem .9rem;background:var(--accent);border:1px solid var(--accent);color:#120c07;border-radius:6px;font-weight:700;cursor:pointer}
 .event-card-actions span:first-child:empty{display:none}
+.modal-rules-box{display:flex;flex-direction:column;gap:.75rem;margin-top:.35rem}
+.modal-rule-group{background:rgba(14,9,5,.72);border:1px solid rgba(214,163,84,.28);border-left:3px solid var(--accent);border-radius:8px;padding:.8rem .95rem}
+.modal-rule-heading{font-size:.86rem;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.42rem}
+.modal-rule-list{margin:0;padding-left:1.15rem;color:var(--text-main);font-size:.9rem;line-height:1.55}
+.modal-rule-list li{margin-bottom:.25rem}
 
 /* ---------- Poster ---------- */
 .poster-container{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:2rem;align-items:start}
@@ -1568,8 +1572,8 @@ body.intro-lock #fxRing{opacity:0!important}
         <section class="section" id="unique-events">
             <div class="section-header">
                 <span class="section-tag" data-i18n="events_tag">OFFICIAL SYNORA 2026 EVENTS</span>
-                <h2 class="section-title" data-i18n="events_title">11 Exciting <span class="gradient-text">Tech & Non-Tech Events</span></h2>
-                <p class="section-subtitle" data-i18n="events_sub">8 High-Impact Technical Arenas & 3 Creative Non-Technical Showcases crafted for next-generation innovators!</p>
+                <h2 class="section-title" data-i18n="events_title">9 Exciting <span class="gradient-text">Tech &amp; Non-Tech Events</span></h2>
+                <p class="section-subtitle" data-i18n="events_sub">6 High-Impact Technical Events &amp; 3 Creative Non-Technical Showcases crafted for SYNORA 2026!</p>
             </div>
 
             <!-- Category Filter Bar -->
@@ -1590,15 +1594,16 @@ body.intro-lock #fxRing{opacity:0!important}
             </div>
 
             <div class="events-grid" id="eventsGrid">
-                <!-- 1. Paper Presentation -->
+                <!-- 1. Paper Presentation (TECH VISTA '26) -->
                 <div class="event-card tech-card featured reveal-on-scroll" data-event-id="e1">
                     <div class="card-glow"></div><div class="card-shine"></div>
-                    <div class="event-badge">TECHNICAL • RESEARCH</div>
+                    <div class="event-badge">TECHNICAL • TECH VISTA ’26</div>
                     <h3 class="event-title">1. Paper Presentation</h3>
-                    <p class="event-one-liner">Research paper presentation on emerging technologies</p>
+                    <p class="event-one-liner">AI-Powered PPT Competition (UG &amp; PG Categories)</p>
                     <ul class="event-features">
-                        <li><strong>Description:</strong> <span>Present research papers on AI, IoT, Cybersecurity, Cloud Computing, and next-gen tech.</span></li>
-                        <li><strong>Evaluation:</strong> <span>Technical content, originality, clarity, and Q&amp;A defense.</span></li>
+                        <li><strong>Team &amp; Format:</strong> <span>Exactly 2 members • 8–10 AI-powered PPT/PPTX slides + AI Disclosure &amp; prompt doc</span></li>
+                        <li><strong>Duration &amp; Deadline:</strong> <span>7 min presentation + 3 min Q&amp;A • Submit by 18 Dec 2026</span></li>
+                        <li><strong>In-Charge:</strong> <span>M. NAVEEN</span></li>
                         <li><strong>Venue:</strong> <span style="color:var(--accent); font-weight:700;">VC Hall</span></li>
                     </ul>
                     <span class="event-prize">Exciting Gifts &amp; Merit Certificate</span>
@@ -1608,15 +1613,16 @@ body.intro-lock #fxRing{opacity:0!important}
                     </div>
                 </div>
 
-                <!-- 2. Prompt Engineering -->
+                <!-- 2. Prompt Engineering (PROMPTX) -->
                 <div class="event-card tech-card reveal-on-scroll" data-event-id="e2">
                     <div class="card-glow"></div><div class="card-shine"></div>
-                    <div class="event-badge">TECHNICAL • GEN AI</div>
+                    <div class="event-badge">TECHNICAL • PROMPTX</div>
                     <h3 class="event-title">2. Prompt Engineering</h3>
-                    <p class="event-one-liner">Generative AI video and website creation challenge</p>
+                    <p class="event-one-liner">The AI Prompt Engineering Challenge (UG &amp; PG)</p>
                     <ul class="event-features">
-                        <li><strong>Format:</strong> <span>AI Video Creation &amp; AI Website Creation using prompt engineering.</span></li>
-                        <li><strong>Evaluation:</strong> <span>Prompt quality, aesthetics, thematic relevance, and rapid delivery.</span></li>
+                        <li><strong>Participation:</strong> <span>Individual • Bring own laptop, internet &amp; ChatGPT / Gemini / Claude account</span></li>
+                        <li><strong>Key Rule:</strong> <span>English / Thanglish allowed • On-spot prompts only (submit to Interfacepromptengineering@gmail.com)</span></li>
+                        <li><strong>In-Charge:</strong> <span>APSERNA BANU</span></li>
                         <li><strong>Venue:</strong> <span style="color:var(--accent); font-weight:700;">II MCA Classroom</span></li>
                     </ul>
                     <span class="event-prize">Exciting Gifts &amp; Merit Certificate</span>
@@ -1626,15 +1632,16 @@ body.intro-lock #fxRing{opacity:0!important}
                     </div>
                 </div>
 
-                <!-- 3. Debugging -->
+                <!-- 3. Debugging (BUG BUSTERS) -->
                 <div class="event-card tech-card reveal-on-scroll" data-event-id="e3">
                     <div class="card-glow"></div><div class="card-shine"></div>
-                    <div class="event-badge">TECHNICAL • CODE DEBUG</div>
+                    <div class="event-badge">TECHNICAL • BUG BUSTERS</div>
                     <h3 class="event-title">3. Debugging</h3>
-                    <p class="event-one-liner">Identify and fix code errors under strict time pressure</p>
+                    <p class="event-one-liner">Prelims MCQ &amp; Live Computer Lab Debugging (UG Only)</p>
                     <ul class="event-features">
-                        <li><strong>Languages:</strong> <span>C, C++, Java, Python</span></li>
-                        <li><strong>Evaluation:</strong> <span>Accuracy of bug fixes, logic optimization, and completion speed.</span></li>
+                        <li><strong>Eligibility &amp; Team:</strong> <span>UG students only • Exactly 2 members per team</span></li>
+                        <li><strong>Rounds:</strong> <span>Prelims: 15 MCQs (30 mins, top 5 qualify) • Mains: Live Lab Debugging (No phones/AI/internet)</span></li>
+                        <li><strong>In-Charge:</strong> <span>TAMILVANAN V</span></li>
                         <li><strong>Venue:</strong> <span style="color:var(--accent); font-weight:700;">Lab II</span></li>
                     </ul>
                     <span class="event-prize">Exciting Gifts &amp; Merit Certificate</span>
@@ -1644,15 +1651,16 @@ body.intro-lock #fxRing{opacity:0!important}
                     </div>
                 </div>
 
-                <!-- 4. Quiz -->
+                <!-- 4. Quiz (BRAINBYTE) -->
                 <div class="event-card tech-card reveal-on-scroll" data-event-id="e4">
                     <div class="card-glow"></div><div class="card-shine"></div>
-                    <div class="event-badge">TECHNICAL • TRIVIA &amp; IQ</div>
+                    <div class="event-badge">TECHNICAL • BRAINBYTE</div>
                     <h3 class="event-title">4. Quiz</h3>
-                    <p class="event-one-liner">Fast-paced technical quiz and visual concept connection</p>
+                    <p class="event-one-liner">The Ultimate Quiz &amp; Connection Challenge</p>
                     <ul class="event-features">
-                        <li><strong>Rounds:</strong> <span>Round 1: Tech Quiz • Round 2: Visual ConnectIQ</span></li>
-                        <li><strong>Evaluation:</strong> <span>Technical accuracy, buzzer speed, and deductive logic.</span></li>
+                        <li><strong>Team &amp; Prelims:</strong> <span>Exactly 2 members • Individual 15-question test (30 mins, combined score, top 5 qualify)</span></li>
+                        <li><strong>Mains:</strong> <span>5 interactive quiz &amp; connection rounds (no mobile phones/smartwatches)</span></li>
+                        <li><strong>In-Charge:</strong> <span>JAGANATH</span></li>
                         <li><strong>Venue:</strong> <span style="color:var(--accent); font-weight:700;">II BSc.CS Classroom</span></li>
                     </ul>
                     <span class="event-prize">Exciting Gifts &amp; Merit Certificate</span>
@@ -1662,15 +1670,16 @@ body.intro-lock #fxRing{opacity:0!important}
                     </div>
                 </div>
 
-                <!-- 5. Hardware (IoT) & Software-only Hackathon -->
+                <!-- 5. Hardware (IoT) & Software-only Hackathon (TECHFUSION) -->
                 <div class="event-card tech-card reveal-on-scroll" data-event-id="e5">
                     <div class="card-glow"></div><div class="card-shine"></div>
-                    <div class="event-badge">TECHNICAL • HACKATHON</div>
+                    <div class="event-badge">TECHNICAL • TECHFUSION</div>
                     <h3 class="event-title">5. Hardware (IoT) &amp; Software-only Hackathon</h3>
-                    <p class="event-one-liner">Build working IoT hardware models or interactive software prototypes</p>
+                    <p class="event-one-liner">Software Hackathon (1h 30m) &amp; Hardware IoT Model Showcase</p>
                     <ul class="event-features">
-                        <li><strong>Tracks:</strong> <span>Arduino/ESP32 IoT Hardware OR Web/Flutter/UI Software Prototype</span></li>
-                        <li><strong>Evaluation:</strong> <span>Functionality, innovation, execution, and real-world impact.</span></li>
+                        <li><strong>Software Track:</strong> <span>Max 4 members (same college) • On-spot problem, 1 hr 30 mins</span></li>
+                        <li><strong>Hardware Track:</strong> <span>Max 2 members • Own working IoT model + PPT on pen drive (15 min demo)</span></li>
+                        <li><strong>In-Charge:</strong> <span>GURU PRAKASH A</span></li>
                         <li><strong>Venue:</strong> <span style="color:var(--accent); font-weight:700;">I B.Sc. CS Classroom</span></li>
                     </ul>
                     <span class="event-prize">Exciting Gifts &amp; Merit Certificate</span>
@@ -1680,15 +1689,16 @@ body.intro-lock #fxRing{opacity:0!important}
                     </div>
                 </div>
 
-                <!-- 6. My Idea -->
+                <!-- 6. My Idea (IDEA SPARK) -->
                 <div class="event-card tech-card reveal-on-scroll" data-event-id="e6">
                     <div class="card-glow"></div><div class="card-shine"></div>
-                    <div class="event-badge">TECHNICAL • IDEATION PITCH</div>
+                    <div class="event-badge">TECHNICAL • IDEA SPARK</div>
                     <h3 class="event-title">6. My Idea</h3>
-                    <p class="event-one-liner">Present creative technology solutions to real-world problems</p>
+                    <p class="event-one-liner">Real-world Problem Solving, Idea Writing &amp; Verbal Pitch</p>
                     <ul class="event-features">
-                        <li><strong>Format:</strong> <span>Slide deck / Concept presentation (working model optional)</span></li>
-                        <li><strong>Evaluation:</strong> <span>Creativity, feasibility, scalability, and Q&amp;A defense.</span></li>
+                        <li><strong>Structure:</strong> <span>2 Rounds • Idea writing on provided paper + verbal explanation &amp; Q&amp;A</span></li>
+                        <li><strong>Evaluation:</strong> <span>Originality, creativity, clarity &amp; real-world impact</span></li>
+                        <li><strong>In-Charge:</strong> <span>AKASH S</span></li>
                         <li><strong>Venue:</strong> <span style="color:var(--accent); font-weight:700;">III BSc.CS Classroom</span></li>
                     </ul>
                     <span class="event-prize">Exciting Gifts &amp; Merit Certificate</span>
@@ -1698,15 +1708,16 @@ body.intro-lock #fxRing{opacity:0!important}
                     </div>
                 </div>
 
-                <!-- 7. Technical and Fun -->
+                <!-- 7. Technical and Fun (RJ GODER) -->
                 <div class="event-card non-tech nontech-card reveal-on-scroll" data-event-id="e7">
                     <div class="card-glow"></div><div class="card-shine"></div>
-                    <div class="event-badge">NON-TECHNICAL • FUN &amp; GESTURES</div>
+                    <div class="event-badge">NON-TECHNICAL • RJ GODER</div>
                     <h3 class="event-title">7. Technical and Fun</h3>
-                    <p class="event-one-liner">Whisper challenge and tech dumb charades with silent coordination</p>
+                    <p class="event-one-liner">Whisper Challenge &amp; Dumb Charades Team Synergy</p>
                     <ul class="event-features">
-                        <li><strong>Rounds:</strong> <span>Whisper Challenge &amp; Tech Dumb Charades</span></li>
-                        <li><strong>Evaluation:</strong> <span>Team synergy, gesture accuracy, and guessing speed.</span></li>
+                        <li><strong>Team:</strong> <span>Exactly 2 members per team • No outside helpers or audience hints</span></li>
+                        <li><strong>Key Rule:</strong> <span>No speaking, whispering, writing, or spelling clues in Dumb Charades</span></li>
+                        <li><strong>In-Charge:</strong> <span>REVATHI M</span></li>
                         <li><strong>Venue:</strong> <span style="color:var(--accent); font-weight:700;">I MCA Classroom</span></li>
                     </ul>
                     <span class="event-prize">Exciting Gifts &amp; Merit Certificate</span>
@@ -1716,15 +1727,16 @@ body.intro-lock #fxRing{opacity:0!important}
                     </div>
                 </div>
 
-                <!-- 8. E-Waste -->
+                <!-- 8. E-Waste (RETECH REVOLUTION) -->
                 <div class="event-card non-tech nontech-card reveal-on-scroll" data-event-id="e8">
                     <div class="card-glow"></div><div class="card-shine"></div>
-                    <div class="event-badge">NON-TECHNICAL • ECO INNOVATION</div>
+                    <div class="event-badge">NON-TECHNICAL • RETECH REVOLUTION</div>
                     <h3 class="event-title">8. E-Waste</h3>
-                    <p class="event-one-liner">Create useful products or systems from electronic waste</p>
+                    <p class="event-one-liner">Creative &amp; Innovative Models Built from E-Waste</p>
                     <ul class="event-features">
-                        <li><strong>Materials:</strong> <span>Safe disassembled electronics, boards, casings, and wires</span></li>
-                        <li><strong>Evaluation:</strong> <span>Sustainability, creativity, utility, and environmental impact.</span></li>
+                        <li><strong>Team &amp; Model:</strong> <span>2 members • Bring 1 original project (at least 70% E-waste materials)</span></li>
+                        <li><strong>Presentation &amp; Safety:</strong> <span>Max 5 mins explanation • Safe disconnected E-waste only (no damaged batteries)</span></li>
+                        <li><strong>In-Charge:</strong> <span>S. VIJAY PRATHAP</span></li>
                         <li><strong>Venue:</strong> <span style="color:var(--accent); font-weight:700;">Multipurpose Auditorium</span></li>
                     </ul>
                     <span class="event-prize">Exciting Gifts &amp; Merit Certificate</span>
@@ -1734,15 +1746,16 @@ body.intro-lock #fxRing{opacity:0!important}
                     </div>
                 </div>
 
-                <!-- 9. As You Like It (Afternoon) -->
+                <!-- 9. As You Like It (CULTURAL EVENTS) -->
                 <div class="event-card non-tech nontech-card reveal-on-scroll" data-event-id="e9">
                     <div class="card-glow"></div><div class="card-shine"></div>
                     <div class="event-badge">NON-TECHNICAL • AFTERNOON STAGE</div>
                     <h3 class="event-title">9. As You Like It</h3>
-                    <p class="event-one-liner">Open-stage performing arts, talent showcase &amp; creative expression</p>
+                    <p class="event-one-liner">Cultural Showcase: Dance, Singing, Drama, Skit, Mime, Beatboxing &amp; Music</p>
                     <ul class="event-features">
-                        <li><strong>Categories:</strong> <span>Singing, Dancing, Mimicry, Storytelling, Poetry, Drama &amp; Arts</span></li>
+                        <li><strong>9 Categories:</strong> <span>Solo/Group Dance, Solo/Group Singing, Drama, Skit, Mime, Beatboxing, Instrumental</span></li>
                         <li><strong>Session:</strong> <span>Afternoon Showcase followed by Prize Distribution</span></li>
+                        <li><strong>In-Charge:</strong> <span>DHANASHREE</span></li>
                         <li><strong>Venue:</strong> <span style="color:var(--accent); font-weight:700;">Open Auditorium</span></li>
                     </ul>
                     <span class="event-prize">Exciting Gifts &amp; Merit Certificate</span>
@@ -3787,152 +3800,243 @@ _காந்திகிராம கிராமிய நிகர்நி�
         const eventDetailsData = {
             e1: {
                 icon: "",
-                title: { en: "1. Paper Presentation", ta: "1. Paper Presentation" },
-                tagline: { en: "Research paper presentation on emerging digital technologies", ta: "வளர்ந்து வரும் தொழில்நுட்ப ஆய்வுக் கட்டுரை சமர்ப்பித்தல்" },
+                title: { en: "1. Paper Presentation (TECH VISTA ’26)", ta: "1. Paper Presentation (TECH VISTA ’26)" },
+                tagline: { en: "AI-Powered PPT Competition • In-Charge: M. NAVEEN", ta: "AI-Powered PPT Competition • பொறுப்பாளர்: M. NAVEEN" },
                 category: { en: "Technical • Research", ta: "தொழில்நுட்பம் • ஆராய்ச்சி" },
                 timing: { en: "Morning (10:45 AM – 01:00 PM)", ta: "காலை (10:45 AM – 01:00 PM)" },
-                teamSize: { en: "Max 2 Participants / Team", ta: "அதிகபட்சம் 2 நபர்கள்" },
+                teamSize: { en: "2 Members / Team (UG & PG)", ta: "2 நபர்கள் / அணி (UG & PG)" },
                 venue: { en: "VC Hall", ta: "VC Hall" },
-                domains: { en: "Artificial Intelligence, Machine Learning, IoT, Cybersecurity, Cloud Computing & Next-Gen Tech.", ta: "AI, ML, IoT, சைபர் பாதுகாப்பு & கிளவுட் கம்ப்யூட்டிங்." },
-                rounds: { en: "7 mins presentation + 3 mins Q&A defense with jury.", ta: "7 நிமிட விளக்கக்காட்சி + 3 நிமிட கேள்வி-பதில்." },
+                incharge: "M. NAVEEN",
+                domains: { en: "UG & PG Categories • Choose one topic from the five organizer-provided themes.", ta: "UG & PG பிரிவுகள் • வழங்கப்படும் 5 தலைப்புகளில் ஒன்றைத் தேர்வு செய்ய வேண்டும்." },
+                rounds: { en: "7 Minutes Presentation + Maximum 3 Minutes Q&A (10 Minutes Total) • Submission Deadline: 18 December 2026.", ta: "7 நிமிட விளக்கக்காட்சி + 3 நிமிட கேள்வி-பதில் (மொத்தம் 10 நிமிடங்கள்) • கடைசி தேதி: 18 டிசம்பர் 2026." },
                 rubric: [
-                    { crit: { en: "Technical Content & Originality", ta: "தொழில்நுட்ப தரம்" }, weight: "40%" },
-                    { crit: { en: "Presentation & Visual Clarity", ta: "விளக்கக்காட்சி திறன்" }, weight: "35%" },
-                    { crit: { en: "Jury Q&A Defense", ta: "கேள்வி-பதில் திறன்" }, weight: "25%" }
+                    { crit: { en: "Technical Depth & Originality", ta: "தொழில்நுட்ப ஆழம் & புதுமை" }, weight: "40%" },
+                    { crit: { en: "AI Content & Disclosure Compliance", ta: "AI பயன்பாடு & வெளிப்படைத்தன்மை" }, weight: "35%" },
+                    { crit: { en: "Presentation & Jury Q&A", ta: "விளக்கக்காட்சி & கேள்வி-பதில்" }, weight: "25%" }
                 ],
-                rules: { en: "• Bring slides in PPTX/PDF format on USB drive.<br>• Plagiarism must be below 20%.", ta: "• PPTX/PDF வடிவில் கொண்டு வர வேண்டும்.<br>• நகல் (Plagiarism) 20%-க்கு கீழ் இருக்க வேண்டும்." }
+                rules: {
+                    en: `<div class="modal-rules-box">
+                        <div class="modal-rule-group"><div class="modal-rule-heading">1. General Rules &amp; Categories</div><ul class="modal-rule-list"><li>Open to both Undergraduate (UG) and Postgraduate (PG) students in their respective categories.</li><li>Each team must consist of exactly <strong>2 members</strong>; both must participate in the presentation.</li><li>Choose one topic matching the 5 themes provided by organizers (changes require prior approval).</li><li>Maintain discipline and originality; follow coordinators’ instructions.</li></ul></div>
+                        <div class="modal-rule-group"><div class="modal-rule-heading">2. Presentation &amp; AI Disclosure Guidelines</div><ul class="modal-rule-list"><li><strong>8 to 10 slides</strong> in English (<strong>PPT / PPTX</strong> format only).</li><li>Using AI tools for both content creation and slide design is <strong>COMPULSORY</strong> (any AI tool allowed; fully manual or downloaded PPTs are prohibited).</li><li>Include a separate <strong>AI Disclosure Slide</strong> immediately before the Thank You slide listing: AI tools used, reasons &amp; purpose, actual prompts used, AI contributions &amp; limitations, verification methods, and participants' own contributions.</li><li>Submit a <strong>separate prompt document</strong> along with the PPT/PPTX before <strong>18 December 2026</strong>, and bring a USB backup.</li></ul></div>
+                        <div class="modal-rule-group"><div class="modal-rule-heading">3. Time Limit &amp; Disqualification</div><ul class="modal-rule-list"><li>Presentation: <strong>7 mins</strong> | Q&amp;A: <strong>Max 3 mins</strong> | Total: <strong>10 mins</strong>.</li><li>Not using AI, missing the AI Disclosure Slide or prompt doc, fake prompts, or plagiarism will lead to disqualification. Judges' decision is final.</li></ul></div>
+                    </div>`,
+                    ta: `<div class="modal-rules-box">
+                        <div class="modal-rule-group"><div class="modal-rule-heading">பொது விதிமுறைகள் &amp; AI வழிகாட்டுதல்</div><ul class="modal-rule-list"><li>UG மற்றும் PG மாணவர்கள் தனித்தனி பிரிவுகளில் பங்கேற்கலாம் (அணிக்கு 2 நபர்கள்).</li><li>8 முதல் 10 ஸ்லைடுகள் (ஆங்கிலம், PPT/PPTX). உள்ளடக்கம் மற்றும் வடிவமைப்பிற்கு AI கருவிகள் கட்டாயம்.</li><li>நன்றி ஸ்லைடுக்கு முன் <strong>AI Disclosure Slide</strong> மற்றும் தனி Prompt ஆவணம் 18 டிசம்பர் 2026க்குள் சமர்ப்பிக்க வேண்டும்.</li><li>நேரம்: 7 நிமிடம் விளக்கக்காட்சி + 3 நிமிடம் கேள்வி-பதில்.</li></ul></div>
+                    </div>`
+                }
             },
             e2: {
                 icon: "",
-                title: { en: "2. Prompt Engineering", ta: "2. Prompt Engineering" },
-                tagline: { en: "AI Video Creation & AI Website Creation via prompt engineering", ta: "AI வீடியோ & இணையதள உருவாக்கம்" },
+                title: { en: "2. Prompt Engineering (PROMPTX)", ta: "2. Prompt Engineering (PROMPTX)" },
+                tagline: { en: "The AI Prompt Engineering Challenge • In-Charge: APSERNA BANU", ta: "The AI Prompt Engineering Challenge • பொறுப்பாளர்: APSERNA BANU" },
                 category: { en: "Technical • Gen AI", ta: "தொழில்நுட்பம் • AI" },
                 timing: { en: "Morning (10:45 AM – 01:00 PM)", ta: "காலை (10:45 AM – 01:00 PM)" },
-                teamSize: { en: "Individual / Max 2 Members", ta: "தனிநபர் / 2 நபர்கள்" },
+                teamSize: { en: "Individual (Rs. 200 / head)", ta: "தனிநபர் (₹200 / நபர்)" },
                 venue: { en: "II MCA Classroom", ta: "II MCA Classroom" },
-                domains: { en: "Prompt architecture, generative AI video storytelling, and AI-assisted web design.", ta: "AI வீடியோ மற்றும் இணையதள உருவாக்கம்." },
-                rounds: { en: "Level 1: AI Video Creation • Level 2: AI Website Creation based on on-spot theme.", ta: "சுற்று 1: AI வீடியோ • சுற்று 2: AI இணையதளம்." },
+                incharge: "APSERNA BANU",
+                domains: { en: "UG & PG Students • ChatGPT, Google Gemini & Claude using English, Thanglish, or both.", ta: "UG & PG மாணவர்கள் • ChatGPT, Gemini, Claude (ஆங்கிலம் / தங்கிலீஷ்)." },
+                rounds: { en: "On-spot AI Prompting Challenges • Submissions sent to Interfacepromptengineering@gmail.com.", ta: "நேரடி AI பிராம்ட் சவால்கள் • சமர்ப்பிப்பு: Interfacepromptengineering@gmail.com." },
                 rubric: [
-                    { crit: { en: "Prompt Engineering Precision", ta: "பிராம்ட் துல்லியம்" }, weight: "40%" },
-                    { crit: { en: "Output Aesthetics & Functionality", ta: "வடிவமைப்பு & செயல்பாடு" }, weight: "40%" },
-                    { crit: { en: "Theme Relevance", ta: "கருப்பொருள் பொருத்தம்" }, weight: "20%" }
+                    { crit: { en: "Prompt Precision & Creativity", ta: "பிராம்ட் துல்லியம்" }, weight: "40%" },
+                    { crit: { en: "Output Quality & Aesthetics", ta: "வெளியீட்டுத் தரம்" }, weight: "40%" },
+                    { crit: { en: "Rule Compliance & Speed", ta: "விதிமுறை & வேகம்" }, weight: "20%" }
                 ],
-                rules: { en: "• Topics will be provided on-spot.<br>• Prompts must be documented for jury verification.", ta: "• தலைப்புகள் இடத்திலேயே வழங்கப்படும்." }
+                rules: {
+                    en: `<div class="modal-rules-box">
+                        <div class="modal-rule-group"><div class="modal-rule-heading">PROMPTX Rules &amp; Requirements</div><ul class="modal-rule-list"><li>Open to UG and PG students (individual registration, Rs. 200 per participant).</li><li>Participants must bring their <strong>own laptops</strong> and arrange their <strong>own internet connection</strong>.</li><li>Must have access to AI tools such as <strong>ChatGPT, Google Gemini, and Claude</strong> through their own accounts.</li><li>English, Thanglish, or a combination of both languages is permitted.</li><li>All prompts and AI outputs must be created during the competition — pre-prepared prompts and previously generated images are not allowed.</li><li>All submissions must be sent to <strong>Interfacepromptengineering@gmail.com</strong> from the same email ID provided during registration within the allotted time.</li><li>Detailed round instructions will be explained at the venue. Judges' decision is final.</li></ul></div>
+                    </div>`,
+                    ta: `<div class="modal-rules-box">
+                        <div class="modal-rule-group"><div class="modal-rule-heading">PROMPTX விதிமுறைகள்</div><ul class="modal-rule-list"><li>UG &amp; PG மாணவர்கள் தனிநபராக பங்கேற்கலாம். சொந்த லேப்டாப் மற்றும் இணைய வசதி கொண்டு வர வேண்டும்.</li><li>ChatGPT, Gemini, Claude கணக்குகள் இருக்க வேண்டும். ஆங்கிலம் அல்லது தங்கிலீஷ் பயன்படுத்தலாம்.</li><li>அனைத்து சமர்ப்பிப்புகளும் <strong>Interfacepromptengineering@gmail.com</strong> என்ற முகவரிக்கு பதிவு செய்த மின்னஞ்சலில் இருந்து அனுப்பப்பட வேண்டும்.</li></ul></div>
+                    </div>`
+                }
             },
             e3: {
                 icon: "",
-                title: { en: "3. Debugging", ta: "3. Debugging" },
-                tagline: { en: "Identify and resolve programming bugs under time pressure", ta: "குறிப்பிட்ட நேரத்தில் நிரலாக்கப் பிழைகளைத் திருத்துதல்" },
+                title: { en: "3. Debugging (BUG BUSTERS)", ta: "3. Debugging (BUG BUSTERS)" },
+                tagline: { en: "Prelims MCQ & Live Lab Debugging • In-Charge: TAMILVANAN V", ta: "Prelims MCQ & Live Debugging • பொறுப்பாளர்: TAMILVANAN V" },
                 category: { en: "Technical • Code Debug", ta: "தொழில்நுட்பம் • கோடிங்" },
                 timing: { en: "Morning (10:45 AM – 01:00 PM)", ta: "காலை (10:45 AM – 01:00 PM)" },
-                teamSize: { en: "Individual Participation", ta: "தனிநபர் பங்கேற்பு" },
+                teamSize: { en: "2 Members / Team (UG Only)", ta: "2 நபர்கள் / அணி (UG மட்டும்)" },
                 venue: { en: "Lab II", ta: "Lab II" },
-                domains: { en: "C, C++, Java, and Python syntax, logic, and runtime debugging.", ta: "C, C++, Java மற்றும் Python பிழை திருத்தம்." },
-                rounds: { en: "Prelims (Dry-run MCQ) followed by Live System Debugging Finals.", ta: "முதல் சுற்று MCQ + இறுதி நேரடி கணினி பிழை திருத்தம்." },
+                incharge: "TAMILVANAN V",
+                domains: { en: "Undergraduate (UG) students only • Programming concepts, error identification, and live code debugging.", ta: "UG மாணவர்கள் மட்டும் • நிரலாக்கப் பிழை கண்டறிதல் மற்றும் திருத்தம்." },
+                rounds: { en: "Prelims: 15 MCQs (30 mins, Top 5 teams qualify) • Mains: Live Computer Lab Debugging.", ta: "முதல் சுற்று: 15 MCQ (30 நிமிடம், முதல் 5 அணிகள்) • இறுதி: நேரடி கணினி ஆய்வகப் போட்டி." },
                 rubric: [
-                    { crit: { en: "Accuracy & Edge-Case Output", ta: "துல்லியம் & வெளியீடு" }, weight: "50%" },
-                    { crit: { en: "Logic Optimization", ta: "தர்க்கத் திறன்" }, weight: "30%" },
-                    { crit: { en: "Completion Speed", ta: "வேகம்" }, weight: "20%" }
+                    { crit: { en: "Accuracy & Successful Execution", ta: "துல்லியம் & சரியான வெளியீடு" }, weight: "60%" },
+                    { crit: { en: "Debugging Speed & Logic", ta: "வேகம் & தர்க்கம்" }, weight: "40%" }
                 ],
-                rules: { en: "• Internet/AI tools are strictly prohibited during debugging.", ta: "• இணையம் மற்றும் AI கருவிகள் பயன்படுத்த அனுமதியில்லை." }
+                rules: {
+                    en: `<div class="modal-rules-box">
+                        <div class="modal-rule-group"><div class="modal-rule-heading">1. Eligibility &amp; Rounds</div><ul class="modal-rule-list"><li><strong>Only Undergraduate (UG) students</strong> are eligible; exactly <strong>2 members per team</strong> under the same team name.</li><li><strong>Preliminary Round (30 mins):</strong> 15 MCQs covering programming concepts, error identification &amp; code output. Both members may discuss; 1 answer sheet per team. Top 5 teams qualify.</li><li><strong>Mains Round (Live Debugging):</strong> Conducted in the computer lab for top 5 teams; identify, correct, and execute programs on provided systems.</li></ul></div>
+                        <div class="modal-rule-group"><div class="modal-rule-heading">2. General Rules</div><ul class="modal-rule-list"><li>Mobile phones, smartwatches, internet access, and AI tools are <strong>strictly prohibited</strong>.</li><li>Only systems/software provided by organizers may be used; no external assistance. Judges' decision is final.</li></ul></div>
+                    </div>`,
+                    ta: `<div class="modal-rules-box">
+                        <div class="modal-rule-group"><div class="modal-rule-heading">BUG BUSTERS விதிமுறைகள்</div><ul class="modal-rule-list"><li>UG மாணவர்கள் மட்டும் (அணிக்கு 2 நபர்கள்).</li><li>முதல் சுற்று: 15 MCQ கேள்விகள் (30 நிமிடங்கள், முதல் 5 அணிகள் இறுதிக்குத் தகுதி).</li><li>மொபைல், ஸ்மார்ட்வாட்ச், இணையம் மற்றும் AI கருவிகள் முற்றிலும் தடைசெய்யப்பட்டுள்ளன.</li></ul></div>
+                    </div>`
+                }
             },
             e4: {
                 icon: "",
-                title: { en: "4. Quiz", ta: "4. Quiz" },
-                tagline: { en: "Technical quiz and visual ConnectIQ battle", ta: "தொழில்நுட்ப வினாடி வினா & ConnectIQ" },
+                title: { en: "4. Quiz (BRAINBYTE)", ta: "4. Quiz (BRAINBYTE)" },
+                tagline: { en: "The Ultimate Quiz & Connection Challenge • In-Charge: JAGANATH", ta: "The Ultimate Quiz & Connection Challenge • பொறுப்பாளர்: JAGANATH" },
                 category: { en: "Technical • Quiz", ta: "தொழில்நுட்பம் • வினாடி வினா" },
                 timing: { en: "Morning (10:45 AM – 01:00 PM)", ta: "காலை (10:45 AM – 01:00 PM)" },
-                teamSize: { en: "2 Members per Team", ta: "அணிக்கு 2 நபர்கள்" },
+                teamSize: { en: "2 Members / Team", ta: "2 நபர்கள் / அணி" },
                 venue: { en: "II BSc.CS Classroom", ta: "II BSc.CS Classroom" },
-                domains: { en: "CS Fundamentals, Programming, AI, Cybersecurity & Tech Logo/Image Connections.", ta: "கணினி அடிப்படைகள், AI & காட்சிப் புதிர்." },
-                rounds: { en: "Round 1: Tech Quiz • Round 2: ConnectIQ Visual Clues.", ta: "சுற்று 1: டெக் வினாடி வினா • சுற்று 2: ConnectIQ." },
+                incharge: "JAGANATH",
+                domains: { en: "Technical Quiz & Connection Challenges across computer science and technology.", ta: "தொழில்நுட்ப வினாடி வினா & கனெக்ஷன் சுற்றுகள்." },
+                rounds: { en: "Prelims: Individual 15-question test (30 mins, combined team score, Top 5) • Mains: 5 Rounds.", ta: "முதல் சுற்று: தனிநபர் 15 கேள்விகள் (30 நிமிடம், முதல் 5 அணிகள்) • இறுதி: 5 சுற்றுகள்." },
                 rubric: [
-                    { crit: { en: "Technical Accuracy", ta: "துல்லியம்" }, weight: "50%" },
-                    { crit: { en: "Speed & Buzzer Response", ta: "வேகம்" }, weight: "50%" }
+                    { crit: { en: "Mains Overall Score", ta: "இறுதிச் சுற்று மதிப்பெண்கள்" }, weight: "70%" },
+                    { crit: { en: "Completion Time Tie-Breaker", ta: "வேகம் (Tie-Breaker)" }, weight: "30%" }
                 ],
-                rules: { en: "• Electronic gadgets are prohibited inside the quiz room.", ta: "• மின்னணு சாதனங்கள் அனுமதிக்கப்படாது." }
+                rules: {
+                    en: `<div class="modal-rules-box">
+                        <div class="modal-rule-group"><div class="modal-rule-heading">1. Team &amp; Preliminary Round</div><ul class="modal-rule-list"><li>Exactly <strong>2 members per team</strong> registered under the same team name (no helpers).</li><li><strong>Preliminary Round (30 mins):</strong> Each member gets a separate 15-question paper and must answer <strong>independently</strong> (no teammate discussion). Combined scores decide the top 5 teams (tie-breaker: shortest time).</li></ul></div>
+                        <div class="modal-rule-group"><div class="modal-rule-heading">2. Mains &amp; General Rules</div><ul class="modal-rule-list"><li>Top 5 teams compete across <strong>5 Mains rounds</strong>; teammates may discuss where permitted.</li><li>Mobile phones, smartwatches, electronic devices, and audience hints are strictly prohibited. Decision of quizmaster &amp; organizers is final.</li></ul></div>
+                    </div>`,
+                    ta: `<div class="modal-rules-box">
+                        <div class="modal-rule-group"><div class="modal-rule-heading">BRAINBYTE விதிமுறைகள்</div><ul class="modal-rule-list"><li>அணிக்கு 2 நபர்கள். முதல் சுற்றில் இருவரும் தனித்தனியாக 15 கேள்விகளுக்கு விடையளிக்க வேண்டும் (30 நிமிடங்கள், விவாதம் அனுமதியில்லை).</li><li>மொத்த மதிப்பெண் அடிப்படையில் முதல் 5 அணிகள் 5 இறுதிச் சுற்றுகளுக்குத் தகுதி பெறும். மின்னணு சாதனங்கள் தடை.</li></ul></div>
+                    </div>`
+                }
             },
             e5: {
                 icon: "",
-                title: { en: "5. Hardware (IoT) & Software-only Hackathon", ta: "5. Hardware (IoT) & Software-only Hackathon" },
-                tagline: { en: "Working IoT hardware prototypes or interactive software solutions", ta: "IoT ஹார்டுவேர் அல்லது சாஃப்ட்வேர் முன்மாதிரி உருவாக்கம்" },
+                title: { en: "5. Hardware (IoT) & Software-only Hackathon (TECHFUSION)", ta: "5. Hardware (IoT) & Software Hackathon (TECHFUSION)" },
+                tagline: { en: "Software Hackathon & IoT Hardware Track • In-Charge: GURU PRAKASH A", ta: "TECHFUSION • பொறுப்பாளர்: GURU PRAKASH A" },
                 category: { en: "Technical • Hackathon", ta: "தொழில்நுட்பம் • ஹேக்கத்தான்" },
                 timing: { en: "Morning (10:45 AM – 01:00 PM)", ta: "காலை (10:45 AM – 01:00 PM)" },
-                teamSize: { en: "Max 3 Members / Team", ta: "அதிகபட்சம் 3 நபர்கள்" },
+                teamSize: { en: "SW: Max 4 | HW: Max 2", ta: "SW: அதிகபட்சம் 4 | HW: 2" },
                 venue: { en: "I B.Sc. CS Classroom", ta: "I B.Sc. CS Classroom" },
-                domains: { en: "Track A: Arduino/ESP32/Sensors IoT Hardware • Track B: Web/Flutter/Figma Software Prototype.", ta: "IoT ஹார்டுவேர் அல்லது Web/Flutter/Figma சாஃப்ட்வேர்." },
-                rounds: { en: "Live Build & Demonstration to Technical Jury.", ta: "நேரடி உருவாக்கம் & நடுவர் மதிப்பீடு." },
+                incharge: "GURU PRAKASH A",
+                domains: { en: "Software Hackathon (on-spot problem, 1h 30m) OR Hardware Hackathon (working IoT model + PPT).", ta: "Software Hackathon (1.30 மணி நேரம்) அல்லது Hardware IoT மாதிரி (15 நிமிடம்)." },
+                rounds: { en: "SW: 1 hr 30 mins live build & demo • HW: 15 mins working model demo + PPT + Q&A.", ta: "SW: 1 மணி 30 நிமிடம் • HW: 15 நிமிடம் நேரடி விளக்கம் & கேள்வி-பதில்." },
                 rubric: [
-                    { crit: { en: "Working Functionality", ta: "செயல்பாடு" }, weight: "45%" },
-                    { crit: { en: "Innovation & UI/Circuit Design", ta: "புதுமை & வடிவமைப்பு" }, weight: "35%" },
-                    { crit: { en: "Problem Impact", ta: "பயன்பாட்டுத் திறன்" }, weight: "20%" }
+                    { crit: { en: "Working Solution / Prototype", ta: "செயல்பாடு & முன்மாதிரி" }, weight: "50%" },
+                    { crit: { en: "Innovation & Code / Circuit Quality", ta: "புதுமை & வடிவமைப்பு" }, weight: "30%" },
+                    { crit: { en: "Demo & Jury Q&A", ta: "விளக்கம் & கேள்வி-பதில்" }, weight: "20%" }
                 ],
-                rules: { en: "• Bring your own laptops, IoT boards/sensors, and extension cords if needed.", ta: "• லேப்டாப் மற்றும் IoT உபகரணங்களை எடுத்து வரவும்." }
+                rules: {
+                    en: `<div class="modal-rules-box">
+                        <div class="modal-rule-group"><div class="modal-rule-heading">1. Software Hackathon</div><ul class="modal-rule-list"><li>Max <strong>4 members</strong> per team (all from same college, present throughout).</li><li>Problem statement announced <strong>on the spot</strong>; time limit: <strong>1 hour 30 minutes</strong>.</li><li>Submit source code + working demo before deadline (no pre-developed projects or copied code).</li></ul></div>
+                        <div class="modal-rule-group"><div class="modal-rule-heading">2. Hardware Hackathon &amp; General Rules</div><ul class="modal-rule-list"><li>Max <strong>2 members</strong> per team; bring your own working IoT hardware model, power supplies, accessories &amp; PPT on pen drive (<strong>15 mins</strong> demo + Q&amp;A).</li><li>Carry valid college ID card; internet facility will not be provided by organizers. Judges' decision is final.</li></ul></div>
+                    </div>`,
+                    ta: `<div class="modal-rules-box">
+                        <div class="modal-rule-group"><div class="modal-rule-heading">TECHFUSION விதிமுறைகள்</div><ul class="modal-rule-list"><li><strong>Software Hackathon:</strong> அதிகபட்சம் 4 நபர்கள் (ஒரே கல்லூரி), 1 மணி 30 நிமிடங்கள், இடத்திலேயே தலைப்பு.</li><li><strong>Hardware Hackathon:</strong> அதிகபட்சம் 2 நபர்கள், சொந்த IoT மாதிரி &amp; PPT (Pen Drive) கொண்டு வர வேண்டும் (15 நிமிடம்).</li><li>இணைய வசதி ஏற்பாட்டாளர்களால் வழங்கப்படாது; கல்லூரி அடையாள அட்டை கட்டாயம்.</li></ul></div>
+                    </div>`
+                }
             },
             e6: {
                 icon: "",
-                title: { en: "6. My Idea", ta: "6. My Idea" },
-                tagline: { en: "Present innovative ideas addressing real-world challenges", ta: "புதுமை தீர்வு சிந்தனை விளக்கக்காட்சி" },
+                title: { en: "6. My Idea (IDEA SPARK)", ta: "6. My Idea (IDEA SPARK)" },
+                tagline: { en: "Real-World Idea Writing & Verbal Pitch • In-Charge: AKASH S", ta: "IDEA SPARK • பொறுப்பாளர்: AKASH S" },
                 category: { en: "Technical • Ideation", ta: "தொழில்நுட்பம் • புதுமை யோசனை" },
                 timing: { en: "Morning (10:45 AM – 01:00 PM)", ta: "காலை (10:45 AM – 01:00 PM)" },
-                teamSize: { en: "1 – 2 Members / Team", ta: "1 – 2 நபர்கள்" },
+                teamSize: { en: "1 – 2 Members / Team", ta: "1 – 2 நபர்கள் / அணி" },
                 venue: { en: "III BSc.CS Classroom", ta: "III BSc.CS Classroom" },
-                domains: { en: "Smart Campus, Agritech, Healthcare AI, FinTech & Social Sustainability.", ta: "Smart Campus, சுகாதார AI, விவசாய தொழில்நுட்பம்." },
-                rounds: { en: "5-minute pitch deck presentation + 3-minute jury Q&A.", ta: "5 நிமிட விளக்கக்காட்சி + 3 நிமிட கேள்வி-பதில்." },
+                incharge: "AKASH S",
+                domains: { en: "Innovative ideas solving real-world problems with originality and clarity.", ta: "நடைமுறை சிக்கல்களுக்கான புதுமையான தீர்வுகள்." },
+                rounds: { en: "2 Rounds — Idea writing on provided paper + verbal explanation & Q&A in each round.", ta: "2 சுற்றுகள் — வழங்கப்படும் தாளில் எழுதுதல் + வாய்மொழி விளக்கம் & கேள்வி-பதில்." },
                 rubric: [
-                    { crit: { en: "Originality & Creativity", ta: "புதுமை" }, weight: "40%" },
-                    { crit: { en: "Feasibility & Scalability", ta: "செயல்படுத்தும் சாத்தியம்" }, weight: "35%" },
-                    { crit: { en: "Pitch Delivery", ta: "விளக்கக்காட்சி" }, weight: "25%" }
+                    { crit: { en: "Creativity & Originality", ta: "படைப்பாற்றல் & புதுமை" }, weight: "40%" },
+                    { crit: { en: "Problem & Solution Clarity", ta: "தீர்வுத் தெளிவு" }, weight: "35%" },
+                    { crit: { en: "Verbal Pitch & Q&A", ta: "விளக்கக்காட்சி & கேள்வி-பதில்" }, weight: "25%" }
                 ],
-                rules: { en: "• Working model is optional; clear concept slides are required.", ta: "• மாதிரி (Prototype) விருப்பத்திற்குரியது." }
+                rules: {
+                    en: `<div class="modal-rules-box">
+                        <div class="modal-rule-group"><div class="modal-rule-heading">IDEA SPARK Rules &amp; Rounds</div><ul class="modal-rule-list"><li>Report on time and present original ideas focused on solving real-world problems (copying or outside help prohibited).</li><li><strong>2 Rounds total:</strong> Paper will be provided to write ideas and solutions, followed by verbal explanation to judges and a Q&amp;A session in each round.</li><li>Evaluated on creativity, originality, and clarity of problem &amp; proposed solution. Judges' decision is final.</li></ul></div>
+                    </div>`,
+                    ta: `<div class="modal-rules-box">
+                        <div class="modal-rule-group"><div class="modal-rule-heading">IDEA SPARK விதிமுறைகள்</div><ul class="modal-rule-list"><li>மொத்தம் 2 சுற்றுகள். வழங்கப்படும் தாளில் உங்கள் புதுமையான தீர்வை எழுதி நடுவர்களிடம் விளக்க வேண்டும்.</li><li>சொந்த யோசனை மட்டுமே அனுமதிக்கப்படும்; நகலெடுப்பது தடை. நடுவர்களின் தீர்ப்பே இறுதியானது.</li></ul></div>
+                    </div>`
+                }
             },
             e7: {
                 icon: "",
-                title: { en: "7. Technical and Fun", ta: "7. Technical and Fun" },
-                tagline: { en: "Whisper challenge and technical dumb charades", ta: "விஸ்பர் சேலஞ்ச் & டெக் சைகை விளையாட்டு" },
+                title: { en: "7. Technical and Fun (RJ GODER)", ta: "7. Technical and Fun (RJ GODER)" },
+                tagline: { en: "Whisper Challenge & Dumb Charades • In-Charge: REVATHI M", ta: "RJ GODER • பொறுப்பாளர்: REVATHI M" },
                 category: { en: "Non-Technical • Fun & Synergy", ta: "தொழில்நுட்பம் அல்லாத போட்டி" },
                 timing: { en: "Morning (10:45 AM – 01:00 PM)", ta: "காலை (10:45 AM – 01:00 PM)" },
-                teamSize: { en: "2 Members per Team", ta: "அணிக்கு 2 நபர்கள்" },
+                teamSize: { en: "Exactly 2 Members / Team", ta: "சரியாக 2 நபர்கள் / அணி" },
                 venue: { en: "I MCA Classroom", ta: "I MCA Classroom" },
-                domains: { en: "Silent lip-reading, non-verbal gestures, and technical vocabulary guessing.", ta: "சைகை மொழி & தொழில்நுட்ப வார்த்தை கணிப்பு." },
-                rounds: { en: "Round 1: Whisper Challenge • Round 2: Tech Dumb Charades.", ta: "சுற்று 1: விஸ்பர் சேலஞ்ச் • சுற்று 2: டெக் டம்ப்சரேட்ஸ்." },
+                incharge: "REVATHI M",
+                domains: { en: "Team coordination, silent gestures, and Dumb Charades without verbal/written clues.", ta: "குழு ஒருங்கிணைப்பு மற்றும் சைகை விளையாட்டுகள்." },
+                rounds: { en: "Team Synergy & Dumb Charades Rounds.", ta: "குழு சைகை & டம்ப்சரேட்ஸ் சுற்றுகள்." },
                 rubric: [
                     { crit: { en: "Correct Guesses & Speed", ta: "சரியான விடைகள் & வேகம்" }, weight: "60%" },
-                    { crit: { en: "Team Coordination", ta: "குழு ஒருங்கிணைப்பு" }, weight: "40%" }
+                    { crit: { en: "Rule Discipline & Synergy", ta: "ஒழுங்கு & ஒருங்கிணைப்பு" }, weight: "40%" }
                 ],
-                rules: { en: "• Zero lip-movement or spoken hints during Dumb Charades.", ta: "• சைகை சுற்றில் பேசக் கூடாது." }
+                rules: {
+                    en: `<div class="modal-rules-box">
+                        <div class="modal-rule-group"><div class="modal-rule-heading">RJ GODER Rules &amp; Team Formation</div><ul class="modal-rule-list"><li>Each team must consist of <strong>exactly 2 members</strong> (no outside helpers or audience hints).</li><li>Mobile phones, smartwatches, and electronic devices must not be used.</li><li><strong>Speaking, whispering, writing, or spelling clues are strictly NOT allowed</strong> during Dumb Charades rounds.</li><li>Offensive or disrespectful words/actions are strictly prohibited. Coordinators' &amp; judges' decision is final.</li></ul></div>
+                    </div>`,
+                    ta: `<div class="modal-rules-box">
+                        <div class="modal-rule-group"><div class="modal-rule-heading">RJ GODER விதிமுறைகள்</div><ul class="modal-rule-list"><li>ஒவ்வொரு அணியிலும் சரியாக 2 நபர்கள் இருக்க வேண்டும்.</li><li>டம்ப்சரேட்ஸ் சுற்றில் பேசுதல், கிசுகிசுத்தல், எழுதுதல் முற்றிலும் தடை.</li><li>மொபைல் மற்றும் ஸ்மார்ட்வாட்ச் பயன்படுத்தக் கூடாது.</li></ul></div>
+                    </div>`
+                }
             },
             e8: {
                 icon: "",
-                title: { en: "8. E-Waste", ta: "8. E-Waste" },
-                tagline: { en: "Build useful & creative products from electronic waste", ta: "மின்னணு கழிவுகளில் இருந்து பயனுள்ள பொருட்கள் உருவாக்கம்" },
+                title: { en: "8. E-Waste (RETECH REVOLUTION)", ta: "8. E-Waste (RETECH REVOLUTION)" },
+                tagline: { en: "E-Waste Innovation Model • In-Charge: S. VIJAY PRATHAP", ta: "RETECH REVOLUTION • பொறுப்பாளர்: S. VIJAY PRATHAP" },
                 category: { en: "Non-Technical • Eco Innovation", ta: "தொழில்நுட்பம் அல்லாத போட்டி" },
                 timing: { en: "Morning (10:45 AM – 01:00 PM)", ta: "காலை (10:45 AM – 01:00 PM)" },
-                teamSize: { en: "1 – 2 Members / Team", ta: "1 – 2 நபர்கள்" },
+                teamSize: { en: "Exactly 2 Members / Team", ta: "சரியாக 2 நபர்கள் / அணி" },
                 venue: { en: "Multipurpose Auditorium", ta: "Multipurpose Auditorium" },
-                domains: { en: "Upcycling discarded PCBs, cables, casings, and safe e-waste into working or artistic models.", ta: "பழைய மின்னணு கழிவுகளை மறுசுழற்சி செய்தல்." },
-                rounds: { en: "On-site Model Assembly & Jury Exhibition.", ta: "நேரடி உருவாக்கம் & கண்காட்சி." },
+                incharge: "S. VIJAY PRATHAP",
+                domains: { en: "Original decorative, scientific, or innovative models built with at least 70% E-waste materials.", ta: "குறைந்தது 70% மின்னணு கழிவுகளைக் கொண்டு உருவாக்கப்பட்ட மாதிரிகள்." },
+                rounds: { en: "Model Exhibition & Maximum 5-Minute Team Presentation.", ta: "மாதிரி கண்காட்சி & அதிகபட்சம் 5 நிமிட விளக்கம்." },
                 rubric: [
-                    { crit: { en: "Creativity & Utility", ta: "பயன்பாடு & படைப்பாற்றல்" }, weight: "50%" },
-                    { crit: { en: "Sustainability & Presentation", ta: "சுற்றுச்சூழல் தாக்கம்" }, weight: "50%" }
+                    { crit: { en: "Creativity & 70%+ E-Waste Use", ta: "படைப்பாற்றல் & 70%+ E-Waste" }, weight: "50%" },
+                    { crit: { en: "Utility, Safety & Presentation", ta: "பயன்பாடு, பாதுகாப்பு & விளக்கம்" }, weight: "50%" }
                 ],
-                rules: { en: "• Avoid hazardous batteries or broken CRT glass.", ta: "• ஆபத்தான பேட்டரிகள் மற்றும் கண்ணாடிகளை தவிர்க்கவும்." }
+                rules: {
+                    en: `<div class="modal-rules-box">
+                        <div class="modal-rule-group"><div class="modal-rule-heading">Project &amp; Safety Rules</div><ul class="modal-rule-list"><li>Exactly <strong>2 members per team</strong>; both must participate in presenting 1 original E-waste project (decorative, scientific, or innovative).</li><li>At least <strong>70% of the project must use E-waste</strong> (old keyboards, mouse, cables, circuit boards, etc.).</li><li>Maximum <strong>5 minutes</strong> per team to explain the project; bring your own materials.</li><li><strong>Safety:</strong> Only safe and disconnected E-waste allowed — damaged batteries, exposed wires, and hazardous components are strictly prohibited. Do not dismantle components during the event.</li></ul></div>
+                    </div>`,
+                    ta: `<div class="modal-rules-box">
+                        <div class="modal-rule-group"><div class="modal-rule-heading">RETECH REVOLUTION விதிமுறைகள்</div><ul class="modal-rule-list"><li>அணிக்கு 2 நபர்கள்; குறைந்தது 70% மின்னணு கழிவுகளைக் கொண்டு 1 சொந்த மாதிரியைக் கொண்டு வர வேண்டும்.</li><li>விளக்க நேரம்: அதிகபட்சம் 5 நிமிடங்கள்.</li><li>பாதுகாப்பற்ற பேட்டரிகள் மற்றும் திறந்த வயர்கள் முற்றிலும் தடை.</li></ul></div>
+                    </div>`
+                }
             },
             e9: {
                 icon: "",
-                title: { en: "9. As You Like It", ta: "9. As You Like It" },
-                tagline: { en: "Afternoon open-stage talent showcase followed by Prize Distribution", ta: "மதிய நேர திறமை மேடை & பரிசு வழங்கும் விழா" },
+                title: { en: "9. As You Like It (CULTURAL EVENTS)", ta: "9. As You Like It (CULTURAL EVENTS)" },
+                tagline: { en: "Afternoon Cultural Stage • In-Charge: DHANASHREE", ta: "மதிய கலாச்சார மேடை • பொறுப்பாளர்: DHANASHREE" },
                 category: { en: "Non-Technical • Afternoon Stage", ta: "மதியம் • தனித்திறமை மேடை" },
                 timing: { en: "Afternoon (02:00 PM – 03:45 PM)", ta: "மதியம் (02:00 PM – 03:45 PM)" },
-                teamSize: { en: "Individual or Group (Max 4)", ta: "தனிநபர் / குழு (அதிகபட்சம் 4)" },
+                teamSize: { en: "1 to 8 Members (by category)", ta: "1 முதல் 8 நபர்கள் (பிரிவுக்கேற்ப)" },
                 venue: { en: "Open Auditorium", ta: "Open Auditorium" },
-                domains: { en: "Singing, Dancing, Mimicry, Storytelling, Poetry, Mono-Acting & Performing Arts.", ta: "பாடல், நடனம், மிமிக்ரி, கதை சொல்லல், நடிப்பு." },
-                rounds: { en: "Grand Afternoon Stage Performance followed by Valedictory & Prize Distribution.", ta: "மதிய மேடை நிகழ்ச்சி மற்றும் பரிசு வழங்கும் விழா." },
+                incharge: "DHANASHREE",
+                domains: { en: "9 Categories: Solo Dance, Group Dance, Solo Singing, Group Singing, Drama, Skit, Mime, Beatboxing & Instrumental Music.", ta: "9 பிரிவுகள்: தனி/குழு நடனம், தனி/குழு பாடல், நாடகம், ஸ்கிட், மைம், பீட்பாக்ஸ் & இசைக்கருவிகள்." },
+                rounds: { en: "Live Afternoon Stage Showcase followed by Prize Distribution.", ta: "மதிய நேரடி மேடை நிகழ்ச்சி & பரிசு வழங்கும் விழா." },
                 rubric: [
-                    { crit: { en: "Talent & Creativity", ta: "திறமை & படைப்பாற்றல்" }, weight: "50%" },
-                    { crit: { en: "Stage Presence & Audience Connect", ta: "மேடைத் திறன்" }, weight: "50%" }
+                    { crit: { en: "Performance & Talent", ta: "திறமை & செயல்பாடு" }, weight: "50%" },
+                    { crit: { en: "Expression & Time Adherence", ta: "வெளிப்பாடு & நேரக் கட்டுப்பாடு" }, weight: "50%" }
                 ],
-                rules: { en: "• 4 to 5 minutes per performance. Keep content respectful.", ta: "• 4 முதல் 5 நிமிடங்கள் வரை அனுமதி." }
+                rules: {
+                    en: `<div class="modal-rules-box">
+                        <div class="modal-rule-group"><div class="modal-rule-heading">Cultural Categories, Team Sizes &amp; Time Limits</div><ul class="modal-rule-list">
+                            <li><strong>1. Solo Dance:</strong> 1 participant • 3–4 mins (Classical, Bharatanatyam, Western, Folk, or Freestyle; own costumes/props).</li>
+                            <li><strong>2. Group Dance:</strong> 5–8 members • 4–5 mins (Classical, Western, Folk, Fusion, or Freestyle; all must participate).</li>
+                            <li><strong>3. Solo Singing:</strong> 1 participant • 3–4 mins (Tamil, English, Hindi, or any language; submit karaoke/instrumental in advance).</li>
+                            <li><strong>4. Group Singing:</strong> 2–5 members • 4–5 mins (Duet, Trio, Choir, or Group Songs; all must participate).</li>
+                            <li><strong>5. Drama:</strong> 4–8 members • 6–8 mins (Social Awareness, Historical, Comedy, or Mythology; own costumes/props).</li>
+                            <li><strong>6. Skit:</strong> 3–6 members • 4–6 mins (Comedy, College Life, Social Awareness; inappropriate language prohibited).</li>
+                            <li><strong>7. Mime:</strong> 3–6 members • 4–5 mins (No speaking/verbal communication; gestures &amp; expressions only).</li>
+                            <li><strong>8. Beatboxing:</strong> 1–2 participants • 2–3 mins (Live vocal beatboxing only; no pre-recorded audio).</li>
+                            <li><strong>9. Instrumental Music:</strong> 1–5 members • 3–5 mins (Any musical instrument; arrange own instruments).</li>
+                        </ul></div>
+                    </div>`,
+                    ta: `<div class="modal-rules-box">
+                        <div class="modal-rule-group"><div class="modal-rule-heading">கலாச்சாரப் போட்டி விதிமுறைகள்</div><ul class="modal-rule-list">
+                            <li>Solo Dance (1 நபர், 3–4 நிமிடம்) • Group Dance (5–8 நபர்கள், 4–5 நிமிடம்).</li>
+                            <li>Solo Singing (1 நபர், 3–4 நிமிடம்) • Group Singing (2–5 நபர்கள், 4–5 நிமிடம்).</li>
+                            <li>Drama (4–8, 6–8 நிமிடம்) • Skit (3–6, 4–6 நிமிடம்) • Mime (3–6, 4–5 நிமிடம்).</li>
+                            <li>Beatboxing (1–2, 2–3 நிமிடம், நேரடி மட்டும்) • Instrumental Music (1–5, 3–5 நிமிடம்).</li>
+                        </ul></div>
+                    </div>`
+                }
             }
         };
 
@@ -3960,12 +4064,13 @@ _காந்திகிராம கிராமிய நிகர்நி�
                     <span class="modal-chip">${data.timing[lang]}</span>
                     <span class="modal-chip">${data.teamSize[lang]}</span>
                     <span class="modal-chip">${data.venue[lang]}</span>
+                    ${data.incharge ? `<span class="modal-chip">In-Charge: <strong>${data.incharge}</strong></span>` : ''}
                 </div>
 
-                <div class="modal-section-title">${lang === 'ta' ? 'முக்கிய களங்கள் & பாடங்கள்:' : 'Key Domains & Focus:'}</div>
+                <div class="modal-section-title">${lang === 'ta' ? 'முக்கிய களங்கள் & பாடங்கள்:' : 'Key Focus & Eligibility:'}</div>
                 <p class="modal-body-text">${data.domains[lang]}</p>
 
-                <div class="modal-section-title">${lang === 'ta' ? 'போட்டி சுற்றுகள் மற்றும் கால அளவு:' : 'Rounds & Challenge Structure:'}</div>
+                <div class="modal-section-title">${lang === 'ta' ? 'போட்டி சுற்றுகள் மற்றும் கால அளவு:' : 'Rounds & Time Schedule:'}</div>
                 <p class="modal-body-text">${data.rounds[lang]}</p>
 
                 <div class="modal-section-title">${lang === 'ta' ? 'நடுவர் மதிப்பீட்டு அளவுகோல்:' : 'Evaluation & Scoring Rubric:'}</div>
@@ -3979,8 +4084,8 @@ _காந்திகிராம கிராமிய நிகர்நி�
                     <tbody>${rubricRows}</tbody>
                 </table>
 
-                <div class="modal-section-title">${lang === 'ta' ? 'முக்கிய விதிமுறைகள்:' : 'Official Event Rules:'}</div>
-                <p class="modal-body-text">${data.rules[lang]}</p>
+                <div class="modal-section-title">${lang === 'ta' ? 'முழு விதிமுறைகள்:' : 'Official Participant Rules & Guidelines:'}</div>
+                <div class="modal-body-text">${data.rules[lang]}</div>
 
                 <div class="modal-cta-bar">
                     <button class="btn-glow" onclick="selectEventForPass('${eventId}'); closeEventModal();">
