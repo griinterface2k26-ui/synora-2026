@@ -339,9 +339,16 @@ body{overflow-x:clip;-webkit-overflow-scrolling:touch}
 .quiz-controls-bottom{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
 .quiz-stage-anim{animation:quizSlideIn .38s cubic-bezier(.22,1,.36,1) both}
 .quiz-final-card{display:none;text-align:center;padding:1.5rem 1rem;animation:scoreCardPop .5s cubic-bezier(.22,1,.36,1) both}
-.quiz-final-ring{width:124px;height:124px;border-radius:50%;margin:0 auto 1rem;background:radial-gradient(circle, rgba(224,168,78,0.18) 0%, rgba(18,12,7,0.9) 72%);border:3px solid var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 28px rgba(224,168,78,0.28)}
-.quiz-final-score{font-size:2rem;font-weight:800;color:#fbbf24;line-height:1}
-.quiz-final-total{font-size:.78rem;color:var(--text-muted);font-family:var(--font-mono);margin-top:4px}
+.teddy-score-stage{position:relative;display:inline-flex;flex-direction:column;align-items:center;margin:0 auto 1rem;animation:teddyPopIn .65s cubic-bezier(.22,1,.36,1) both}
+.teddy-svg-wrap{width:170px;height:155px;animation:teddyBounce 2.6s ease-in-out infinite;filter:drop-shadow(0 10px 22px rgba(0,0,0,0.55))}
+.teddy-paw-wave{transform-origin:38px 88px;animation:teddyWave 1.4s ease-in-out infinite}
+.teddy-score-board{margin-top:-26px;position:relative;z-index:2;background:linear-gradient(145deg,#241911,#140d08);border:2px solid #fbbf24;border-radius:14px;padding:0.75rem 1.45rem;min-width:210px;box-shadow:0 10px 26px rgba(0,0,0,0.65),0 0 18px rgba(251,191,36,0.22)}
+.teddy-score-label{font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:#e0ba7e;font-weight:700}
+.quiz-final-score{font-size:2.15rem;font-weight:800;color:#fbbf24;line-height:1.1;display:block;margin-top:2px}
+.quiz-final-total{font-size:.8rem;color:var(--text-muted);font-family:var(--font-mono);display:block;margin-top:2px}
+@keyframes teddyPopIn{0%{opacity:0;transform:scale(0.6) translateY(24px)}65%{opacity:1;transform:scale(1.06) translateY(-4px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes teddyBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes teddyWave{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-16deg)}}
 @keyframes quizSlideIn{from{opacity:0;transform:translateY(14px) scale(0.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes quizPopCorrect{0%{transform:scale(1)}45%{transform:scale(1.03)}100%{transform:scale(1)}}
 @keyframes quizShakeWrong{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
@@ -2136,15 +2143,15 @@ body.intro-lock #fxRing{opacity:0!important}
             <div class="section-header">
                 <span class="section-tag" data-i18n="quiz_section_tag">LIVE INTERACTIVE PREVIEW</span>
                 <h2 class="section-title" data-i18n="quiz_title">Quiz <span class="gradient-text">Trivia Challenge</span></h2>
-                <p class="section-subtitle" data-i18n="quiz_sub">Test your technical prowess right now with this 3-question speed trivia teaser!</p>
+                <p class="section-subtitle" data-i18n="quiz_sub">Test your Programming &amp; AI skills with 10 randomized questions and shuffled options!</p>
             </div>
 
             <div class="quiz-arena-container">
                 <div class="quiz-card-box">
                     <div id="quizPlayStage">
                         <div class="quiz-hud-top">
-                            <span class="quiz-step-counter" id="quizStepCounter">QUESTION 1 OF 3</span>
-                            <span class="quiz-score-pill" id="quizProgressBadge">33%</span>
+                            <span class="quiz-step-counter" id="quizStepCounter">QUESTION 1 OF 10</span>
+                            <span class="quiz-score-pill" id="quizProgressBadge">10%</span>
                         </div>
                         <div class="quiz-progress-track">
                             <div class="quiz-progress-fill" id="quizProgressFill"></div>
@@ -2172,17 +2179,60 @@ body.intro-lock #fxRing{opacity:0!important}
                         </div>
                     </div>
 
-                    <!-- Final Score Card (Shown Lastly After All Questions) -->
+                    <!-- Final Cute Teddy Bear Score Card (Shown Lastly After All 10 Questions) -->
                     <div class="quiz-final-card" id="quizScoreCard">
-                        <div class="quiz-final-ring">
-                            <span class="quiz-final-score" id="quizFinalScoreVal">0</span>
-                            <span class="quiz-final-total">/ 300 PTS</span>
+                        <div class="teddy-score-stage">
+                            <div class="teddy-svg-wrap" aria-hidden="true">
+                                <svg viewBox="0 0 180 165" width="170" height="155" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Left & Right Ears -->
+                                    <circle cx="52" cy="40" r="21" fill="#c68642" stroke="#fbbf24" stroke-width="2.5"/>
+                                    <circle cx="52" cy="40" r="11" fill="#f3c68f"/>
+                                    <circle cx="128" cy="40" r="21" fill="#c68642" stroke="#fbbf24" stroke-width="2.5"/>
+                                    <circle cx="128" cy="40" r="11" fill="#f3c68f"/>
+                                    <!-- Body -->
+                                    <ellipse cx="90" cy="126" rx="40" ry="34" fill="#c68642" stroke="#fbbf24" stroke-width="2.5"/>
+                                    <ellipse cx="90" cy="128" rx="24" ry="22" fill="#f3c68f"/>
+                                    <!-- Waving Left Paw -->
+                                    <g class="teddy-paw-wave">
+                                        <ellipse cx="42" cy="96" rx="14" ry="11" transform="rotate(-28 42 96)" fill="#c68642" stroke="#fbbf24" stroke-width="2.5"/>
+                                        <circle cx="38" cy="93" r="5.5" fill="#f3c68f"/>
+                                    </g>
+                                    <!-- Right Paw Holding Board -->
+                                    <ellipse cx="136" cy="118" rx="13" ry="11" transform="rotate(20 136 118)" fill="#c68642" stroke="#fbbf24" stroke-width="2.5"/>
+                                    <!-- Head -->
+                                    <circle cx="90" cy="68" r="38" fill="#d49551" stroke="#fbbf24" stroke-width="2.5"/>
+                                    <!-- Cheeks -->
+                                    <ellipse cx="64" cy="76" rx="7" ry="4.5" fill="#f59e0b" opacity="0.45"/>
+                                    <ellipse cx="116" cy="76" rx="7" ry="4.5" fill="#f59e0b" opacity="0.45"/>
+                                    <!-- Eyes with Sparkle -->
+                                    <circle cx="74" cy="61" r="5.2" fill="#1c140e"/>
+                                    <circle cx="72.5" cy="59.2" r="1.8" fill="#ffffff"/>
+                                    <circle cx="106" cy="61" r="5.2" fill="#1c140e"/>
+                                    <circle cx="104.5" cy="59.2" r="1.8" fill="#ffffff"/>
+                                    <!-- Snout & Smile -->
+                                    <ellipse cx="90" cy="77" rx="15" ry="11.5" fill="#f7d8b0"/>
+                                    <ellipse cx="90" cy="73" rx="5.5" ry="4" fill="#2c1810"/>
+                                    <path d="M 84 81 Q 90 87 96 81" fill="none" stroke="#2c1810" stroke-width="2.2" stroke-linecap="round"/>
+                                    <!-- Cute Gold Bowtie -->
+                                    <polygon points="78,104 90,110 78,116" fill="#fbbf24"/>
+                                    <polygon points="102,104 90,110 102,116" fill="#fbbf24"/>
+                                    <circle cx="90" cy="110" r="3.5" fill="#fffbeb"/>
+                                    <!-- Floating Sparkles -->
+                                    <text x="16" y="34" font-size="14" fill="#fbbf24">✦</text>
+                                    <text x="150" y="34" font-size="14" fill="#fbbf24">✦</text>
+                                </svg>
+                            </div>
+                            <div class="teddy-score-board">
+                                <span class="teddy-score-label">YOUR FINAL SCORE</span>
+                                <span class="quiz-final-score" id="quizFinalScoreVal">0</span>
+                                <span class="quiz-final-total" id="quizFinalTotalLabel">/ 1000 PTS</span>
+                            </div>
                         </div>
                         <h3 id="quizFinalTitle" style="font-size:1.45rem; color:#fbbf24; margin-bottom:0.35rem;">Quiz Completed!</h3>
                         <p id="quizFinalSummary" style="color:var(--text-muted); font-size:0.96rem; margin-bottom:1.15rem;"></p>
                         <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
                             <button class="btn-glow" id="btnRestartQuiz" onclick="restartQuiz()" data-i18n="quiz_restart_btn">
-                                Play Again ↻
+                                Play Again (New 10 Questions) ↻
                             </button>
                         </div>
                     </div>
@@ -2328,7 +2378,7 @@ body.intro-lock #fxRing{opacity:0!important}
                 badge_lbl_events: "REGISTERED EVENTS:",
                 quiz_section_tag: "TRY IT",
                 quiz_title: "Quiz <span class='gradient-text'>quick quiz</span>",
-                quiz_sub: "Three quick questions to give you a taste of the Quiz round.",
+                quiz_sub: "10 randomized Programming & AI questions with shuffled options!",
                 quiz_score_label: "Score:",
                 quiz_next_btn: "Next question",
                 quiz_restart_btn: "Restart quiz",
@@ -2651,7 +2701,7 @@ body.intro-lock #fxRing{opacity:0!important}
                 badge_lbl_events: "பதிவு செய்யப்பட்ட போட்டிகள்:",
                 quiz_section_tag: "நேரடி மாதிரி அரங்கம்",
                 quiz_title: "Quiz <span class='gradient-text'>தொழில்நுட்ப வினாடி வினா</span>",
-                quiz_sub: "3 வேக வினாக்களுக்கு விடையளித்து உங்கள் தொழில்நுட்ப அறிவை இப்போதே சோதியுங்கள்!",
+                quiz_sub: "புரோகிராமிங் & AI சம்பந்தப்பட்ட 10 ரேண்டம் வினாக்கள் — சவாலுக்குத் தயாரா?",
                 quiz_score_label: "மதிப்பெண்:",
                 quiz_next_btn: "அடுத்த கேள்வி ➔",
                 quiz_restart_btn: "மீண்டும் தொடங்க ",
@@ -4337,63 +4387,174 @@ _காந்திகிராம கிராமிய நிகர்நி�
         // ======================================================
         // BRAINBYTE INTERACTIVE LIVE TRIVIA QUIZ ARENA
         // ======================================================
-        const quizData = [
+        const quizQuestionPool = [
             {
-                q: {
-                    en: "1. Which data structure operates on a strict FIFO (First In, First Out) principle?",
-                    ta: "1. எந்த தரவுக் கட்டமைப்பு FIFO (First In, First Out) கொள்கையின்படி செயல்படுகிறது?"
-                },
+                q: { en: "Which data structure operates on a strict FIFO (First In, First Out) principle?", ta: "எந்த தரவுக் கட்டமைப்பு FIFO (First In, First Out) கொள்கையின்படி செயல்படுகிறது?" },
                 options: [
+                    { text: { en: "Queue", ta: "Queue (வரிசை)" }, correct: true },
                     { text: { en: "Stack", ta: "Stack" }, correct: false },
                     { text: { en: "Binary Search Tree", ta: "Binary Search Tree" }, correct: false },
-                    { text: { en: "Queue", ta: "Queue (வரிசை)" }, correct: true },
                     { text: { en: "Hash Map", ta: "Hash Map" }, correct: false }
                 ],
-                explanation: {
-                    en: "Correct! A Queue guarantees FIFO ordering, making it foundational for OS CPU task schedulers and message brokers.",
-                    ta: "சரியான விடை! Queue எப்போதும் FIFO (முதலில் நுழைபவர் முதலில் வெளியேறுவார்) முறையில் இயங்குகிறது."
-                }
+                explanation: { en: "A Queue guarantees FIFO ordering, essential for OS task scheduling and message queues.", ta: "Queue எப்போதும் FIFO முறையில் இயங்குகிறது." }
             },
             {
-                q: {
-                    en: "2. Which breakthrough neural architecture introduced in 2017 powers modern LLMs like ChatGPT & Gemini?",
-                    ta: "2. 2017-ல் அறிமுகப்படுத்தப்பட்டு நவீன AI மாடல்களுக்கு (ChatGPT, Gemini) அடிப்படையாக விளங்கும் நெட்வொர்க் எது?"
-                },
+                q: { en: "Which neural architecture introduced in 2017 powers modern LLMs like ChatGPT & Gemini?", ta: "2017-ல் அறிமுகப்படுத்தப்பட்டு நவீன AI மாடல்களுக்கு (ChatGPT, Gemini) அடிப்படையாக விளங்கும் நெட்வொர்க் எது?" },
                 options: [
+                    { text: { en: "Transformer (Self-Attention)", ta: "Transformer (Self-Attention)" }, correct: true },
                     { text: { en: "Recurrent Neural Network (RNN)", ta: "RNN" }, correct: false },
                     { text: { en: "K-Means Clustering", ta: "K-Means" }, correct: false },
-                    { text: { en: "Apriori Association", ta: "Apriori" }, correct: false },
-                    { text: { en: "Transformer (Self-Attention)", ta: "Transformer (Self-Attention)" }, correct: true }
+                    { text: { en: "Apriori Association", ta: "Apriori" }, correct: false }
                 ],
-                explanation: {
-                    en: "Spot on! The 'Attention Is All You Need' Transformer architecture revolutionised generative intelligence and contextual processing.",
-                    ta: "மிகச் சரி! 'Attention Is All You Need' ஆய்வில் அறிமுகமான Transformer அமைப்பே நவீன Generative AI-க்கு உயிர் கொடுக்கிறது."
-                }
+                explanation: { en: "The 'Attention Is All You Need' Transformer architecture revolutionized Generative AI.", ta: "Transformer அமைப்பே நவீன Generative AI-க்கு அடிப்படையாகும்." }
             },
             {
-                q: {
-                    en: "3. What is the standard ceramic oscillator crystal clock frequency on an Arduino Uno board?",
-                    ta: "3. Arduino Uno போர்டில் உள்ள நிலையான மைக்ரோகண்ட்ரோலரின் Clock Speed என்ன?"
-                },
+                q: { en: "In Python, which data type is immutable (cannot be modified after creation)?", ta: "Python-ல் எதை உருவாக்கிய பிறகு மாற்ற முடியாது (Immutable)?" },
                 options: [
-                    { text: { en: "2.4 GHz", ta: "2.4 GHz" }, correct: false },
-                    { text: { en: "16 MHz", ta: "16 MHz" }, correct: true },
-                    { text: { en: "100 kHz", ta: "100 kHz" }, correct: false },
-                    { text: { en: "800 MHz", ta: "800 MHz" }, correct: false }
+                    { text: { en: "Tuple", ta: "Tuple" }, correct: true },
+                    { text: { en: "List", ta: "List" }, correct: false },
+                    { text: { en: "Dictionary", ta: "Dictionary" }, correct: false },
+                    { text: { en: "Set", ta: "Set" }, correct: false }
                 ],
-                explanation: {
-                    en: "Brilliant! The ATmega328P microcontroller on the Arduino Uno runs at precisely 16 MHz (16 million cycles per second).",
-                    ta: "அற்புதம்! Arduino Uno-வில் உள்ள ATmega328P சிப் 16 MHz வேகத்தில் துல்லியமாக இயங்குகிறது."
-                }
+                explanation: { en: "A Python Tuple is immutable, whereas lists, dictionaries, and sets are mutable.", ta: "Python-ல் Tuple மாற்ற முடியாதது (Immutable)." }
+            },
+            {
+                q: { en: "In C programming, which operator returns the memory address of a variable?", ta: "C மொழியில் ஒரு மாறியின் (Variable) நினைவக முகவரியை (Memory Address) தரும் குறியீடு எது?" },
+                options: [
+                    { text: { en: "& (Address-of)", ta: "& (Address-of)" }, correct: true },
+                    { text: { en: "* (Dereference)", ta: "* (Dereference)" }, correct: false },
+                    { text: { en: "-> (Arrow)", ta: "-> (Arrow)" }, correct: false },
+                    { text: { en: "% (Modulo)", ta: "% (Modulo)" }, correct: false }
+                ],
+                explanation: { en: "The '&' operator returns the memory address of a variable, while '*' dereferences a pointer.", ta: "'&' குறியீடு நினைவக முகவரியைத் தரும்." }
+            },
+            {
+                q: { en: "In Java, which keyword prevents a class from being inherited (subclassed)?", ta: "Java-வில் ஒரு Class-ஐ மற்றொரு Class inherit செய்வதைத் தடுக்கும் keyword எது?" },
+                options: [
+                    { text: { en: "final", ta: "final" }, correct: true },
+                    { text: { en: "static", ta: "static" }, correct: false },
+                    { text: { en: "abstract", ta: "abstract" }, correct: false },
+                    { text: { en: "volatile", ta: "volatile" }, correct: false }
+                ],
+                explanation: { en: "Declaring a Java class as 'final' prevents any other class from extending it.", ta: "'final' என அறிவித்தால் அந்த Class-ஐ extend செய்ய முடியாது." }
+            },
+            {
+                q: { en: "What does 'RAG' stand for in modern Generative AI systems?", ta: "நவீன Generative AI-ல் 'RAG' என்பதன் விரிவாக்கம் என்ன?" },
+                options: [
+                    { text: { en: "Retrieval-Augmented Generation", ta: "Retrieval-Augmented Generation" }, correct: true },
+                    { text: { en: "Random Activation Graph", ta: "Random Activation Graph" }, correct: false },
+                    { text: { en: "Recurrent Attention Gate", ta: "Recurrent Attention Gate" }, correct: false },
+                    { text: { en: "Recursive Agent Grid", ta: "Recursive Agent Grid" }, correct: false }
+                ],
+                explanation: { en: "RAG retrieves external verified knowledge to ground LLM responses and reduce hallucinations.", ta: "RAG வெளிப்புற தரவுகளை எடுத்து AI பதில்களை துல்லியமாக்குகிறது." }
+            },
+            {
+                q: { en: "In JavaScript, which operator checks both value AND data type equality without type coercion?", ta: "JavaScript-ல் மதிப்பு மற்றும் தரவு வகை (Type) இரண்டையும் சரிபார்க்கும் operator எது?" },
+                options: [
+                    { text: { en: "===", ta: "===" }, correct: true },
+                    { text: { en: "==", ta: "==" }, correct: false },
+                    { text: { en: "=", ta: "=" }, correct: false },
+                    { text: { en: "!=", ta: "!=" }, correct: false }
+                ],
+                explanation: { en: "The strict equality operator '===' compares both value and type without implicit conversion.", ta: "'===' மதிப்பு மற்றும் வகை இரண்டையும் துல்லியமாக ஒப்பிடும்." }
+            },
+            {
+                q: { en: "In Machine Learning, what happens when a model memorizes training noise and performs poorly on new data?", ta: "Machine Learning-ல் ஒரு மாடல் பயிற்சித் தரவை மட்டும் மனப்பாடம் செய்து புதிய தரவில் தோல்வியடைவது எது?" },
+                options: [
+                    { text: { en: "Overfitting", ta: "Overfitting" }, correct: true },
+                    { text: { en: "Underfitting", ta: "Underfitting" }, correct: false },
+                    { text: { en: "Normalization", ta: "Normalization" }, correct: false },
+                    { text: { en: "Tokenization", ta: "Tokenization" }, correct: false }
+                ],
+                explanation: { en: "Overfitting occurs when a model fits training data too closely and fails to generalize.", ta: "Overfitting என்றால் பயிற்சித் தரவை மட்டும் நன்கு கற்று புதிய தரவில் தடுமாறுவதாகும்." }
+            },
+            {
+                q: { en: "In C++, which OOP feature allows a function or operator to behave differently based on context?", ta: "C++-ல் ஒரே function அல்லது operator வெவ்வேறு சூழலில் வெவ்வேறு விதமாகச் செயல்படும் OOP பண்பு எது?" },
+                options: [
+                    { text: { en: "Polymorphism", ta: "Polymorphism" }, correct: true },
+                    { text: { en: "Encapsulation", ta: "Encapsulation" }, correct: false },
+                    { text: { en: "Compilation", ta: "Compilation" }, correct: false },
+                    { text: { en: "Recursion", ta: "Recursion" }, correct: false }
+                ],
+                explanation: { en: "Polymorphism ('many forms') enables function overloading, operator overloading, and virtual overriding.", ta: "Polymorphism மூலம் ஒரே பெயரில் பல வடிவங்களில் செயல்பட முடியும்." }
+            },
+            {
+                q: { en: "Which SQL clause is used to filter grouped records after a GROUP BY operation?", ta: "SQL-ல் GROUP BY செய்த பிறகு குழுக்களை வடிகட்ட (Filter) பயன்படும் clause எது?" },
+                options: [
+                    { text: { en: "HAVING", ta: "HAVING" }, correct: true },
+                    { text: { en: "WHERE", ta: "WHERE" }, correct: false },
+                    { text: { en: "ORDER BY", ta: "ORDER BY" }, correct: false },
+                    { text: { en: "DISTINCT", ta: "DISTINCT" }, correct: false }
+                ],
+                explanation: { en: "HAVING filters aggregated groups after GROUP BY, whereas WHERE filters individual rows before grouping.", ta: "GROUP BY-க்குப் பிறகு குழுக்களை வடிகட்ட HAVING பயன்படுகிறது." }
+            },
+            {
+                q: { en: "In Prompt Engineering, providing a few input-output examples inside the prompt is called:", ta: "Prompt Engineering-ல் சில உதாரணங்களை (Examples) prompt-ல் கொடுத்து AI-க்கு கற்பிப்பது எது?" },
+                options: [
+                    { text: { en: "Few-Shot Prompting", ta: "Few-Shot Prompting" }, correct: true },
+                    { text: { en: "Zero-Shot Prompting", ta: "Zero-Shot Prompting" }, correct: false },
+                    { text: { en: "Gradient Descent", ta: "Gradient Descent" }, correct: false },
+                    { text: { en: "Backpropagation", ta: "Backpropagation" }, correct: false }
+                ],
+                explanation: { en: "Few-Shot Prompting guides the LLM's format and reasoning using 2–5 clear examples.", ta: "சில உதாரணங்களை வழங்குவது Few-Shot Prompting எனப்படும்." }
+            },
+            {
+                q: { en: "What is the worst-case time complexity of Binary Search on a sorted array of N elements?", ta: "வரிசைப்படுத்தப்பட்ட N உறுப்புகளில் Binary Search-ன் நேரச் சிக்கல் (Time Complexity) என்ன?" },
+                options: [
+                    { text: { en: "O(log N)", ta: "O(log N)" }, correct: true },
+                    { text: { en: "O(N)", ta: "O(N)" }, correct: false },
+                    { text: { en: "O(N²)", ta: "O(N²)" }, correct: false },
+                    { text: { en: "O(1)", ta: "O(1)" }, correct: false }
+                ],
+                explanation: { en: "Binary Search halves the search space on each comparison, giving O(log N) time complexity.", ta: "ஒவ்வொரு படிக்கும் தேடல் அளவை பாதியாகக் குறைப்பதால் O(log N) ஆகும்." }
+            },
+            {
+                q: { en: "In Python, what keyword is used to define an anonymous inline function?", ta: "Python-ல் பெயரில்லாத சுருக்கமான function-ஐ உருவாக்க பயன்படும் keyword எது?" },
+                options: [
+                    { text: { en: "lambda", ta: "lambda" }, correct: true },
+                    { text: { en: "def", ta: "def" }, correct: false },
+                    { text: { en: "yield", ta: "yield" }, correct: false },
+                    { text: { en: "async", ta: "async" }, correct: false }
+                ],
+                explanation: { en: "'lambda' creates concise single-expression anonymous functions in Python.", ta: "'lambda' மூலம் ஒற்றை வரி anonymous function உருவாக்கலாம்." }
+            },
+            {
+                q: { en: "Which AI technique allows multiple devices to train a shared model without sharing raw private data?", ta: "தனிப்பட்ட தரவுகளைப் பகிராமல் பல சாதனங்களில் AI மாடலைப் பயிற்றுவிக்கும் முறை எது?" },
+                options: [
+                    { text: { en: "Federated Learning", ta: "Federated Learning" }, correct: true },
+                    { text: { en: "Web Scraping", ta: "Web Scraping" }, correct: false },
+                    { text: { en: "Linear Regression", ta: "Linear Regression" }, correct: false },
+                    { text: { en: "Grid Search", ta: "Grid Search" }, correct: false }
+                ],
+                explanation: { en: "Federated Learning keeps sensitive data on local devices and only aggregates model updates.", ta: "Federated Learning தரவுகளைப் பாதுகாப்பாக சாதனத்திலேயே வைத்து மாடலைப் பயிற்றுவிக்கிறது." }
             }
         ];
 
+        function shuffleArray(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        let quizData = [];
         let currentQuizIndex = 0;
         let quizScore = 0;
         let quizCorrectCount = 0;
         let hasAnsweredCurrent = false;
+        let currentShuffledOptions = [];
+
+        function initQuizSession() {
+            quizData = shuffleArray(quizQuestionPool).slice(0, 10);
+            currentQuizIndex = 0;
+            quizScore = 0;
+            quizCorrectCount = 0;
+        }
 
         function renderQuizQuestion() {
+            if (!quizData || quizData.length === 0) initQuizSession();
             const item = quizData[currentQuizIndex];
             const lang = currentLang || 'en';
 
@@ -4427,7 +4588,7 @@ _காந்திகிராம கிராமிய நிகர்நி�
                 animWrap.classList.add('quiz-stage-anim');
             }
 
-            if (qEl) qEl.innerText = item.q[lang];
+            if (qEl) qEl.innerText = `${currentQuizIndex + 1}. ${item.q[lang]}`;
             if (feedbackEl) {
                 feedbackEl.style.display = 'none';
                 feedbackEl.className = 'quiz-feedback-box';
@@ -4436,10 +4597,11 @@ _காந்திகிராம கிராமிய நிகர்நி�
             if (showScoreBtn) showScoreBtn.style.display = 'none';
 
             hasAnsweredCurrent = false;
+            currentShuffledOptions = shuffleArray(item.options);
 
             if (gridEl) {
                 gridEl.innerHTML = '';
-                item.options.forEach((opt, idx) => {
+                currentShuffledOptions.forEach((opt, idx) => {
                     const btn = document.createElement('button');
                     btn.className = 'quiz-option-btn';
                     btn.innerHTML = `<span style="color:var(--cyber-gold); font-weight:800;">${String.fromCharCode(65 + idx)}.</span> <span>${opt.text[lang]}</span>`;
@@ -4472,8 +4634,8 @@ _காந்திகிராம கிராமிய நிகர்நி�
                 playSuccessChime();
             } else {
                 btnEl.classList.add('wrong');
-                const correctItem = quizData[currentQuizIndex].options.findIndex(o => o.correct);
-                if (allBtns[correctItem]) allBtns[correctItem].classList.add('correct');
+                const correctIdx = currentShuffledOptions.findIndex(o => o.correct);
+                if (allBtns[correctIdx]) allBtns[correctIdx].classList.add('correct');
 
                 if (feedbackEl) {
                     feedbackEl.className = 'quiz-feedback-box wrong';
@@ -4495,32 +4657,35 @@ _காந்திகிராம கிராமிய நிகர்நி�
             const playStage = document.getElementById('quizPlayStage');
             const scoreCard = document.getElementById('quizScoreCard');
             const finalScoreEl = document.getElementById('quizFinalScoreVal');
+            const finalTotalEl = document.getElementById('quizFinalTotalLabel');
             const finalTitleEl = document.getElementById('quizFinalTitle');
             const finalSummaryEl = document.getElementById('quizFinalSummary');
             const lang = currentLang || 'en';
+            const maxPts = quizData.length * 100;
 
             if (playStage) playStage.style.display = 'none';
             if (scoreCard) scoreCard.style.display = 'block';
+            if (finalTotalEl) finalTotalEl.textContent = `/ ${maxPts} PTS (${quizCorrectCount}/${quizData.length})`;
 
             if (finalTitleEl) {
-                if (quizCorrectCount === quizData.length) {
-                    finalTitleEl.textContent = lang === 'ta' ? '🏆 அற்புதமான வெற்றி!' : '🏆 Perfect Score! Tech Champion';
+                if (quizCorrectCount >= 8) {
+                    finalTitleEl.textContent = lang === 'ta' ? '🧸🏆 அற்புதமான வெற்றி!' : '🧸🏆 Amazing! Coding & AI Master';
                     if (typeof triggerSparkleBurst === 'function') triggerSparkleBurst();
-                } else if (quizCorrectCount >= 2) {
-                    finalTitleEl.textContent = lang === 'ta' ? '⚡ சிறந்த முயற்சி!' : '⚡ Great Job! Tech Challenger';
+                } else if (quizCorrectCount >= 5) {
+                    finalTitleEl.textContent = lang === 'ta' ? '🧸⚡ சிறந்த முயற்சி!' : '🧸⚡ Great Job! Tech Challenger';
                 } else {
-                    finalTitleEl.textContent = lang === 'ta' ? '💡 நல்ல முயற்சி!' : '💡 Good Try! Keep Exploring';
+                    finalTitleEl.textContent = lang === 'ta' ? '🧸💡 நல்ல முயற்சி!' : '🧸💡 Cute Effort! Try Another Round';
                 }
             }
             if (finalSummaryEl) {
                 finalSummaryEl.innerHTML = lang === 'ta'
-                    ? `நீங்கள் <strong>${quizData.length}</strong> கேள்விகளில் <strong>${quizCorrectCount}</strong> சரியாக விடையளித்துள்ளீர்கள்.`
-                    : `You answered <strong>${quizCorrectCount} out of ${quizData.length}</strong> questions correctly.`;
+                    ? `நீங்கள் <strong>${quizData.length}</strong> கேள்விகளில் <strong>${quizCorrectCount}</strong> சரியாக விடையளித்துள்ளீர்கள்!`
+                    : `You answered <strong>${quizCorrectCount} out of ${quizData.length}</strong> Programming &amp; AI questions correctly!`;
             }
             if (finalScoreEl) {
                 let shown = 0;
                 const target = quizScore;
-                const step = Math.max(10, Math.ceil(target / 20));
+                const step = Math.max(20, Math.ceil(target / 22));
                 finalScoreEl.textContent = '0';
                 const timer = setInterval(() => {
                     shown += step;
@@ -4542,9 +4707,7 @@ _காந்திகிராம கிராமிய நிகர்நி�
 
         function restartQuiz() {
             playCyberClick();
-            currentQuizIndex = 0;
-            quizScore = 0;
-            quizCorrectCount = 0;
+            initQuizSession();
             renderQuizQuestion();
         }
 
