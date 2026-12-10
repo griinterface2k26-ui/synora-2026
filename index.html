@@ -397,16 +397,18 @@ body.modal-open {
   box-sizing: border-box !important;
 }
 .modal-close-btn {
-  position: absolute !important;
-  top: 1rem !important;
-  right: 1rem !important;
-  width: 38px !important;
-  height: 38px !important;
+  position: sticky !important;
+  top: 0 !important;
+  float: right !important;
+  margin: -0.5rem -0.5rem 0.5rem 0.6rem !important;
+  width: 34px !important;
+  height: 34px !important;
   border-radius: 50% !important;
-  background: rgba(224, 168, 78, 0.15) !important;
-  border: 1px solid rgba(224, 168, 78, 0.45) !important;
+  background: rgba(28, 20, 14, 0.96) !important;
+  border: 1.5px solid #fbbf24 !important;
   color: #fbbf24 !important;
-  font-size: 1.25rem !important;
+  font-size: 1.05rem !important;
+  font-weight: 800 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -414,6 +416,7 @@ body.modal-open {
   transition: all .2s ease !important;
   z-index: 1000005 !important;
   line-height: 1 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7) !important;
 }
 .modal-close-btn:hover {
   background: #e0a84e !important;
@@ -2227,7 +2230,7 @@ body.intro-lock #fxRing{opacity:0!important}
     <!-- Dynamic Event Deep Dive Modal -->
     <div class="cyber-modal-overlay" id="eventModalOverlay" onclick="handleModalOverlayClick(event)">
         <div class="cyber-modal-window" id="eventModalWindow">
-            <button class="modal-close-btn" onclick="closeEventModal()" title="Close details (Esc)">✕</button>
+            <button type="button" class="modal-close-btn" onclick="closeEventModal()" aria-label="Close details" title="Close details (Esc)">✕</button>
             <div id="eventModalContent">
                 <!-- Populated dynamically by openEventModal() -->
             </div>
