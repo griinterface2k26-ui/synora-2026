@@ -321,19 +321,32 @@ body{overflow-x:clip;-webkit-overflow-scrolling:touch}
 
 /* ---------- Quiz ---------- */
 .quiz-arena-container{max-width:760px;margin:0 auto}
-.quiz-card-box{padding:1.5rem}
-.quiz-hud-top{display:flex;justify-content:space-between;gap:1rem;margin-bottom:1rem;color:var(--text-muted);font-size:.9rem}
-.quiz-score-pill{background:var(--surface2);border:1px solid var(--line);border-radius:4px;padding:.1rem .7rem;color:var(--text-main);font-weight:700}
+.quiz-card-box{padding:1.5rem;position:relative;overflow:hidden}
+.quiz-hud-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.65rem;color:var(--text-muted);font-size:.9rem}
+.quiz-progress-track{width:100%;height:8px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden;margin-bottom:1.1rem;border:1px solid rgba(214,163,84,0.22)}
+.quiz-progress-fill{height:100%;width:33.33%;background:linear-gradient(90deg,#d6a354,#fbbf24);border-radius:999px;transition:width .45s cubic-bezier(.22,1,.36,1)}
+.quiz-score-pill{background:var(--surface2);border:1px solid var(--line);border-radius:4px;padding:.1rem .7rem;color:var(--accent);font-weight:700;font-size:.82rem}
 .quiz-question-text{font-size:1.25rem;font-weight:700;margin-bottom:1rem}
-.quiz-options-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
-.quiz-option-btn{background:var(--surface2);border:1px solid var(--line);border-radius:4px;color:var(--text-main);text-align:left;padding:.75rem 1rem}
-.quiz-option-btn:hover:not(:disabled){border-color:var(--accent)}
-.quiz-option-btn.correct{background:#2c4129;border-color:var(--good)}
-.quiz-option-btn.wrong{background:#4a2a24;border-color:var(--bad)}
-.quiz-feedback-box{margin-top:1rem;padding:.7rem 1rem;border-radius:4px;border:1px solid var(--line);background:var(--surface2)}
+.quiz-options-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+@media (max-width:600px){.quiz-options-grid{grid-template-columns:1fr}}
+.quiz-option-btn{background:var(--surface2);border:1px solid var(--line);border-radius:8px;color:var(--text-main);text-align:left;padding:.82rem 1rem;transition:transform .18s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.quiz-option-btn:hover:not(:disabled){border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,0.35)}
+.quiz-option-btn.correct{background:#243b22;border-color:var(--good);animation:quizPopCorrect .45s ease both;box-shadow:0 0 18px rgba(143,191,134,0.3)}
+.quiz-option-btn.wrong{background:#4a2621;border-color:var(--bad);animation:quizShakeWrong .38s ease both}
+.quiz-feedback-box{margin-top:1rem;padding:.75rem 1rem;border-radius:8px;border:1px solid var(--line);background:var(--surface2);animation:quizFeedbackIn .3s ease both}
 .quiz-feedback-box.correct{border-color:var(--good)}
 .quiz-feedback-box.wrong{border-color:var(--bad)}
-.quiz-controls-bottom{display:flex;gap:.6rem;margin-top:1rem}
+.quiz-controls-bottom{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+.quiz-stage-anim{animation:quizSlideIn .38s cubic-bezier(.22,1,.36,1) both}
+.quiz-final-card{display:none;text-align:center;padding:1.5rem 1rem;animation:scoreCardPop .5s cubic-bezier(.22,1,.36,1) both}
+.quiz-final-ring{width:124px;height:124px;border-radius:50%;margin:0 auto 1rem;background:radial-gradient(circle, rgba(224,168,78,0.18) 0%, rgba(18,12,7,0.9) 72%);border:3px solid var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 28px rgba(224,168,78,0.28)}
+.quiz-final-score{font-size:2rem;font-weight:800;color:#fbbf24;line-height:1}
+.quiz-final-total{font-size:.78rem;color:var(--text-muted);font-family:var(--font-mono);margin-top:4px}
+@keyframes quizSlideIn{from{opacity:0;transform:translateY(14px) scale(0.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes quizPopCorrect{0%{transform:scale(1)}45%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes quizShakeWrong{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+@keyframes quizFeedbackIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scoreCardPop{from{opacity:0;transform:scale(0.92)}to{opacity:1;transform:scale(1)}}
 
 /* ---------- Venue ---------- */
 .venue-map-container{max-width:1000px}
@@ -2128,28 +2141,50 @@ body.intro-lock #fxRing{opacity:0!important}
 
             <div class="quiz-arena-container">
                 <div class="quiz-card-box">
-                    <div class="quiz-hud-top">
-                        <span class="quiz-step-counter" id="quizStepCounter">QUESTION 1 OF 3</span>
-                        <span class="quiz-score-pill"><span data-i18n="quiz_score_label">Score:</span> <span id="quizScoreVal">0</span> / 300</span>
+                    <div id="quizPlayStage">
+                        <div class="quiz-hud-top">
+                            <span class="quiz-step-counter" id="quizStepCounter">QUESTION 1 OF 3</span>
+                            <span class="quiz-score-pill" id="quizProgressBadge">33%</span>
+                        </div>
+                        <div class="quiz-progress-track">
+                            <div class="quiz-progress-fill" id="quizProgressFill"></div>
+                        </div>
+
+                        <div id="quizAnimWrap">
+                            <div class="quiz-question-text" id="quizQuestionText">
+                                Loading challenge...
+                            </div>
+
+                            <div class="quiz-options-grid" id="quizOptionsGrid">
+                                <!-- Rendered by renderQuizQuestion() -->
+                            </div>
+
+                            <div class="quiz-feedback-box" id="quizFeedbackBox"></div>
+                        </div>
+
+                        <div class="quiz-controls-bottom">
+                            <button class="btn-glow" id="btnNextQuiz" onclick="nextQuizQuestion()" style="display:none;" data-i18n="quiz_next_btn">
+                                Next Question ➔
+                            </button>
+                            <button class="btn-glow" id="btnShowScoreCard" onclick="showQuizScoreCard()" style="display:none;">
+                                View Final Score Card ➔
+                            </button>
+                        </div>
                     </div>
 
-                    <div class="quiz-question-text" id="quizQuestionText">
-                        Loading challenge...
-                    </div>
-
-                    <div class="quiz-options-grid" id="quizOptionsGrid">
-                        <!-- Rendered by renderQuizQuestion() -->
-                    </div>
-
-                    <div class="quiz-feedback-box" id="quizFeedbackBox"></div>
-
-                    <div class="quiz-controls-bottom">
-                        <button class="btn-glow" id="btnNextQuiz" onclick="nextQuizQuestion()" style="display:none;" data-i18n="quiz_next_btn">
-                            Next question
-                        </button>
-                        <button class="btn-outline" id="btnRestartQuiz" onclick="restartQuiz()" style="display:none;" data-i18n="quiz_restart_btn">
-                            Restart Quiz 
-                        </button>
+                    <!-- Final Score Card (Shown Lastly After All Questions) -->
+                    <div class="quiz-final-card" id="quizScoreCard">
+                        <div class="quiz-final-ring">
+                            <span class="quiz-final-score" id="quizFinalScoreVal">0</span>
+                            <span class="quiz-final-total">/ 300 PTS</span>
+                        </div>
+                        <h3 id="quizFinalTitle" style="font-size:1.45rem; color:#fbbf24; margin-bottom:0.35rem;">Quiz Completed!</h3>
+                        <p id="quizFinalSummary" style="color:var(--text-muted); font-size:0.96rem; margin-bottom:1.15rem;"></p>
+                        <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
+                            <button class="btn-glow" id="btnRestartQuiz" onclick="restartQuiz()" data-i18n="quiz_restart_btn">
+                                Play Again ↻
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -4309,9 +4344,9 @@ _காந்திகிராம கிராமிய நிகர்நி�
                     ta: "1. எந்த தரவுக் கட்டமைப்பு FIFO (First In, First Out) கொள்கையின்படி செயல்படுகிறது?"
                 },
                 options: [
-                    { text: { en: "Queue", ta: "Queue (வரிசை)" }, correct: true },
                     { text: { en: "Stack", ta: "Stack" }, correct: false },
                     { text: { en: "Binary Search Tree", ta: "Binary Search Tree" }, correct: false },
+                    { text: { en: "Queue", ta: "Queue (வரிசை)" }, correct: true },
                     { text: { en: "Hash Map", ta: "Hash Map" }, correct: false }
                 ],
                 explanation: {
@@ -4325,10 +4360,10 @@ _காந்திகிராம கிராமிய நிகர்நி�
                     ta: "2. 2017-ல் அறிமுகப்படுத்தப்பட்டு நவீன AI மாடல்களுக்கு (ChatGPT, Gemini) அடிப்படையாக விளங்கும் நெட்வொர்க் எது?"
                 },
                 options: [
-                    { text: { en: "Transformer (Self-Attention)", ta: "Transformer (Self-Attention)" }, correct: true },
                     { text: { en: "Recurrent Neural Network (RNN)", ta: "RNN" }, correct: false },
                     { text: { en: "K-Means Clustering", ta: "K-Means" }, correct: false },
-                    { text: { en: "Apriori Association", ta: "Apriori" }, correct: false }
+                    { text: { en: "Apriori Association", ta: "Apriori" }, correct: false },
+                    { text: { en: "Transformer (Self-Attention)", ta: "Transformer (Self-Attention)" }, correct: true }
                 ],
                 explanation: {
                     en: "Spot on! The 'Attention Is All You Need' Transformer architecture revolutionised generative intelligence and contextual processing.",
@@ -4341,8 +4376,8 @@ _காந்திகிராம கிராமிய நிகர்நி�
                     ta: "3. Arduino Uno போர்டில் உள்ள நிலையான மைக்ரோகண்ட்ரோலரின் Clock Speed என்ன?"
                 },
                 options: [
-                    { text: { en: "16 MHz", ta: "16 MHz" }, correct: true },
                     { text: { en: "2.4 GHz", ta: "2.4 GHz" }, correct: false },
+                    { text: { en: "16 MHz", ta: "16 MHz" }, correct: true },
                     { text: { en: "100 kHz", ta: "100 kHz" }, correct: false },
                     { text: { en: "800 MHz", ta: "800 MHz" }, correct: false }
                 ],
@@ -4355,23 +4390,41 @@ _காந்திகிராம கிராமிய நிகர்நி�
 
         let currentQuizIndex = 0;
         let quizScore = 0;
+        let quizCorrectCount = 0;
         let hasAnsweredCurrent = false;
 
         function renderQuizQuestion() {
             const item = quizData[currentQuizIndex];
             const lang = currentLang || 'en';
 
+            const playStage = document.getElementById('quizPlayStage');
+            const scoreCard = document.getElementById('quizScoreCard');
+            if (playStage) playStage.style.display = 'block';
+            if (scoreCard) scoreCard.style.display = 'none';
+
             const counterEl = document.getElementById('quizStepCounter');
+            const progBadge = document.getElementById('quizProgressBadge');
+            const progFill = document.getElementById('quizProgressFill');
+            const animWrap = document.getElementById('quizAnimWrap');
             const qEl = document.getElementById('quizQuestionText');
             const gridEl = document.getElementById('quizOptionsGrid');
             const feedbackEl = document.getElementById('quizFeedbackBox');
             const nextBtn = document.getElementById('btnNextQuiz');
-            const restartBtn = document.getElementById('btnRestartQuiz');
+            const showScoreBtn = document.getElementById('btnShowScoreCard');
 
+            const pct = Math.round(((currentQuizIndex + 1) / quizData.length) * 100);
             if (counterEl) {
                 counterEl.innerText = lang === 'ta' 
                     ? `கேள்வி ${currentQuizIndex + 1} / ${quizData.length}`
                     : `QUESTION ${currentQuizIndex + 1} OF ${quizData.length}`;
+            }
+            if (progBadge) progBadge.innerText = pct + '%';
+            if (progFill) progFill.style.width = pct + '%';
+
+            if (animWrap) {
+                animWrap.classList.remove('quiz-stage-anim');
+                void animWrap.offsetWidth;
+                animWrap.classList.add('quiz-stage-anim');
             }
 
             if (qEl) qEl.innerText = item.q[lang];
@@ -4380,7 +4433,7 @@ _காந்திகிராம கிராமிய நிகர்நி�
                 feedbackEl.className = 'quiz-feedback-box';
             }
             if (nextBtn) nextBtn.style.display = 'none';
-            if (restartBtn) restartBtn.style.display = 'none';
+            if (showScoreBtn) showScoreBtn.style.display = 'none';
 
             hasAnsweredCurrent = false;
 
@@ -4404,14 +4457,13 @@ _காந்திகிராம கிராமிய நிகர்நி�
             allBtns.forEach(b => b.disabled = true);
 
             const feedbackEl = document.getElementById('quizFeedbackBox');
-            const scoreEl = document.getElementById('quizScoreVal');
             const nextBtn = document.getElementById('btnNextQuiz');
-            const restartBtn = document.getElementById('btnRestartQuiz');
+            const showScoreBtn = document.getElementById('btnShowScoreCard');
 
             if (isCorrect) {
                 btnEl.classList.add('correct');
                 quizScore += 100;
-                if (scoreEl) scoreEl.innerText = quizScore;
+                quizCorrectCount += 1;
                 if (feedbackEl) {
                     feedbackEl.className = 'quiz-feedback-box correct';
                     feedbackEl.innerHTML = `<strong>${currentLang === 'ta' ? 'சரியான விடை!' : 'Correct Answer!'}</strong> ${explanation}`;
@@ -4420,7 +4472,6 @@ _காந்திகிராம கிராமிய நிகர்நி�
                 playSuccessChime();
             } else {
                 btnEl.classList.add('wrong');
-                // Highlight correct one
                 const correctItem = quizData[currentQuizIndex].options.findIndex(o => o.correct);
                 if (allBtns[correctItem]) allBtns[correctItem].classList.add('correct');
 
@@ -4435,10 +4486,51 @@ _காந்திகிராம கிராமிய நிகர்நி�
             if (currentQuizIndex < quizData.length - 1) {
                 if (nextBtn) nextBtn.style.display = 'inline-block';
             } else {
-                if (restartBtn) restartBtn.style.display = 'inline-block';
-                if (quizScore === 300) {
-                    triggerSparkleBurst();
+                if (showScoreBtn) showScoreBtn.style.display = 'inline-block';
+            }
+        }
+
+        function showQuizScoreCard() {
+            playCyberClick();
+            const playStage = document.getElementById('quizPlayStage');
+            const scoreCard = document.getElementById('quizScoreCard');
+            const finalScoreEl = document.getElementById('quizFinalScoreVal');
+            const finalTitleEl = document.getElementById('quizFinalTitle');
+            const finalSummaryEl = document.getElementById('quizFinalSummary');
+            const lang = currentLang || 'en';
+
+            if (playStage) playStage.style.display = 'none';
+            if (scoreCard) scoreCard.style.display = 'block';
+
+            if (finalTitleEl) {
+                if (quizCorrectCount === quizData.length) {
+                    finalTitleEl.textContent = lang === 'ta' ? '🏆 அற்புதமான வெற்றி!' : '🏆 Perfect Score! Tech Champion';
+                    if (typeof triggerSparkleBurst === 'function') triggerSparkleBurst();
+                } else if (quizCorrectCount >= 2) {
+                    finalTitleEl.textContent = lang === 'ta' ? '⚡ சிறந்த முயற்சி!' : '⚡ Great Job! Tech Challenger';
+                } else {
+                    finalTitleEl.textContent = lang === 'ta' ? '💡 நல்ல முயற்சி!' : '💡 Good Try! Keep Exploring';
                 }
+            }
+            if (finalSummaryEl) {
+                finalSummaryEl.innerHTML = lang === 'ta'
+                    ? `நீங்கள் <strong>${quizData.length}</strong> கேள்விகளில் <strong>${quizCorrectCount}</strong> சரியாக விடையளித்துள்ளீர்கள்.`
+                    : `You answered <strong>${quizCorrectCount} out of ${quizData.length}</strong> questions correctly.`;
+            }
+            if (finalScoreEl) {
+                let shown = 0;
+                const target = quizScore;
+                const step = Math.max(10, Math.ceil(target / 20));
+                finalScoreEl.textContent = '0';
+                const timer = setInterval(() => {
+                    shown += step;
+                    if (shown >= target) {
+                        finalScoreEl.textContent = String(target);
+                        clearInterval(timer);
+                    } else {
+                        finalScoreEl.textContent = String(shown);
+                    }
+                }, 25);
             }
         }
 
@@ -4452,8 +4544,7 @@ _காந்திகிராம கிராமிய நிகர்நி�
             playCyberClick();
             currentQuizIndex = 0;
             quizScore = 0;
-            const scoreEl = document.getElementById('quizScoreVal');
-            if (scoreEl) scoreEl.innerText = "0";
+            quizCorrectCount = 0;
             renderQuizQuestion();
         }
 
