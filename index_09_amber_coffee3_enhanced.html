@@ -134,6 +134,295 @@ body{overflow-x:clip;-webkit-overflow-scrolling:touch}
 .countdown-number{display:block;font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
 .countdown-label{display:block;font-size:.8rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em}
 .countdown-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+
+/* ---------- Important Registration Notice Banner ---------- */
+.important-notice-card{
+  position:relative;
+  margin:1.5rem 0 1.4rem;
+  padding:1.25rem 1.4rem;
+  border-radius:12px;
+  border:1px solid rgba(251,191,36,.55);
+  background:linear-gradient(135deg, rgba(44,27,13,.94) 0%, rgba(24,15,8,.96) 60%, rgba(56,34,14,.92) 100%);
+  box-shadow:0 12px 34px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,236,200,.12);
+  overflow:hidden;
+}
+.important-notice-card::before{
+  content:"";
+  position:absolute;
+  top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, #b98532, #fbbf24, #fde68a, #fbbf24, #b98532);
+  background-size:200% auto;
+  animation:shimmer 4s linear infinite;
+}
+.important-notice-card::after{
+  content:"";
+  position:absolute;
+  top:0; left:-60%; width:42%; height:100%;
+  background:linear-gradient(105deg, transparent 0%, rgba(253,230,138,.09) 50%, transparent 100%);
+  transform:skewX(-18deg);
+  pointer-events:none;
+  animation:noticeSheen 6.5s ease-in-out infinite;
+}
+@keyframes noticeSheen{
+  0%,65%{left:-60%;opacity:0}
+  75%{opacity:1}
+  100%{left:125%;opacity:0}
+}
+@keyframes noticeTextShimmer{
+  to{background-position:220% center}
+}
+.important-notice-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.6rem;
+  padding-bottom:.85rem;
+  margin-bottom:.85rem;
+  border-bottom:1px solid rgba(224,168,78,.28);
+}
+.notice-marquee-wrap{
+  position:relative;
+  overflow:hidden;
+  background:rgba(14,9,5,.72);
+  border:1px solid rgba(251,191,36,.38);
+  border-radius:8px;
+  padding:.52rem 0;
+  margin-bottom:1rem;
+  -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image:linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+.notice-marquee-track{
+  display:flex;
+  width:max-content;
+  align-items:center;
+  animation:noticeMarquee 24s linear infinite;
+  will-change:transform;
+}
+.notice-marquee-wrap:hover .notice-marquee-track{
+  animation-play-state:paused;
+}
+.notice-marquee-item{
+  display:inline-flex;
+  align-items:center;
+  gap:1.1rem;
+  padding-right:2.2rem;
+  white-space:nowrap;
+  font-weight:700;
+  font-size:.96rem;
+  letter-spacing:.02em;
+  background:linear-gradient(100deg, #fff6e6 0%, #fde68a 35%, #fbbf24 55%, #fff6e6 80%, #fde68a 100%);
+  background-size:220% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:noticeTextShimmer 4.5s linear infinite;
+}
+.notice-marquee-sep{
+  color:#fbbf24;
+  -webkit-text-fill-color:#fbbf24;
+  opacity:.85;
+}
+@keyframes noticeMarquee{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-50%,0,0)}
+}
+.important-notice-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  font-family:var(--font-mono);
+  font-size:.78rem;
+  font-weight:800;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#fde68a;
+  background:rgba(251,191,36,.16);
+  border:1px solid rgba(251,191,36,.48);
+  padding:.28rem .75rem;
+  border-radius:999px;
+}
+.important-notice-dot{
+  width:8px; height:8px;
+  border-radius:50%;
+  background:#fbbf24;
+  box-shadow:0 0 10px #fbbf24;
+  animation:noticePulse 1.6s ease-in-out infinite;
+}
+@keyframes noticePulse{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.45;transform:scale(.82)}
+}
+.important-notice-status{
+  font-family:var(--font-mono);
+  font-size:.76rem;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:#fbbf24;
+  background:rgba(18,12,7,.7);
+  border:1px solid rgba(224,168,78,.35);
+  padding:.25rem .65rem;
+  border-radius:6px;
+}
+.important-notice-body{
+  display:grid;
+  grid-template-columns:1.25fr 1fr;
+  gap:1.25rem;
+  align-items:center;
+}
+.important-notice-title{
+  font-size:clamp(1.18rem, 2.4vw, 1.55rem);
+  font-weight:800;
+  color:#fff6e6;
+  line-height:1.28;
+  margin-bottom:.5rem;
+  background:linear-gradient(100deg, #fff6e6 0%, #fde68a 30%, #fbbf24 50%, #fff6e6 72%, #fde68a 100%);
+  background-size:220% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:noticeTextShimmer 4.5s linear infinite;
+  filter:drop-shadow(0 0 12px rgba(251,191,36,.18));
+}
+.important-notice-title .notice-highlight{
+  text-decoration:underline;
+  text-decoration-color:rgba(251,191,36,.55);
+  text-underline-offset:4px;
+}
+.important-notice-desc{
+  font-size:.94rem;
+  color:var(--text-muted);
+  margin:0 0 .9rem;
+  line-height:1.55;
+}
+.notice-fee-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.65rem;
+}
+.notice-fee-pill{
+  display:flex;
+  flex-direction:column;
+  gap:.1rem;
+  padding:.55rem .85rem;
+  border-radius:8px;
+  background:rgba(18,12,7,.72);
+  border:1px solid rgba(224,168,78,.32);
+  min-width:165px;
+}
+.notice-fee-pill.spot{
+  border-color:rgba(251,191,36,.65);
+  background:rgba(251,191,36,.12);
+}
+.notice-fee-label{
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--text-muted);
+}
+.notice-fee-amount{
+  font-size:1.12rem;
+  font-weight:800;
+  color:#fde68a;
+}
+.notice-fee-pill.spot .notice-fee-amount{
+  color:#fbbf24;
+  background:linear-gradient(95deg, #fbbf24 0%, #fff4dd 45%, #f59e0b 90%);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:noticeTextShimmer 3.8s linear infinite;
+}
+.notice-cd-panel{
+  background:rgba(14,9,5,.78);
+  border:1px solid rgba(224,168,78,.35);
+  border-radius:10px;
+  padding:.9rem 1rem;
+}
+.notice-cd-label{
+  font-family:var(--font-mono);
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:.6rem;
+  text-align:center;
+}
+.notice-cd-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:.5rem;
+}
+.notice-cd-unit{
+  background:var(--surface2);
+  border:1px solid rgba(224,168,78,.22);
+  border-radius:6px;
+  padding:.55rem .25rem;
+  text-align:center;
+}
+.notice-cd-num{
+  display:block;
+  font-family:var(--font-mono);
+  font-size:clamp(1.25rem, 2.8vw, 1.7rem);
+  font-weight:800;
+  color:#fde68a;
+  font-variant-numeric:tabular-nums;
+  line-height:1.1;
+}
+.notice-cd-lbl{
+  display:block;
+  font-size:.66rem;
+  color:var(--text-muted);
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  margin-top:.2rem;
+}
+.notice-cd-cta{
+  display:block;
+  width:100%;
+  margin-top:.75rem;
+  text-align:center;
+  padding:.5rem .9rem;
+  font-size:.9rem;
+}
+.reg-notice-strip{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.65rem;
+  background:linear-gradient(90deg, rgba(251,191,36,.14), rgba(224,168,78,.08));
+  border:1px solid rgba(251,191,36,.48);
+  border-left:4px solid #fbbf24;
+  border-radius:8px;
+  padding:.75rem 1rem;
+  margin-bottom:1.15rem;
+  font-size:.88rem;
+  color:#f4ece0;
+}
+.reg-notice-strip strong{color:#fbbf24}
+.reg-notice-inline-cd{
+  font-family:var(--font-mono);
+  font-size:.8rem;
+  font-weight:800;
+  color:#fde68a;
+  background:rgba(14,9,5,.78);
+  border:1px solid rgba(251,191,36,.42);
+  padding:.24rem .6rem;
+  border-radius:6px;
+  white-space:nowrap;
+}
+@media (max-width: 820px){
+  .important-notice-body{grid-template-columns:1fr}
+}
+@media (max-width: 480px){
+  .important-notice-card{padding:1rem}
+  .notice-fee-pill{flex:1 1 130px;min-width:0}
+}
 .stats-ribbon{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin:1.25rem 0}
 .stat-card{padding:1rem;text-align:center}
 .stat-number{display:block;font-size:2rem;font-weight:800;color:var(--accent);line-height:1.1}
@@ -1453,8 +1742,8 @@ body.intro-lock #fxRing{opacity:0!important}
             </div>
             <div class="campus-badge" data-i18n="campus_badge">DEPARTMENT OF COMPUTER SCIENCE & APPLICATIONS (SUPPORTED BY UGC-SAP & DST-FIST)</div>
             <div class="hero-badge" data-i18n="hero_badge">A SYNERGY OF MINDS IN THE NEW DIGITAL ERA</div>
-            <h1 class="hero-title" id="synoraHeroTitle" data-scramble="SYNORA 2026">
-                <span class="synora-brand-title"><span class="synora-text-glow" id="synoraGlowText" title="Click or hover to decrypt">SYNORA</span> <span class="gradient-text">2026</span></span>
+            <h1 class="hero-title" id="synoraHeroTitle">
+                <span class="synora-brand-title"><span class="synora-text-glow" id="synoraGlowText">SYNORA</span> <span class="gradient-text">2026</span></span>
             </h1>
             <div class="synora-tech-coords">
                 <span class="coord-pill"><span class="coord-dot"></span> INTERFACE</span>
@@ -1467,6 +1756,79 @@ body.intro-lock #fxRing{opacity:0!important}
             <p class="hero-desc" data-i18n="hero_desc">
                 Welcome to <strong>SYNORA 2026</strong> — where human intellect, collective team synergy, and next-generation AI converge. An inter-collegiate tech meet crafted like no other before.
             </p>
+
+            <!-- Important Registration Notice & Deadline Countdown -->
+            <div class="important-notice-card reveal-on-scroll" role="region" aria-label="Important Registration Notice">
+                <div class="important-notice-top">
+                    <span class="important-notice-badge">
+                        <span class="important-notice-dot" aria-hidden="true"></span>
+                        IMPORTANT NOTICE
+                    </span>
+                    <span class="important-notice-status" id="regNoticeStatusBadge">ONLINE DEADLINE: 19.12.2026 • SPOT FEE: Rs. 250</span>
+                </div>
+                <div class="notice-marquee-wrap" aria-label="Scrolling Registration Notice">
+                    <div class="notice-marquee-track">
+                        <span class="notice-marquee-item">
+                            <span>IMPORTANT NOTICE: Online Registration Closes on 19.12.2026 (11:59 PM IST)</span>
+                            <span class="notice-marquee-sep">◆</span>
+                            <span>Online Fee: Rs. 200 / head</span>
+                            <span class="notice-marquee-sep">◆</span>
+                            <span>Spot Registration Fee: Rs. 250 / head</span>
+                            <span class="notice-marquee-sep">◆</span>
+                        </span>
+                        <span class="notice-marquee-item" aria-hidden="true">
+                            <span>IMPORTANT NOTICE: Online Registration Closes on 19.12.2026 (11:59 PM IST)</span>
+                            <span class="notice-marquee-sep">◆</span>
+                            <span>Online Fee: Rs. 200 / head</span>
+                            <span class="notice-marquee-sep">◆</span>
+                            <span>Spot Registration Fee: Rs. 250 / head</span>
+                            <span class="notice-marquee-sep">◆</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="important-notice-body">
+                    <div>
+                        <h2 class="important-notice-title">
+                            Online Registration Closes on <span class="notice-highlight">19.12.2026</span>
+                        </h2>
+                        <p class="important-notice-desc">
+                            Lock in the standard online fee before the portal closes on <strong>19.12.2026 (11:59 PM IST)</strong>. Delegates registering on the spot on event day will be charged <strong>Rs. 250 per head</strong>.
+                        </p>
+                        <div class="notice-fee-pills">
+                            <div class="notice-fee-pill">
+                                <span class="notice-fee-label">Online Fee (Until 19.12.2026)</span>
+                                <span class="notice-fee-amount">Rs. 200 / head</span>
+                            </div>
+                            <div class="notice-fee-pill spot">
+                                <span class="notice-fee-label">Spot Registration Fee</span>
+                                <span class="notice-fee-amount">Rs. 250 / head</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="notice-cd-panel">
+                        <div class="notice-cd-label" id="regNoticeCdLabel">ONLINE REGISTRATION CLOSES IN</div>
+                        <div class="notice-cd-grid">
+                            <div class="notice-cd-unit">
+                                <span class="notice-cd-num" id="regCdDays">00</span>
+                                <span class="notice-cd-lbl">Days</span>
+                            </div>
+                            <div class="notice-cd-unit">
+                                <span class="notice-cd-num" id="regCdHours">00</span>
+                                <span class="notice-cd-lbl">Hours</span>
+                            </div>
+                            <div class="notice-cd-unit">
+                                <span class="notice-cd-num" id="regCdMins">00</span>
+                                <span class="notice-cd-lbl">Mins</span>
+                            </div>
+                            <div class="notice-cd-unit">
+                                <span class="notice-cd-num" id="regCdSecs">00</span>
+                                <span class="notice-cd-lbl">Secs</span>
+                            </div>
+                        </div>
+                        <a href="#registration" class="btn-glow notice-cd-cta">Register Online Now (Rs. 200) →</a>
+                    </div>
+                </div>
+            </div>
             
             <!-- 1. High-Tech Department & Institutional Accreditation HUD Box -->
             <div class="cyber-hud-box reveal-on-scroll tilt-box">
@@ -1542,7 +1904,7 @@ body.intro-lock #fxRing{opacity:0!important}
                     <div class="matrix-icon"></div>
                     <div class="matrix-title">Registration Fee</div>
                     <div class="matrix-val">Rs. 200 per head</div>
-                    <div class="matrix-sub">Register online &amp; upload proof</div>
+                    <div class="matrix-sub">Online closes 19.12.2026 • Spot: Rs. 250</div>
                 </div>
                 <div class="matrix-unit tilt-box">
                     <div class="matrix-icon"></div>
@@ -1879,6 +2241,14 @@ body.intro-lock #fxRing{opacity:0!important}
                     <div style="display:flex; gap:0.5rem; align-items:center;">
                         <span style="font-size:0.85rem; color:var(--text-muted); font-family:var(--font-mono);">21.12.2026 • 09:30 IST</span>
                     </div>
+                </div>
+
+                <!-- Important Notice Strip -->
+                <div class="reg-notice-strip" role="note">
+                    <div>
+                        <strong>IMPORTANT NOTICE:</strong> Online Registration closes on <strong>19.12.2026</strong> (Rs. 200/head) &bull; Spot Registration Fee: <strong>Rs. 250/head</strong>
+                    </div>
+                    <span class="reg-notice-inline-cd" id="regNoticeInlineCd">Closing in --d --h --m --s</span>
                 </div>
 
                 <!-- 2-Step Loading Progress Box -->
@@ -4174,35 +4544,71 @@ _காந்திகிராம கிராமிய நிகர்நி�
         // LIVE CYBER COUNTDOWN TIMER & .ICS CALENDAR CREATOR
         // ======================================================
         function initCountdownTimer() {
-            // Target: December 22, 2026 09:30 AM IST
+            // Event Target: December 21, 2026 09:30 AM IST
             const targetDate = new Date('2026-12-21T09:30:00+05:30').getTime();
+            // Online Registration Deadline: December 19, 2026 11:59:59 PM IST
+            const regDeadline = new Date('2026-12-19T23:59:59+05:30').getTime();
+
+            function pad(n) {
+                return n < 10 ? '0' + n : String(n);
+            }
 
             function update() {
                 const now = new Date().getTime();
                 const diff = targetDate - now;
-
-                if (diff <= 0) {
-                    document.getElementById('cdDays').innerText = "00";
-                    document.getElementById('cdHours').innerText = "00";
-                    document.getElementById('cdMins').innerText = "00";
-                    document.getElementById('cdSecs').innerText = "00";
-                    return;
-                }
-
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                const secs = Math.floor((diff % (1000 * 60)) / 1000);
 
                 const dEl = document.getElementById('cdDays');
                 const hEl = document.getElementById('cdHours');
                 const mEl = document.getElementById('cdMins');
                 const sEl = document.getElementById('cdSecs');
 
-                if (dEl) dEl.innerText = days < 10 ? '0' + days : days;
-                if (hEl) hEl.innerText = hours < 10 ? '0' + hours : hours;
-                if (mEl) mEl.innerText = mins < 10 ? '0' + mins : mins;
-                if (sEl) sEl.innerText = secs < 10 ? '0' + secs : secs;
+                if (diff <= 0) {
+                    if (dEl) dEl.innerText = "00";
+                    if (hEl) hEl.innerText = "00";
+                    if (mEl) mEl.innerText = "00";
+                    if (sEl) sEl.innerText = "00";
+                } else {
+                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                    const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+                    if (dEl) dEl.innerText = pad(days);
+                    if (hEl) hEl.innerText = pad(hours);
+                    if (mEl) mEl.innerText = pad(mins);
+                    if (sEl) sEl.innerText = pad(secs);
+                }
+
+                // Online Registration Deadline Countdown
+                const regDiff = regDeadline - now;
+                const rdEl = document.getElementById('regCdDays');
+                const rhEl = document.getElementById('regCdHours');
+                const rmEl = document.getElementById('regCdMins');
+                const rsEl = document.getElementById('regCdSecs');
+                const rInlineEl = document.getElementById('regNoticeInlineCd');
+                const rLabelEl = document.getElementById('regNoticeCdLabel');
+                const rBadgeEl = document.getElementById('regNoticeStatusBadge');
+
+                if (regDiff <= 0) {
+                    if (rdEl) rdEl.innerText = "00";
+                    if (rhEl) rhEl.innerText = "00";
+                    if (rmEl) rmEl.innerText = "00";
+                    if (rsEl) rsEl.innerText = "00";
+                    if (rInlineEl) rInlineEl.innerText = "Online Closed • Spot: Rs. 250";
+                    if (rLabelEl) rLabelEl.innerText = "ONLINE REGISTRATION CLOSED";
+                    if (rBadgeEl) rBadgeEl.innerText = "ONLINE CLOSED • SPOT REG: Rs. 250";
+                } else {
+                    const rDays = Math.floor(regDiff / (1000 * 60 * 60 * 24));
+                    const rHours = Math.floor((regDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const rMins = Math.floor((regDiff % (1000 * 60 * 60)) / (1000 * 60));
+                    const rSecs = Math.floor((regDiff % (1000 * 60)) / 1000);
+
+                    if (rdEl) rdEl.innerText = pad(rDays);
+                    if (rhEl) rhEl.innerText = pad(rHours);
+                    if (rmEl) rmEl.innerText = pad(rMins);
+                    if (rsEl) rsEl.innerText = pad(rSecs);
+                    if (rInlineEl) rInlineEl.innerText = `${rDays}d ${pad(rHours)}h ${pad(rMins)}m ${pad(rSecs)}s left`;
+                }
             }
 
             update();
@@ -6064,65 +6470,7 @@ _காந்திகிராம கிராமிய நிகர்நி�
   if(reduce||body.classList.contains('lang-ta'))return;var host=root.closest?root.closest('.section-header')||root.parentNode:null;if(!host)return;
   var tag=host.querySelector('.section-tag');if(!tag||tag.__s||tag.children.length)return;var orig=tag.textContent;if(/[^\x20-\x7E]/.test(orig))return;tag.__s=1;
   var f=0,tot=26;(function step(){f++;var out='';for(var i=0;i<orig.length;i++){var c=orig[i];out+=(c===' '||f/tot*orig.length>i)?c:CH[Math.random()*CH.length|0]}tag.textContent=out;if(f<tot)requestAnimationFrame(step);else tag.textContent=orig})()}
-  /* ---------- Interactive Cyber Scramble / Decipher on SYNORA 2026 & Logo Badge ---------- */
-  function cyberDecipher(el, finalStr, duration) {
-    if (!el || el.__scrambling) return;
-    el.__scrambling = true;
-    var glyphs = '01#+*/=<>~%&SYNORA2026';
-    var originalHTML = el.innerHTML;
-    var len = finalStr.length;
-    var startTime = performance.now();
-    var dur = duration || 1100;
-    function update(now) {
-      var elapsed = now - startTime;
-      var progress = Math.min(elapsed / dur, 1);
-      var lockedChars = Math.floor(progress * len);
-      var out = '';
-      for (var i = 0; i < len; i++) {
-        if (i < lockedChars) {
-          out += finalStr[i];
-        } else if (finalStr[i] === ' ') {
-          out += ' ';
-        } else {
-          out += glyphs[Math.floor(Math.random() * glyphs.length)];
-        }
-      }
-      el.textContent = out;
-      if (progress < 1) {
-        requestAnimationFrame(update);
-      } else {
-        el.innerHTML = originalHTML;
-        el.__scrambling = false;
-      }
-    }
-    requestAnimationFrame(update);
-  }
-
-  // Bind decipher on hover and entrance
-  var synoraGlow = document.getElementById('synoraGlowText');
-  if (synoraGlow) {
-    synoraGlow.addEventListener('mouseenter', function() {
-      cyberDecipher(synoraGlow, 'SYNORA 2026', 900);
-    });
-    synoraGlow.addEventListener('click', function() {
-      cyberDecipher(synoraGlow, 'SYNORA 2026', 1100);
-    });
-  }
-  var logoBadge = document.querySelector('.logo-badge');
-  if (logoBadge) {
-    logoBadge.addEventListener('mouseenter', function() {
-      cyberDecipher(logoBadge, "SYNORA '26", 800);
-    });
-  }
-
-  /* Trigger on website entrance */
-  new MutationObserver(function() {
-    if (body.classList.contains('site-ready')) {
-      setTimeout(function() {
-        if (synoraGlow) cyberDecipher(synoraGlow, 'SYNORA 2026', 1300);
-      }, 350);
-    }
-  }).observe(body, { attributes: true, attributeFilter: ['class'] });
+  /* SYNORA title uses CSS light shimmer only (random character scramble removed) */
 
   /* ---------- Ambient Amber Embers Canvas (Ultra-lightweight 60fps) ---------- */
   (function initAmberEmbers() {
