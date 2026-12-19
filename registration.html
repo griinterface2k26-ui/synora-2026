@@ -292,6 +292,22 @@
       </div>
     </div>
 
+    <!-- Online Registration Closed Panel (auto-shown at 8:00 PM IST on 19.12.2026) -->
+    <div id="regClosedBanner" style="display:none; background:linear-gradient(135deg, rgba(44,24,14,0.94), rgba(20,12,7,0.96)); border:1px solid rgba(251,191,36,0.55); border-radius:12px; padding:26px 20px; text-align:center; margin-bottom:18px;">
+      <div style="display:inline-block; font-family:var(--font-mono); font-size:0.78rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:#fde68a; background:rgba(224,168,78,0.16); border:1px solid rgba(251,191,36,0.5); padding:5px 14px; border-radius:999px; margin-bottom:12px;">
+        ONLINE REGISTRATION CLOSED
+      </div>
+      <h3 style="font-size:1.3rem; font-weight:800; color:#fbbf24; margin:0 0 8px;">
+        Online Registration Closed at 8:00 PM IST (19.12.2026)
+      </h3>
+      <p style="font-size:0.94rem; color:#f4ece0; max-width:540px; margin:0 auto 14px; line-height:1.55;">
+        Online registration for <strong>SYNORA 2026</strong> is now closed. Delegates can still register on the spot on event day (<strong>21.12.2026</strong>).
+      </p>
+      <div style="display:inline-block; background:rgba(251,191,36,0.14); border:1px solid rgba(251,191,36,0.6); border-radius:8px; padding:10px 18px; font-weight:800; color:#fde68a; font-size:0.98rem;">
+        Spot Registration Fee: Rs. 250 per head
+      </div>
+    </div>
+
     <form
       id="registrationForm"
       autocomplete="off"
@@ -837,8 +853,28 @@
       }
     });
 
+    const ONLINE_REG_DEADLINE = new Date('2026-12-19T20:00:00+05:30').getTime();
+    function checkStandaloneRegDeadline() {
+      if (Date.now() >= ONLINE_REG_DEADLINE) {
+        const closed = document.getElementById('regClosedBanner');
+        const stepBar = document.getElementById('regStepBar');
+        const regForm = document.getElementById('registrationForm');
+        if (closed) closed.style.display = 'block';
+        if (stepBar) stepBar.style.display = 'none';
+        if (regForm) regForm.style.display = 'none';
+      }
+    }
+    checkStandaloneRegDeadline();
+    setInterval(checkStandaloneRegDeadline, 1000);
+
     form.addEventListener("submit", async function(event) {
       event.preventDefault();
+
+      if (Date.now() >= ONLINE_REG_DEADLINE) {
+        checkStandaloneRegDeadline();
+        alert('Online registration closed on 19.12.2026 at 8:00 PM IST. Spot registration (Rs. 250/head) is available on event day.');
+        return;
+      }
 
       const checkedEvents = document.querySelectorAll('input[name="event_choice"]:checked');
       if (checkedEvents.length === 0 || checkedEvents.length > 2) {
