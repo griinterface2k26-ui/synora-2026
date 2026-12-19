@@ -260,6 +260,32 @@
     .back-home:hover {
       color: var(--gold);
     }
+    .spot-blink-alert {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.75);
+      color: #fde68a;
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.25);
+      animation: spotBlink 1.15s ease-in-out infinite;
+    }
+    .spot-blink-alert a {
+      color: #fbbf24;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    @keyframes spotBlink {
+      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 20px rgba(251, 191, 36, 0.32); }
+      50% { opacity: 0.38; transform: scale(0.985); box-shadow: 0 0 6px rgba(251, 191, 36, 0.1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .spot-blink-alert { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -303,6 +329,9 @@
       <p style="font-size:0.94rem; color:#f4ece0; max-width:540px; margin:0 auto; line-height:1.55;">
         Online registration for <strong>SYNORA 2026</strong> is now closed.
       </p>
+      <div class="spot-blink-alert">
+        Spot Registration Available — For any queries, contact Ponmuthu - <a href="tel:7904828087">7904828087</a>
+      </div>
     </div>
 
     <form
@@ -437,8 +466,24 @@
             • If a team has <strong>4 members</strong> (or multiple participants), <strong>all 4 members must register and pay Rs. 200 individually</strong>.
           </div>
 
-          <div style="display:inline-block; background:#ffffff; padding:10px; border-radius:12px; border:3px solid var(--accent);">
-            <img src="guru qr.jpeg" alt="UPI Payment QR - guru prakash" style="display:block; width:230px; max-width:65vw; height:auto; border-radius:8px;">
+          <div style="display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:16px; margin:0 auto;">
+            <div style="display:inline-block; background:#ffffff; padding:10px; border-radius:12px; border:3px solid var(--accent);">
+              <img src="guru qr.jpeg" alt="UPI Payment QR - guru prakash" style="display:block; width:230px; max-width:65vw; height:auto; border-radius:8px;">
+            </div>
+            <div style="background:rgba(214,163,84,0.1); border:1px solid rgba(214,163,84,0.45); border-radius:12px; padding:14px 16px; max-width:255px; text-align:left;">
+              <div style="font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:5px;">
+                PAYMENT SUPPORT
+              </div>
+              <p style="margin:0 0 8px; font-size:0.86rem; color:#f4ece0; line-height:1.45;">
+                For any payment related details, please contact:
+              </p>
+              <div style="font-size:0.96rem; font-weight:800; color:#fde68a; line-height:1.35;">
+                Guru Prakash
+              </div>
+              <a href="tel:6383820653" style="display:inline-block; margin-top:5px; font-family:var(--font-mono); font-size:0.9rem; font-weight:800; color:#fbbf24; text-decoration:none; background:rgba(18,12,7,0.75); border:1px solid rgba(251,191,36,0.45); padding:4px 10px; border-radius:6px;">
+                6383820653
+              </a>
+            </div>
           </div>
 
           <div style="margin-top:12px; display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:8px;">
