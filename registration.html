@@ -425,17 +425,17 @@
           </div>
 
           <div style="display:inline-block; background:#ffffff; padding:10px; border-radius:12px; border:3px solid var(--accent);">
-            <img src="payment_qr.jpg" alt="UPI Payment QR - PONMUTHU P" style="display:block; width:230px; max-width:65vw; height:auto; border-radius:8px;">
+            <img src="dcb scanner.jpeg" alt="UPI Payment QR - PONMUTHU P" style="display:block; width:230px; max-width:65vw; height:auto; border-radius:8px;">
           </div>
 
           <div style="margin-top:12px; display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:8px;">
             <span style="font-family:var(--font-mono); font-size:0.84rem; color:#f5ede2; background:rgba(255,255,255,0.06); border:1px solid var(--line); padding:6px 10px; border-radius:6px;">
-              UPI ID: <strong style="color:var(--accent);">ponmuthu346@okaxis</strong>
+              UPI ID: <strong style="color:var(--accent);">ponmuthu346-1@okhdfcbank</strong>
             </span>
             <button type="button" onclick="copyUpiId(this)" style="background:rgba(214,163,84,0.16); border:1px solid rgba(214,163,84,0.5); color:var(--accent); border-radius:6px; padding:6px 11px; font-size:0.8rem; font-weight:700; cursor:pointer;">
               Copy UPI ID
             </button>
-            <a href="upi://pay?pa=ponmuthu346@okaxis&pn=PONMUTHU%20P&cu=INR" style="background:var(--accent); color:#120c07; border-radius:6px; padding:6px 12px; font-size:0.8rem; font-weight:700; text-decoration:none;">
+            <a href="upi://pay?pa=ponmuthu346-1@okhdfcbank&pn=PONMUTHU%20P&cu=INR" style="background:var(--accent); color:#120c07; border-radius:6px; padding:6px 12px; font-size:0.8rem; font-weight:700; text-decoration:none;">
               Open UPI App
             </a>
           </div>
@@ -613,7 +613,7 @@
     }
 
     function copyUpiId(btn) {
-      const upi = 'ponmuthu346@okaxis';
+      const upi = 'ponmuthu346-1@okhdfcbank';
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(upi).then(() => {
           if (btn) {
